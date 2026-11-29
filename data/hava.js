@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-11-29T17:05",
+  "guncelleme": "2026-11-29T18:45",
   "yayin": "30.11.2026",
   "durum": "ok",
   "gunler": [
@@ -83,7 +83,7 @@ window.HAVA_VERISI = {
           "tarih": "2026-12-03",
           "enDusuk": 3,
           "enYuksek": 7,
-          "hadise": "Y",
+          "hadise": "HY",
           "ruzgarHiz": 33,
           "ruzgarYon": 14,
           "nemMin": 79,
@@ -148,7 +148,7 @@ window.HAVA_VERISI = {
           "tarih": "2026-12-03",
           "enDusuk": 3,
           "enYuksek": 7,
-          "hadise": "Y",
+          "hadise": "HY",
           "ruzgarHiz": 42,
           "ruzgarYon": 8,
           "nemMin": 70,
@@ -247,7 +247,7 @@ window.HAVA_VERISI = {
         {
           "tarih": "2026-11-30",
           "enDusuk": 5,
-          "enYuksek": 8,
+          "enYuksek": 7,
           "hadise": "Y",
           "ruzgarHiz": 37,
           "ruzgarYon": 38,
