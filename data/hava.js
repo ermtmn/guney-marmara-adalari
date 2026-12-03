@@ -1,40 +1,9 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-04T00:55",
-  "yayin": "04.12.2026",
-  "durum": "ok",
-  "gunler": [
-    {
-      "tarih": "2026-12-04",
-      "baslik": "4 Aralık 2026, Cuma",
-      "firtina": "Güney Ege'de fırtına; Karadeniz, Marmara, Kuzey Ege ve Akdeniz'de fırtınamsı rüzgar bekleniyor.",
-      "firtinaMarmara": true,
-      "hava": "Parçalı ve çok bulutlu, aralıklı yağmur ve sağanak yağışlı",
-      "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6, sabah saatlerinde yer yer 7 kuvvetinde",
-      "dalga": "1,0 ila 2,0 m, yer yer 2,5 m",
-      "gorus": "İyi, yağış anında orta."
-    },
-    {
-      "tarih": "2026-12-05",
-      "baslik": "5 Aralık 2026, Cumartesi",
-      "firtina": "Güney Ege'de fırtına; Karadeniz, Marmara , Kuzey Ege ve Doğu Akdeniz'de fırtınamsı rüzgar bekleniyor.",
-      "firtinaMarmara": true,
-      "hava": "Parçalı ve çok bulutlu, doğusu aralıklı yağmur ve sağanak yağışlı",
-      "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6 yer yer 7 kuvvetinde",
-      "dalga": "1,0 ila 2,0 m, yer yer 2,5 m",
-      "gorus": "İyi, yağış anında orta."
-    },
-    {
-      "tarih": "2026-12-06",
-      "baslik": "6 Aralık 2026, Pazar",
-      "firtina": "Batı Karadeniz, Marmara ve Ege'de fırtına; Akdeniz'de fırtınamsı rüzgar bekleniyor.",
-      "firtinaMarmara": true,
-      "hava": "Parçalı ve çok bulutlu, aralıklı yağmur ve sağanak yağışlı",
-      "ruzgar": "Kuzey ve kuzeydoğudan 5 ila 7, öğle saatlerinden sonra 6 ila 8 kuvvetinde",
-      "dalga": "2,0 ila 3,0 m",
-      "gorus": "İyi, yağış anında orta."
-    }
-  ],
+  "guncelleme": "2026-12-04T02:47",
+  "yayin": "",
+  "durum": "hata",
+  "gunler": [],
   "lokasyon": {
     "91008": {
       "ad": "Erdek",
