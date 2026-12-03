@@ -1,37 +1,37 @@
 {
- "guncelleme": "2026-12-03T12:45",
- "yayin": "03.12.2026",
+ "guncelleme": "2026-12-03T15:21",
+ "yayin": "04.12.2026",
  "durum": "ok",
  "gunler": [
   {
-   "tarih": "2026-12-03",
-   "baslik": "3 Aralık 2026, Perşembe",
-   "firtina": "Batı Karadeniz, Marmara ve Ege'de fırtına; Doğu Karadeniz ve Doğu Akdeniz'de fırtınamsı rüzgar bekleniyor.",
-   "firtinaMarmara": true,
-   "hava": "Parçalı ve çok bulutlu, aralıklı yağmur ve sağanak yağışlı",
-   "ruzgar": "Kuzey ve kuzeydoğudan 5 ila 7, öğle saatlerine kadar yer yer 8 kuvvetinde",
-   "dalga": "1,5 ila 2,5 m, yer yer 3,0 m",
-   "gorus": "İyi, yağış ve fırtına anında zayıf."
-  },
-  {
    "tarih": "2026-12-04",
    "baslik": "4 Aralık 2026, Cuma",
-   "firtina": "Güney Ege'de fırtına; Karadeniz, Kuzey Ege ve Akdeniz'de fırtınamsı rüzgar bekleniyor.",
-   "firtinaMarmara": false,
-   "hava": "Parçalı ve çok bulutlu, doğusu aralıklı yağmur ve sağanak yağışlı",
-   "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6 kuvvetinde",
-   "dalga": "1,0 ila 2,0 m",
-   "gorus": "İyi."
+   "firtina": "Güney Ege'de fırtına; Karadeniz, Marmara, Kuzey Ege ve Akdeniz'de fırtınamsı rüzgar bekleniyor.",
+   "firtinaMarmara": true,
+   "hava": "Parçalı ve çok bulutlu, aralıklı yağmur ve sağanak yağışlı",
+   "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6, sabah saatlerinde yer yer 7 kuvvetinde",
+   "dalga": "1,0 ila 2,0 m, yer yer 2,5 m",
+   "gorus": "İyi, yağış anında orta."
   },
   {
    "tarih": "2026-12-05",
    "baslik": "5 Aralık 2026, Cumartesi",
-   "firtina": "Karadeniz ve Ege'de fırtınamsı rüzgar bekleniyor.",
-   "firtinaMarmara": false,
+   "firtina": "Güney Ege'de fırtına; Karadeniz, Marmara , Kuzey Ege ve Doğu Akdeniz'de fırtınamsı rüzgar bekleniyor.",
+   "firtinaMarmara": true,
    "hava": "Parçalı ve çok bulutlu, doğusu aralıklı yağmur ve sağanak yağışlı",
-   "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6 kuvvetinde",
-   "dalga": "1,0 ila 2,0 m",
-   "gorus": "İyi."
+   "ruzgar": "Kuzey ve kuzeydoğudan 4 ila 6 yer yer 7 kuvvetinde",
+   "dalga": "1,0 ila 2,0 m, yer yer 2,5 m",
+   "gorus": "İyi, yağış anında orta."
+  },
+  {
+   "tarih": "2026-12-06",
+   "baslik": "6 Aralık 2026, Pazar",
+   "firtina": "Batı Karadeniz, Marmara ve Ege'de fırtına; Akdeniz'de fırtınamsı rüzgar bekleniyor.",
+   "firtinaMarmara": true,
+   "hava": "Parçalı ve çok bulutlu, aralıklı yağmur ve sağanak yağışlı",
+   "ruzgar": "Kuzey ve kuzeydoğudan 5 ila 7, öğle saatlerinden sonra 6 ila 8 kuvvetinde",
+   "dalga": "2,0 ila 3,0 m",
+   "gorus": "İyi, yağış anında orta."
   }
  ],
  "lokasyon": {
