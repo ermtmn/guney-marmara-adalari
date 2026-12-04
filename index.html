@@ -67,6 +67,11 @@
   <section class="card" id="iptal">
     <h2>İptal/Ek Seferler</h2>
     <p class="small" style="margin:0 0 12px">Hava muhalefeti nedeniyle iptal edilen ya da ek seferler yer almaktadır.</p>
+    <div class="dy-filtre" id="dyFiltre" role="group" aria-label="Duyuru tarihi">
+      <button type="button" data-mod="guncel" class="secili">Bugün ve sonrası</button>
+      <button type="button" data-mod="tumu">Geçmiş dahil tümü</button>
+      <label>Tarih: <input type="date" id="dyTarih"></label>
+    </div>
     <div id="iptalListe"></div>
   </section>
 
@@ -210,20 +215,55 @@
 
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+  // Tarih filtresi: "guncel" = bugün ve sonrası (+ tarihsiz duyurular), "tumu" = geçmiş dahil, "tarih" = seçilen gün
+  const dyFiltre = { mod: "guncel", tarih: "" };
+  const HAFTA_GUNU = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+  const gunYaz = g => { const [y, a, d] = g.split("-"); return `${d}.${a}.${y} ${HAFTA_GUNU[new Date(+y, a - 1, +d).getDay()]}`; };
+
+  function dyGoster(x, bugun) {
+    const g = Motor.duyuruGunu(x.tarih);
+    if (dyFiltre.mod === "tarih") return g === dyFiltre.tarih;
+    if (dyFiltre.mod === "tumu") return true;
+    return !g || g >= bugun;
+  }
+
+  document.getElementById("dyFiltre").addEventListener("click", e => {
+    const b = e.target.closest("button[data-mod]");
+    if (!b) return;
+    dyFiltre.mod = b.dataset.mod; dyFiltre.tarih = ""; $("dyTarih").value = "";
+    duyurulariCiz();
+  });
+  document.getElementById("dyTarih").addEventListener("change", e => {
+    dyFiltre.tarih = e.target.value;
+    dyFiltre.mod = e.target.value ? "tarih" : "guncel";
+    duyurulariCiz();
+  });
+
   function duyurulariCiz() {
     const d = window.DUYURU_VERISI;
+    document.querySelectorAll("#dyFiltre button").forEach(b => b.classList.toggle("secili", b.dataset.mod === dyFiltre.mod));
     if (!d) { $("iptalListe").innerHTML = `<p class="empty">Duyurular şu an yüklenemedi.</p>`; return; }
+    const bugun = Motor.bugunTarih();
+    const bosMesaj = dyFiltre.mod === "tarih" ? `${gunYaz(dyFiltre.tarih)} için iptal/ek sefer duyurusu yok.`
+      : dyFiltre.mod === "tumu" ? "Kayıtlı iptal/ek sefer duyurusu yok." : "Güney Marmara için güncel iptal/ek sefer duyurusu yok.";
     $("iptalListe").innerHTML = d.firmalar.map(f => {
       let govde;
+      const liste = f.durum === "ok" ? f.duyurular.filter(x => dyGoster(x, bugun)) : [];
       if (f.durum !== "ok") govde = `<p class="dy-yok">Duyurular alınamadı.</p>`;
-      else if (!f.duyurular.length) govde = `<p class="dy-yok">Güney Marmara için güncel iptal/ek sefer duyurusu yok.</p>`;
-      else govde = f.duyurular.map(x => `
-        <div class="dy">
-          ${x.tur && x.tur !== "Duyuru" ? `<span class="dy-tur${/iptal/i.test(x.tur) ? " iptal" : ""}">${kacis(x.tur)}</span>` : ""}
+      else if (!liste.length) govde = `<p class="dy-yok">${bosMesaj}</p>`;
+      else govde = liste.map(x => {
+        const g = Motor.duyuruGunu(x.tarih);
+        const tur = x.tur && x.tur !== "Duyuru" ? x.tur : "";
+        return `
+        <div class="dy${g && g < bugun ? " gecmis" : ""}">
+          ${g ? `<span class="dy-gun">${gunYaz(g)}${g === bugun ? " · Bugün" : g < bugun ? " · Geçmiş" : ""}</span>` : ""}
+          ${tur ? `<span class="dy-tur${/ptal/i.test(tur) ? " iptal" : /ek sefer/i.test(tur) ? " ek" : /de.i.iklik/i.test(tur) ? " degisik" : ""}">${kacis(tur)}</span>` : ""}
           ${x.baslik ? `<b>${kacis(x.baslik)}</b>` : ""}
           <div class="dy-metin">${kacis(x.metin).replace(/\n/g, "<br>")}</div>
-          ${x.tarih ? `<div class="small">${kacis(x.tarih)}</div>` : ""}
-        </div>`).join("");
+          ${x.tarih && !g ? `<div class="small">${kacis(x.tarih)}</div>` : ""}
+          ${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<a class="dy-gorsel" href="${kacis(x.gorsel)}" target="_blank" rel="noopener">Duyuru görselini aç ↗</a>` : ""}
+        </div>`;
+      }).join("");
       return `<div class="dy-firma" style="--opc:${f.renk}">
         <div class="ophead"><span class="dot"></span>${kacis(f.isletmeci)}</div>${govde}</div>`;
     }).join("")

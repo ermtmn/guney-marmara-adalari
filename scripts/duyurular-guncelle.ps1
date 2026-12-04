@@ -44,10 +44,23 @@ try {
 } catch { $f.durum = "hata" }
 $firmalar += $f
 
-# --- Marmara RoRo: duyurular sayfasındaki duyuru listesi ---
+# --- Marmara RoRo: duyurular sayfasındaki metin duyuruları ve görsel duyurular ---
+# İptal/ek sefer duyuruları resim olarak paylaşılıyor ("02.12.2026 ... İPTAL EDİLMİŞTİR").
+# Her yeni resim bir kez indirilip scripts/gorsel-oku.js ile okunur (tesseract); sonuç data/duyuru-arsiv.json'da
+# saklanır. Böylece aynı resim her saat yeniden okunmaz, firma sitesinden kalkan duyurular da geçmişte görünür.
+$arsivDosya = Join-Path (Join-Path $kok "data") "duyuru-arsiv.json"
+$ARSIV_GUN = 45   # bu kadar günden eski duyurular arşivden silinir
+$arsiv = [ordered]@{}
+if (Test-Path $arsivDosya) {
+  $eski = [IO.File]::ReadAllText($arsivDosya) | ConvertFrom-Json
+  foreach ($p in $eski.PSObject.Properties) { $arsiv[$p.Name] = $p.Value }
+}
+$ocrVar = [bool](Get-Command tesseract -ErrorAction SilentlyContinue) -and [bool](Get-Command node -ErrorAction SilentlyContinue)
+
 $f = New-Firma "Marmara RoRo" "#c8372d"
 try {
-  $c = Get-Sayfa "https://www.marmararoro.com/duyurular.html"
+  $taban = "https://www.marmararoro.com"
+  $c = Get-Sayfa "$taban/duyurular.html"
   $gorulen = @{}
   foreach ($m in [regex]::Matches($c, '(?s)<a[^>]+href="https://www\.marmararoro\.com/duyurular/(\d+)"[^>]*>(.*?)</a>')) {
     $no = $m.Groups[1].Value
@@ -58,8 +71,42 @@ try {
       $f.duyurular += [ordered]@{ tur = "Duyuru"; baslik = ""; metin = $metin; tarih = "" }
     }
   }
+
+  # Görsel duyurular: /uploads/announcements/... altındaki resimler
+  $resimler = [regex]::Matches($c, '(?i)<img[^>]+src="([^"]*/uploads/announcements/[^"]+\.(?:jpe?g|png|webp))"') |
+    ForEach-Object { $u = $_.Groups[1].Value; if ($u -notmatch '^https?://') { $u = $taban + "/" + $u.TrimStart("/") }; $u } |
+    Select-Object -Unique
+  foreach ($u in $resimler) {
+    if ($arsiv.Contains($u) -or -not $ocrVar) { continue }
+    $gecici = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetFileName($u))
+    try {
+      Invoke-WebRequest $u -UseBasicParsing -UserAgent $UA -TimeoutSec 30 -OutFile $gecici
+      $o = (& node (Join-Path $PSScriptRoot "gorsel-oku.js") $gecici) | ConvertFrom-Json
+      if ($o.metin) {
+        $arsiv[$u] = [ordered]@{ tur = $o.tur; tarih = $o.tarih; metin = $o.metin; ilkGorulme = (Get-Date).ToString("yyyy-MM-ddTHH:mm") }
+        "Marmara RoRo görseli okundu: $u -> $($o.tur) $($o.tarih)"
+      }
+    } catch { "Marmara RoRo görseli okunamadı: $u ($($_.Exception.Message))" }
+    finally { Remove-Item $gecici -ErrorAction SilentlyContinue }
+  }
 } catch { $f.durum = "hata" }
+
+# Arşivdeki görsel duyurular (sitede kalmasa da) eklenir; tarihi olmayanlar ilk görüldüğü güne göre yaşlanır
+$sinir = (Get-Date).AddDays(-$ARSIV_GUN).ToString("yyyy-MM-dd")
+$yeniArsiv = [ordered]@{}
+foreach ($u in $arsiv.Keys) {
+  $a = $arsiv[$u]
+  $gun = if ($a.tarih) { $a.tarih } else { "$($a.ilkGorulme)".Substring(0, 10) }
+  if ($gun -lt $sinir) { continue }
+  $yeniArsiv[$u] = $a
+}
+$f.duyurular += @($yeniArsiv.Keys | ForEach-Object {
+    $a = $yeniArsiv[$_]
+    [ordered]@{ tur = $a.tur; baslik = ""; metin = $a.metin; tarih = $a.tarih; gorsel = $_ }
+  } | Sort-Object { $_.tarih } -Descending)
 $firmalar += $f
+$arsivJson = if ($yeniArsiv.Count) { $yeniArsiv | ConvertTo-Json -Depth 4 } else { "{}" }
+[IO.File]::WriteAllText($arsivDosya, $arsivJson + "`n", (New-Object System.Text.UTF8Encoding $false))
 
 # --- CNR RoRo: ana sayfadaki duyuru şeridi ---
 $f = New-Firma "CNR RoRo" "#c26a00"

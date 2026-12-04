@@ -160,13 +160,28 @@
   // Kısa ve kararlı bir özet (aynı duyuruyu ikinci kez bildirmemek için)
   const ozet = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) | 0; return (h >>> 0).toString(36); };
 
+  // Duyuru tarihini "YYYY-AA-GG" yapar ("2026-12-03", "2026-12-03T10:00", "03.12.2026" ...); yoksa ""
+  function duyuruGunu(tarih) {
+    const s = String(tarih || "");
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = s.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/);
+    return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+  }
+  // Cihazın yerel saatine göre bugünün tarihi: "YYYY-AA-GG"
+  const bugunTarih = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
   function duyuruEslesir(takip, duyuruVeri) {
     const sonuc = [];
     if (!duyuruVeri || !duyuruVeri.firmalar) return sonuc;
     const adlar = takip.adlar.map(normal);
+    const bugun = bugunTarih();
     duyuruVeri.firmalar.forEach(f => {
       if (f.durum !== "ok" || !(takip.firmalar.includes(f.isletmeci) || f.isletmeci === "İDO")) return;
       f.duyurular.forEach(d => {
+        // Geçmiş günlere ait duyurular (arşivdekiler) uyarı vermez
+        const gun = duyuruGunu(d.tarih);
+        if (gun && gun < bugun) return;
         const metin = normal(`${d.tur} ${d.baslik} ${d.metin}`);
         if (!SEFER_DURUMU.test(metin) || !adlar.some(x => metin.includes(x))) return;
         sonuc.push({ isletmeci: f.isletmeci, renk: f.renk, tur: d.tur, baslik: d.baslik, metin: d.metin, tarih: d.tarih,
@@ -177,5 +192,5 @@
   }
 
   return { donguAra, kalkisAra, seferlerAra, ARAYICILAR, aktifHatlar, seferBul, gidilebilir, tumIskeleler, seferTelefonu, bugunGun, tarifeUygula,
-    takipBilgisi, duyuruEslesir };
+    takipBilgisi, duyuruEslesir, duyuruGunu, bugunTarih };
 });
