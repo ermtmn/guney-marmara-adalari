@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Adalar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<script src="assets/dil-de.js"></script>
 <script src="assets/dil.js"></script>
 <script src="assets/pwa.js"></script>
 <script src="assets/sayac.js"></script>
@@ -85,7 +86,7 @@
     const a = ADA_VERISI.adalar.find(x => x.id === b.dataset.paylas);
     if (window.Sayac) Sayac.olay("paylas/ada");
     Paylas.ac({ baslik: alan(a, "ad"), metin: `${a.simge} ${alan(a, "ad")}: ${alan(a, "slogan")}`,
-      link: `${location.href.split(/[?#]/)[0]}${Dil.en ? "?dil=en" : ""}#${a.id}` });
+      link: `${location.href.split(/[?#]/)[0]}${Dil.yabanci ? "?dil=" + Dil.dil : ""}#${a.id}` });
   };
 </script>
 </body>

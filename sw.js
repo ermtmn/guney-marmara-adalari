@@ -7,12 +7,12 @@
 //  - Diğer her şey (sayfalar, stil, logolar, tarife): önce önbellek (hızlı açılış), arka planda tazelenir
 // Bu dosyada değişiklik yapınca SURUM'u artırın.
 
-const SURUM = "v11";
+const SURUM = "v12";
 const ONBELLEK = "adalar-" + SURUM;
 const UYGULAMA = [
   "./", "index.html", "adalar.html", "rehber.html", "dernekler.html", "manifest.webmanifest",
   "data/rehber.js", "data/eczane.js",
-  "assets/stil.css", "assets/sefer-motoru.js", "assets/pwa.js", "assets/paylas.js", "assets/dil.js", "assets/sayac.js",
+  "assets/stil.css", "assets/sefer-motoru.js", "assets/pwa.js", "assets/paylas.js", "assets/dil-de.js", "assets/dil.js", "assets/sayac.js",
   "assets/logo.svg", "assets/logo-ada.svg", "assets/logo-rehber.svg", "assets/logo-dernek.svg", "assets/ikon/icon-192.png",
   "data/seferler.js", "data/adalar.js", "data/dernekler.js",
   "data/duyurular.js", "data/hava.js", "data/tarifeler.js"
@@ -81,7 +81,10 @@ async function takipYaz(v) {
   await (await caches.open("adalar-takip")).put(TAKIP_ADRESI, new Response(JSON.stringify(v), { headers: { "Content-Type": "application/json" } }));
 }
 
-const TUR_EN = { "İptal": "Cancelled", "Ek Sefer": "Extra sailing", "Sefer Değişikliği": "Schedule change" };
+const TUR = {
+  en: { "İptal": "Cancelled", "Ek Sefer": "Extra sailing", "Sefer Değişikliği": "Schedule change", "Duyuru": "Announcement" },
+  de: { "İptal": "Ausfall", "Ek Sefer": "Zusatzfahrt", "Sefer Değişikliği": "Fahrplanänderung", "Duyuru": "Meldung" }
+};
 
 async function duyuruKontrol() {
   if (!self.Notification || Notification.permission !== "granted") return;
@@ -89,17 +92,18 @@ async function duyuruKontrol() {
   // Eski sürüm (yön takibi) kaydı: takip edilen yönlerin firmaları
   const firmalar = v.firmalar || [...new Set((v.takip || []).flatMap(t => t.firmalar || []))];
   if (!firmalar.length) return;
-  const en = v.dil === "en";
+  const dil = TUR[v.dil] ? v.dil : "tr";
   const duyuru = await fetch("api/v1/duyurular.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
   const gorulen = new Set(v.gorulen || []);
   for (const d of SeferMotoru.bildirimDuyurulari(duyuru, firmalar)) {
     if (gorulen.has(d.anahtar)) continue;
     gorulen.add(d.anahtar);
-    const tur = d.tur && d.tur !== "Duyuru" ? (en ? TUR_EN[d.tur] || d.tur : d.tur) : (en ? "Announcement" : "Duyuru");
+    const turTr = d.tur && d.tur !== "Duyuru" ? d.tur : "Duyuru";
+    const tur = dil === "tr" ? turTr : TUR[dil][turTr] || turTr;
     await self.registration.showNotification(`⚠️ ${d.isletmeci}: ${tur}`, {
       body: (d.baslik ? d.baslik + " · " : "") + d.metin.replace(/\n/g, " ").slice(0, 180),
       icon: "assets/ikon/icon-192.png", badge: "assets/ikon/icon-192.png", tag: d.anahtar,
-      data: { url: `index.html${en ? "?dil=en" : ""}#iptal` }
+      data: { url: `index.html${dil !== "tr" ? "?dil=" + dil : ""}#iptal` }
     });
   }
   v.firmalar = firmalar; delete v.takip;

@@ -11,7 +11,7 @@
 // Kendi ziyaretlerinizin sayılmaması için bu cihazda bir kez şu adresi açın:  ...?sayma=hayir
 // (geri açmak için ?sayma=evet). Ayar o tarayıcıda saklanır.
 (function () {
-  const GOATCOUNTER_KODU = "";   // ör. "guneymarmara"  ->  https://guneymarmara.goatcounter.com
+  const GOATCOUNTER_KODU = "erman";   // panel: https://erman.goatcounter.com
 
   const oku = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -65,9 +65,10 @@
       if (!main) return;
       const n = document.createElement("p");
       n.className = "test-notu sayac-notu";
-      n.textContent = window.Dil && window.Dil.en
-        ? "⚠️ Usage statistics (GoatCounter) are not connected yet. To be connected when the site goes live."
-        : "⚠️ Kullanım istatistiği (GoatCounter) henüz bağlı değil. Canlıya geçerken bağlanacak.";
+      const L = window.Dil ? window.Dil.L : (t => t);
+      n.textContent = L("⚠️ Kullanım istatistiği (GoatCounter) henüz bağlı değil. Canlıya geçerken bağlanacak.",
+        "⚠️ Usage statistics (GoatCounter) are not connected yet. To be connected when the site goes live.",
+        "⚠️ Nutzungsstatistik (GoatCounter) ist noch nicht verbunden. Wird beim Live-Start verbunden.");
       main.appendChild(n);
     });
   }

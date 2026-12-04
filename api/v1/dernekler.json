@@ -24,6 +24,16 @@
      "Tree planting"
     ]
    },
+   "de": {
+    "tanim": "Ein Verein, der die Bedürfnisse der Insel Ekinlik im Blick behält und die Stimme der Inselbewohner sein will. Er arbeitet zu Verkehr, Umweltgestaltung, Brandschutz und Aufforstung und hält das soziale Leben der Insel mit Kulturveranstaltungen lebendig.",
+    "calismalar": [
+     "Drachenfest",
+     "Basar der Insel Ekinlik",
+     "Buchgespräche",
+     "Brandschutz",
+     "Aufforstung"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -68,6 +78,16 @@
      "Slow Food Community",
      "Teneke Kayık (Tin Boat)",
      "Island literacy / Blue School"
+    ]
+   },
+   "de": {
+    "tanim": "Ein Verein, der Respekt vor Mensch, ökologischem Gleichgewicht und historisch-kulturellem Erbe zu seinem Grundsatz macht. Mit Arbeit in Landwirtschaft, Tourismus, Viehzucht und Kultur fördert er die ländliche Entwicklung und den Tourismus und betreibt Kunst- und Kulturprojekte auf Marmara, Avşa und Ekinlik.",
+    "calismalar": [
+     "Literaturtage der Insel Marmara",
+     "Marmara AKS",
+     "Slow-Food-Gemeinschaft",
+     "Teneke Kayık (Blechboot)",
+     "Insel-Lesekompetenz / Blaue Schule"
     ]
    },
    "linkler": [
@@ -117,6 +137,16 @@
      "Ghost nets",
      "Marmara Island Literature Days",
      "Marmara Cultures Network",
+     "Marmara AKS"
+    ]
+   },
+   "de": {
+    "tanim": "Ein traditionsreicher Verein, der sich für den Schutz der Natur, den Erhalt der Kultur und die Gestaltung der Zukunft einsetzt. Er betreibt Projekte zu Meeresökologie, Kultur und ländlicher Entwicklung, unterstützt das Meeresleben mit künstlichen Riffen und entfernt Geisternetze aus dem Meer.",
+    "calismalar": [
+     "Künstliche Riffe",
+     "Geisternetze",
+     "Literaturtage der Insel Marmara",
+     "Netzwerk Marmara-Kulturen",
      "Marmara AKS"
     ]
    },
@@ -179,6 +209,16 @@
      "Historic buildings"
     ]
    },
+   "de": {
+    "tanim": "Ein Verein, der sich auf den Schutz des kulturellen Erbes der südlichen Marmara-Inseln und die Stärkung der Solidarität unter den Inselbewohnern konzentriert. Er arbeitet in Geschichte, Archäologie, Tourismus, Landwirtschaft und Fischerei und macht Oliven, Wein, Spezialitäten und Traditionen der Inseln bekannt.",
+    "calismalar": [
+     "Tourismuskommission",
+     "Oliven und Adakarası-Trauben",
+     "Hıdırellez",
+     "Inselspezialitäten",
+     "Historische Bauten"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -231,6 +271,15 @@
      "Ghost net clean-up"
     ]
    },
+   "de": {
+    "tanim": "Ein Verein, der das kulturelle Erbe des Dorfes Asmalı schützt und lebendig hält. Mit Festen, Festivals und Umweltarbeit hält er das Dorfleben lebendig und teilt Neuigkeiten und Veranstaltungen aus dem Dorf.",
+    "calismalar": [
+     "Kinderfest Asmalı",
+     "Open-Air-Filmfestival",
+     "Fischbrötchen-Festival",
+     "Geisternetz-Säuberung"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -268,6 +317,12 @@
      "Marmara Island Literature Days"
     ]
    },
+   "de": {
+    "tanim": "Eine ehrenamtliche Gemeinschaft, die den kulturellen Reichtum der Insel lebendig hält. Gemeinsam mit den Vereinen Gündoğdu und Galimi Çınarlı ist sie Mitveranstalter der Literaturtage der Insel Marmara.",
+    "calismalar": [
+     "Literaturtage der Insel Marmara"
+    ]
+   },
    "linkler": [
     [
      "Bilgi kaynağı: Gündoğdu STK listesi",
@@ -287,6 +342,12 @@
     "tanim": "An association active in Topağaç on Marmara Island. It contributes to the sustainability of village life and the development of the neighbourhood.",
     "calismalar": [
      "Village development"
+    ]
+   },
+   "de": {
+    "tanim": "Ein Verein im Ortsteil Topağaç auf der Insel Marmara. Er trägt zur Nachhaltigkeit des Dorflebens und zur Entwicklung des Ortes bei.",
+    "calismalar": [
+     "Dorfentwicklung"
     ]
    },
    "linkler": [
@@ -309,6 +370,12 @@
     "tanim": "A civil society initiative that researches and protects the cultural heritage of the Marmara Islands and aims to pass it on to future generations. The association's website is under construction.",
     "calismalar": [
      "Cultural heritage research"
+    ]
+   },
+   "de": {
+    "tanim": "Eine zivilgesellschaftliche Initiative, die das kulturelle Erbe der Marmara-Inseln erforscht, schützt und an künftige Generationen weitergeben will. Die Website des Vereins befindet sich im Aufbau.",
+    "calismalar": [
+     "Erforschung des Kulturerbes"
     ]
    },
    "linkler": [
@@ -336,6 +403,13 @@
     "calismalar": [
      "Village improvement",
      "Social solidarity"
+    ]
+   },
+   "de": {
+    "tanim": "Ein 2025 gegründeter Verein, der die Solidarität zwischen den Bewohnern von Paşalimanı und allen, die die Insel lieben, stärken und das Dorf verschönern will.",
+    "calismalar": [
+     "Dorfverschönerung",
+     "Soziale Solidarität"
     ]
    },
    "linkler": [
@@ -366,6 +440,16 @@
      "Nature walks",
      "Foster care",
      "Scholarships"
+    ]
+   },
+   "de": {
+    "tanim": "Ein Verein, der sich für Kinder und Jugendliche unter staatlicher Obhut einsetzt. Im Kinderdorf Kalben auf der Insel Ekinlik bietet er Kindern ein Sommerlager mit Kunstworkshops, Sport, Naturaktivitäten und psychosozialer Unterstützung.",
+    "calismalar": [
+     "Sommerlager im Kinderdorf Kalben",
+     "Kunstworkshops",
+     "Naturwanderungen",
+     "Pflegefamilien",
+     "Stipendien"
     ]
    },
    "linkler": [

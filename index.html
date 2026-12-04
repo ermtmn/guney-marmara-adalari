@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Adalar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<script src="assets/dil-de.js"></script>
 <script src="assets/dil.js"></script>
 <script src="assets/pwa.js"></script>
 <script src="assets/sayac.js"></script>
@@ -92,8 +93,9 @@
 </script>
 <script>
   const { L } = window.Dil;
-  const GUNLER = Dil.en ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-    : ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+  const GUNLER = Dil.sec(["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
   // Elle girilmiş veri (data/seferler.js) + firmaların sitesinden saatte bir çekilen tarifeler (data/tarifeler.js)
   const veri = window.SeferMotoru.tarifeUygula(window.SEFER_VERISI, window.TARIFE_VERISI);
   const iskeleler = veri.iskeleler;
@@ -214,8 +216,7 @@
     // İDO sezonu açılınca seferleri data/tarifeler.js ile otomatik gelir; o zamana kadar not gösterilir
     const idoVar = veri.hatlar.some(h => h.id === "ido");
     $("kaynak").innerHTML = (idoVar ? "" : `<div>${L("İDO'nun ada seferleri (Avşa, Marmara, Ekinlik) yalnızca yaz sezonunda yapılıyor; sezon açılınca otomatik eklenecek.",
-        "İDO's island sailings (Avşa, Marmara, Ekinlik) run only in the summer season; they will be added automatically when the season opens.")}</div>`)
-      + `<div style="margin-top:6px">${L("Güncelleme Tarihi", "Last updated")}: ${veri.guncelleme.split("-").reverse().join(".")}</div>`;
+        "İDO's island sailings (Avşa, Marmara, Ekinlik) run only in the summer season; they will be added automatically when the season opens.")}</div>`);
   }
 
   // --- İptal/Ek sefer duyuruları (data/duyurular.js, scripts/duyurular-guncelle.ps1 üretir) ---
@@ -225,8 +226,7 @@
   // Tarih filtresi: "guncel" = bugün ve sonrası (+ firmanın sitesinde hâlâ duran tarihsiz duyurular),
   // "tumu" = geçmiş dahil, "tarih" = seçilen gün. Tarihsiz duyurular ilk görüldükleri güne (yayin) göre seçilir.
   const dyFiltre = { mod: "guncel", tarih: "" };
-  const HAFTA_GUNU = Dil.en ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    : ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+  const HAFTA_GUNU = [GUNLER[6], ...GUNLER.slice(0, 6)];   // Date.getDay(): 0 = Pazar
   // Duyuru türleri (firmalar Türkçe yayımlar; etiketler çevrilir)
   const TUR_EN = { "İptal": "Cancelled", "Ek Sefer": "Extra sailing", "Sefer Değişikliği": "Schedule change" };
   const gunYaz = g => { const [y, a, d] = g.split("-"); return `${d}.${a}.${y} ${HAFTA_GUNU[new Date(+y, a - 1, +d).getDay()]}`; };
@@ -255,7 +255,8 @@
     document.querySelectorAll("#dyFiltre button").forEach(b => b.classList.toggle("secili", b.dataset.mod === dyFiltre.mod));
     if (!d) { $("iptalListe").innerHTML = `<p class="empty">${L("Duyurular şu an yüklenemedi.", "Announcements could not be loaded right now.")}</p>`; return; }
     const bugun = Motor.bugunTarih();
-    const bosMesaj = dyFiltre.mod === "tarih" ? L(`${gunYaz(dyFiltre.tarih)} için iptal/ek sefer duyurusu yok.`, `No cancellation or extra sailing announcements for ${gunYaz(dyFiltre.tarih)}.`)
+    const bosMesaj = dyFiltre.mod === "tarih" ? L(`${gunYaz(dyFiltre.tarih)} için iptal/ek sefer duyurusu yok.`, `No cancellation or extra sailing announcements for ${gunYaz(dyFiltre.tarih)}.`,
+        `Keine Ausfall- oder Zusatzfahrtmeldungen für ${gunYaz(dyFiltre.tarih)}.`)
       : dyFiltre.mod === "tumu" ? L("Kayıtlı iptal/ek sefer duyurusu yok.", "No saved cancellation or extra sailing announcements.")
       : L("Güney Marmara için güncel iptal/ek sefer duyurusu yok.", "No current cancellation or extra sailing announcements for the South Marmara islands.");
     $("iptalListe").innerHTML = d.firmalar.map(f => {
@@ -303,7 +304,8 @@
     KKR: ["💨", "Kuzeyli kuvvetli rüzgâr"], SCK: ["🌡️", "Sıcak"], SGK: ["🥶", "Soğuk"], HHY: ["🌧️", "Yağışlı"]
   };
   const YONLER = ["K", "KD", "D", "GD", "G", "GB", "B", "KB"];
-  const RUZGAR_ADI = Dil.en ? { K: "N", KD: "NE", D: "E", GD: "SE", G: "S", GB: "SW", B: "W", KB: "NW" }
+  const RUZGAR_ADI = Dil.de ? { K: "N", KD: "NO", D: "O", GD: "SO", G: "S", GB: "SW", B: "W", KB: "NW" }
+    : Dil.en ? { K: "N", KD: "NE", D: "E", GD: "SE", G: "S", GB: "SW", B: "W", KB: "NW" }
     : { K: "Yıldız", KD: "Poyraz", D: "Gündoğusu", GD: "Keşişleme", G: "Kıble", GB: "Lodos", B: "Batı", KB: "Karayel" };
   const HADISE_EN = {
     A: "Clear", AB: "Mostly clear", PB: "Partly cloudy", CB: "Cloudy", HY: "Light rain", Y: "Rain", KY: "Heavy rain",
@@ -341,7 +343,7 @@
       <div class="hv-ust"><span class="hv-ikon">${ikon}</span><span class="hv-derece">${g.enYuksek}°<small> / ${g.enDusuk}°</small></span></div>
       <div class="hv-satir">${metin}</div>
       <div class="hv-satir">${L("Rüzgâr", "Wind")}: <b>${ruzgarAdi(g.ruzgarYon)} ${bf} ${L("bofor", "Beaufort")}</b> (${g.ruzgarHiz} ${L("km/s", "km/h")})</div>
-      <div class="hv-satir">${L(`Nem: %${g.nemMin}–${g.nemMax}`, `Humidity: ${g.nemMin}–${g.nemMax}%`)}</div>
+      <div class="hv-satir">${L(`Nem: %${g.nemMin}–${g.nemMax}`, `Humidity: ${g.nemMin}–${g.nemMax}%`, `Luftfeuchte: ${g.nemMin}–${g.nemMax} %`)}</div>
       ${kuvvetli ? `<div class="hv-uyari">⚠️ ${L("Kuvvetli rüzgâr, sefer iptali olabilir", "Strong wind, sailings may be cancelled")}</div>` : ""}
     </div>`;
   }
@@ -352,14 +354,14 @@
     const kuvvet = enYuksekKuvvet(g.ruzgar);
     const uyari = kuvvet >= 6 || g.firtinaMarmara;
     return `<div class="hv-deniz${uyari ? " uyari" : ""}">
-      <div class="hv-ad">🌊 ${L("Marmara Denizi", "Sea of Marmara")}${Dil.en ? ` <span>(marine bulletin, in Turkish)</span>` : ""}</div>
+      <div class="hv-ad">🌊 ${L("Marmara Denizi", "Sea of Marmara")}${Dil.yabanci ? ` <span>${L("", "(marine bulletin, in Turkish)")}</span>` : ""}</div>
       <dl class="hv-liste">
         <dt>${L("Rüzgâr", "Wind")}</dt><dd>${kacis(g.ruzgar)}</dd>
         <dt>${L("Dalga", "Waves")}</dt><dd>${kacis(g.dalga)}</dd>
         <dt>${L("Görüş", "Visibility")}</dt><dd>${kacis(g.gorus)}</dd>
       </dl>
       ${g.firtinaMarmara ? `<div class="hv-uyari">⚠️ ${kacis(g.firtina)}</div>` : ""}
-      ${kuvvet >= 6 ? `<div class="hv-uyari">⚠️ ${L(`Denizde ${kuvvet} kuvvetine varan rüzgâr bekleniyor.`, `Winds up to force ${kuvvet} expected at sea.`)}</div>` : ""}
+      ${kuvvet >= 6 ? `<div class="hv-uyari">⚠️ ${L(`Denizde ${kuvvet} kuvvetine varan rüzgâr bekleniyor.`, `Winds up to force ${kuvvet} expected at sea.`, `Auf See wird Wind bis Stärke ${kuvvet} erwartet.`)}</div>` : ""}
     </div>`;
   }
 
@@ -411,7 +413,7 @@
     if (!b) {
       $("sonucBaslik").textContent = `${ad(a)} · ${GUNLER[g]}`;
       const filtreNot = durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : "";
-      $("sonuclar").innerHTML = `<p class="empty">${L(`${GUNLER[g]} günü ${ad(a)} iskelesinden sefer yok`, `No sailings from ${ad(a)} on ${GUNLER[g]}`)}${filtreNot}.</p>`;
+      $("sonuclar").innerHTML = `<p class="empty">${L(`${GUNLER[g]} günü ${ad(a)} iskelesinden sefer yok`, `No sailings from ${ad(a)} on ${GUNLER[g]}`, `Am ${GUNLER[g]} keine Abfahrten ab ${ad(a)}`)}${filtreNot}.</p>`;
     } else {
       const liste = seferBul(g, a, b);
       gosterilen = liste;
@@ -434,7 +436,7 @@
           <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime ekle", "Add to calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span><a class="bilet" href="${s.hat.bilet}" target="_blank" rel="noopener" data-sayac="bilet/${s.hat.id}" style="--opc:${s.hat.renk}">${L("Bilet Al", "Buy ticket")} ↗</a></div>
         </div>`;
       }).join("")
-      : `<p class="empty">${L(`Bu gün için ${ad(a)} → ${ad(b)} seferi yok`, `No ${ad(a)} → ${ad(b)} sailings on this day`)}${durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
+      : `<p class="empty">${L(`Bu gün için ${ad(a)} → ${ad(b)} seferi yok`, `No ${ad(a)} → ${ad(b)} sailings on this day`, `An diesem Tag keine Fahrten ${ad(a)} → ${ad(b)}`)}${durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
     }
     if (!b) gosterilen = [];
     simdiCiz();
@@ -544,9 +546,8 @@
     return null;
   }
 
-  const sureYaz = d => Dil.en
-    ? (d < 60 ? `${d} min` : `${Math.floor(d / 60)} h${d % 60 ? ` ${d % 60} min` : ""}`)
-    : (d < 60 ? `${d} dk` : `${Math.floor(d / 60)} sa${d % 60 ? ` ${d % 60} dk` : ""}`);
+  const SURE = Dil.sec(["dk", "sa"], ["min", "h"], ["Min.", "Std."]);
+  const sureYaz = d => d < 60 ? `${d} ${SURE[0]}` : `${Math.floor(d / 60)} ${SURE[1]}${d % 60 ? ` ${d % 60} ${SURE[0]}` : ""}`;
 
   function simdiCiz() {
     const kutu = $("simdi");
@@ -555,7 +556,7 @@
     const n = sonrakiSefer(durum.nereden, durum.nereye);
     if (!n) { kutu.innerHTML = ""; return; }
     const s = n.sefer;
-    const ne = n.fark === 0 ? L(`<b>${sureYaz(n.kalan)}</b> sonra`, `in <b>${sureYaz(n.kalan)}</b>`) : n.fark === 1 ? L("yarın", "tomorrow") : GUNLER[n.gun];
+    const ne = n.fark === 0 ? L(`<b>${sureYaz(n.kalan)}</b> sonra`, `in <b>${sureYaz(n.kalan)}</b>`, `in <b>${sureYaz(n.kalan)}</b>`) : n.fark === 1 ? L("yarın", "tomorrow") : GUNLER[n.gun];
     const ust = `${ad(durum.nereden)} → ${ad(durum.nereye)} · ${n.fark === 0 ? L("sonraki gemi", "next ferry") : L("bugün başka sefer yok", "no more sailings today")}`;
     const goster = durum.gun !== n.gun ? `<button type="button" class="simdi-git" data-gun-git="${n.gun}">${L("Göster", "Show")}</button>` : "";
     kutu.innerHTML = `<div class="simdi${n.fark === 0 && n.kalan <= 30 ? " yakin" : ""}" style="--opc:${s.hat.renk}">
@@ -639,7 +640,7 @@
   // Telefonda sistemin paylaşım ekranı (WhatsApp, Instagram, Facebook...), masaüstünde seçim penceresi (assets/paylas.js)
   function seferPaylas(s) {
     const tarih = seferTarihi(s), m = seferMetni(s, tarih);
-    const link = `${location.href.split(/[?#]/)[0]}?nereden=${durum.nereden}&nereye=${durum.nereye}&gun=${durum.gun}${Dil.en ? "&dil=en" : ""}`;
+    const link = `${location.href.split(/[?#]/)[0]}?nereden=${durum.nereden}&nereye=${durum.nereye}&gun=${durum.gun}${Dil.yabanci ? "&dil=" + Dil.dil : ""}`;
     if (window.Sayac) Sayac.olay("paylas/sefer");
     Paylas.ac({ baslik: m.baslik, metin: [m.baslik, ...m.satirlar, "", L("Tüm seferler:", "All sailings:")].join("\n"), link });
   }

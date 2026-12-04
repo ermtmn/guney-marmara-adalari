@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Adalar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<script src="assets/dil-de.js"></script>
 <script src="assets/dil.js"></script>
 <script src="assets/pwa.js"></script>
 <script src="assets/sayac.js"></script>
@@ -91,7 +92,8 @@
   const LINK_EN = { "Web sitesi": "Website", "İletişim": "Contact", "E-posta": "Email", "Projeler": "Projects", "Çalışmalar": "Activities",
     "Bağış yap": "Donate", "Gönüllü ol": "Volunteer", "Üye ol": "Join", "Adadaki STK'lar": "NGOs on the island",
     "Çocuk Köyü şubesi": "Children's Village branch", "Kalben Çocuk Köyü": "Kalben Children's Village" };
-  const linkAdi = t => !Dil.en ? t : LINK_EN[t] || t.replace(/^Projeler:/, "Projects:").replace(/^Bilgi kaynağı:/, "Source:");
+  const linkAdi = t => !Dil.yabanci ? t : LINK_EN[t] ? L(t, LINK_EN[t])
+    : t.replace(/^Projeler:/, L("", "Projects:", "Projekte:")).replace(/^Bilgi kaynağı:/, L("", "Source:", "Quelle:"));
   const $ = id => document.getElementById(id);
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // Başka sayfadan gelen seçim: dernekler.html?ada=Ekinlik%20Adası
@@ -128,13 +130,13 @@
       <article class="dernek dernek-renkli" style="--accent:${adaRenk(d.ada)};--accent-soft:${adaRenk(d.ada)}1f">
         <div class="dernek-ust">
           <div class="dernek-bas">
-            ${d.logo ? `<img class="dernek-logo" src="${kacis(d.logo)}" alt="${kacis(L(`${d.ad} logosu`, `${d.ad} logo`))}" loading="lazy"${d.logoZemin ? ` style="background:${kacis(d.logoZemin)};border-color:${kacis(d.logoZemin)}"` : ""}>`
+            ${d.logo ? `<img class="dernek-logo" src="${kacis(d.logo)}" alt="${kacis(L(`${d.ad} logosu`, `${d.ad} logo`, `Logo: ${d.ad}`))}" loading="lazy"${d.logoZemin ? ` style="background:${kacis(d.logoZemin)};border-color:${kacis(d.logoZemin)}"` : ""}>`
               : `<div class="dernek-logo dernek-logo-yok" aria-hidden="true">${kacis(basHarfler(d.ad))}</div>`}
             <h2>${kacis(d.ad)}</h2>
           </div>
           <span class="ada-rozet">${adaSimge(d.ada)} ${kacis(adaGoster(d.ada))}</span>
         </div>
-        ${d.konum ? `<p class="dernek-konum">📍 ${kacis(d.konum)}</p>` : ""}
+        ${d.konum ? `<p class="dernek-konum">📍 ${kacis(Dil.yer(d.konum))}</p>` : ""}
         <p class="tanim">${kacis(alan(d, "tanim"))}</p>
         ${d.calismalar && d.calismalar.length ? `<div class="dernek-calisma">${alan(d, "calismalar").map(c => `<span>${kacis(c)}</span>`).join("")}</div>` : ""}
         <div class="dernek-linkler">
@@ -149,7 +151,7 @@
     const b = e.target.closest("[data-paylas]");
     if (!b) return;
     const d = veri.dernekler[+b.dataset.paylas];
-    const link = `${location.href.split(/[?#]/)[0]}?ada=${encodeURIComponent(d.ada)}${Dil.en ? "&dil=en" : ""}`;
+    const link = `${location.href.split(/[?#]/)[0]}?ada=${encodeURIComponent(d.ada)}${Dil.yabanci ? "&dil=" + Dil.dil : ""}`;
     if (window.Sayac) Sayac.olay("paylas/dernek");
     Paylas.ac({ baslik: d.ad, metin: `🤝 ${d.ad} (${adaGoster(d.ada)})\n${alan(d, "tanim")}`, link });
   };
@@ -174,7 +176,7 @@
       const ilk = form.querySelector(":invalid");
       sonuc.hidden = false; sonuc.className = "form-sonuc hata";
       const alanAdi = ilk.labels[0].textContent.replace("*", "").trim();
-      sonuc.textContent = L(`Lütfen "${alanAdi}" alanını kontrol edin.`, `Please check the "${alanAdi}" field.`);
+      sonuc.textContent = L(`Lütfen "${alanAdi}" alanını kontrol edin.`, `Please check the "${alanAdi}" field.`, `Bitte prüfen Sie das Feld „${alanAdi}“.`);
       ilk.focus();
       return;
     }

@@ -6,6 +6,9 @@
    "tel": "112",
    "en": {
     "ad": "Emergency (ambulance, fire, police, gendarmerie)"
+   },
+   "de": {
+    "ad": "Notruf (Rettungsdienst, Feuerwehr, Polizei, Gendarmerie)"
    }
   },
   {
@@ -13,6 +16,9 @@
    "tel": "158",
    "en": {
     "ad": "Coast Guard"
+   },
+   "de": {
+    "ad": "Küstenwache"
    }
   },
   {
@@ -20,6 +26,9 @@
    "tel": "182",
    "en": {
     "ad": "Ministry of Health line (hospitals, pharmacies)"
+   },
+   "de": {
+    "ad": "Gesundheitsministerium (Krankenhäuser, Apotheken)"
    }
   }
  ],
@@ -29,6 +38,9 @@
    "en": {
     "baslik": "Health"
    },
+   "de": {
+    "baslik": "Gesundheit"
+   },
    "kalemler": [
     {
      "ad": "Marmara Süleyman İlik İlçe Devlet Hastanesi",
@@ -36,6 +48,9 @@
      "not": "Okullar Mahallesi Aba Sokak No:100, Marmara Adası",
      "en": {
       "ad": "Marmara Süleyman İlik District State Hospital"
+     },
+     "de": {
+      "ad": "Staatliches Kreiskrankenhaus Marmara Süleyman İlik"
      }
     },
     {
@@ -44,6 +59,9 @@
      "not": "Avşa Mahallesi",
      "en": {
       "ad": "Avşa Family Health Centre (clinic)"
+     },
+     "de": {
+      "ad": "Familiengesundheitszentrum Avşa (Praxis)"
      }
     }
    ]
@@ -53,12 +71,18 @@
    "en": {
     "baslik": "Security and sea"
    },
+   "de": {
+    "baslik": "Sicherheit und Meer"
+   },
    "kalemler": [
     {
      "ad": "Marmara İlçe Jandarma Komutanlığı",
      "tel": "0266 885 56 16",
      "en": {
       "ad": "Marmara District Gendarmerie Command"
+     },
+     "de": {
+      "ad": "Kreis-Gendarmeriekommando Marmara"
      }
     },
     {
@@ -66,6 +90,9 @@
      "tel": "0266 885 61 78",
      "en": {
       "ad": "Marmara District Police Office"
+     },
+     "de": {
+      "ad": "Polizeiwache Marmara"
      }
     },
     {
@@ -73,6 +100,9 @@
      "tel": "0266 885 56 20",
      "en": {
       "ad": "Coastal Safety (Kıyı Emniyeti)"
+     },
+     "de": {
+      "ad": "Küstensicherheit (Kıyı Emniyeti)"
      }
     },
     {
@@ -80,11 +110,17 @@
      "tel": "0266 885 59 95",
      "en": {
       "ad": "Marmara Harbour Master"
+     },
+     "de": {
+      "ad": "Hafenbehörde Marmara"
      }
     }
    ]
   }
  ],
+ "de": {
+  "not": "Marmara, Avşa und Ekinlik gehören zum Landkreis Marmara, Paşalimanı zum Landkreis Erdek. Für Paşalimanı ist keine eigene Gesundheitseinrichtung verzeichnet; im Notfall rufen Sie 112 an."
+ },
  "en": {
   "not": "Marmara, Avşa and Ekinlik belong to Marmara district; Paşalimanı belongs to Erdek district. No separate health unit is listed for Paşalimanı; in an emergency call 112."
  },

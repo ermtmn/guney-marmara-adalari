@@ -2,6 +2,32 @@
  "adalar": [
   {
    "id": "ekinlik",
+   "de": {
+    "ad": "Insel Ekinlik",
+    "slogan": "Das verborgene Paradies des Marmarameers",
+    "ozet": "Eine kleine, herzliche Insel von etwa 1,5 km² direkt vor dem Golf von Erdek. Abseits des Trubels, mit Steinhäusern, Windmühlen und stillen Buchten, ist sie das ganze Jahr über ein Ort für alle, die Ruhe suchen.",
+    "bilgiler": [
+     [
+      "Verwaltung",
+      "Landkreis Marmara, Balıkesir"
+     ],
+     [
+      "Früherer Name",
+      "Koutali (griechisch für „Löffel“)"
+     ],
+     [
+      "Größe",
+      "Etwa 1,5 km²"
+     ]
+    ],
+    "onecikanlar": [
+     "Die seit byzantinischer Zeit besiedelte Insel hat die Ruinen eines Klosters aus dieser Epoche.",
+     "Auf der Insel stehen drei Windmühlen, eine davon von 1877. Die Windmühle ist das Wahrzeichen der Insel und ihres Vereins.",
+     "Die Steinhäuser und engen Gassen des alten griechischen Dorfes bewahren den historischen Charakter der Insel.",
+     "Im Sommer bringen das Drachenfest, ein Basar und Freiluftveranstaltungen Inselbewohner und Gäste zusammen.",
+     "Das Kinderdorf Kalben bietet jeden Sommer ein Ferienlager auf der Insel für Kinder unter staatlicher Obhut."
+    ]
+   },
    "en": {
     "ad": "Ekinlik Island",
     "slogan": "The hidden paradise of Marmara",
@@ -62,6 +88,32 @@
   },
   {
    "id": "marmara",
+   "de": {
+    "ad": "Insel Marmara",
+    "slogan": "Die Insel des Marmors und der Oliven",
+    "ozet": "Die größte Insel im Marmarameer und Zentrum des Landkreises Marmara. Mit seit der Antike abgebautem Marmor, Olivenhainen, ruhigen Dörfern und Kulturveranstaltungen hat sie das am tiefsten verwurzelte Inselleben.",
+    "bilgiler": [
+     [
+      "Verwaltung",
+      "Kreisstadt Marmara, Balıkesir"
+     ],
+     [
+      "Antiker Name",
+      "Prokonnesos"
+     ],
+     [
+      "Dörfer",
+      "Saraylar, Gündoğdu, Çınarlı, Asmalı, Topağaç"
+     ]
+    ],
+    "onecikanlar": [
+     "Die Insel verdankt ihren Namen dem berühmten Marmor, der hier seit Jahrhunderten bearbeitet wird. Prokonnesischer Marmor wurde in der Antike in vielen Bauwerken verwendet, vor allem in Istanbul.",
+     "Im Freilichtmuseum von Saraylar sind Marmorwerke aus der Antike ausgestellt.",
+     "Oliven sind die Grundlage von Wirtschaft und Küche der Insel. Der Olivenanbau wird über eine Genossenschaft betrieben.",
+     "Jedes Jahr am ersten Augustwochenende finden die Literaturtage der Insel Marmara statt.",
+     "Dörfer wie Gündoğdu, Çınarlı, Asmalı und Topağaç zeichnen sich durch ruhige Buchten und naturnahes Leben aus."
+    ]
+   },
    "en": {
     "ad": "Marmara Island",
     "slogan": "The island of marble and olives",
@@ -123,6 +175,31 @@
   },
   {
    "id": "avsa",
+   "de": {
+    "ad": "Insel Avşa",
+    "slogan": "Die Insel der Strände und Weinberge",
+    "ozet": "Mit feinen Sandstränden, klarem Wasser und lebhaften Sommern ist sie die bekannteste Ferieninsel im südlichen Marmarameer. Bekannt ist sie auch für die Adakarası-Traube aus ihren Weinbergen und ihre Weine.",
+    "bilgiler": [
+     [
+      "Verwaltung",
+      "Landkreis Marmara, Balıkesir"
+     ],
+     [
+      "Antiker Name",
+      "Aphousia"
+     ],
+     [
+      "Orte",
+      "Avşa Zentrum, Yiğitler"
+     ]
+    ],
+    "onecikanlar": [
+     "Ihre feinen Sandstrände, allen voran Altınkum, machen die Insel im Sommer zu einem der belebtesten Urlaubsorte.",
+     "Die inseleigene Adakarası-Traube und ihre Weine sind das Wahrzeichen der Insel; zur Weinlese gibt es Verkostungen und Veranstaltungen.",
+     "In byzantinischer Zeit als Aphousia bekannt, diente die Insel damals als Verbannungsort.",
+     "Das Dorf Yiğitler auf der Rückseite der Insel ist mit alten Steinbauten und ruhiger Atmosphäre ein Winkel abseits des belebten Zentrums."
+    ]
+   },
    "en": {
     "ad": "Avşa Island",
     "slogan": "The island of beaches and vineyards",
@@ -181,6 +258,32 @@
   },
   {
    "id": "pasalimani",
+   "de": {
+    "ad": "Insel Paşalimanı",
+    "slogan": "Eine verborgene Insel mit ruhigen Dörfern und natürlichen Buchten",
+    "ozet": "Eine ruhige Insel direkt vor Erdek, deren kleine Dörfer vom Massentourismus unberührt geblieben sind. Natürliche Buchten, Olivenhaine und frischer Fisch machen sie zum Liebling aller, die einen stillen Urlaub suchen.",
+    "bilgiler": [
+     [
+      "Verwaltung",
+      "Landkreis Erdek, Balıkesir"
+     ],
+     [
+      "Antiker Name",
+      "Halone"
+     ],
+     [
+      "Dörfer",
+      "Paşalimanı, Harmanlı, Balıklı, Poyrazlı, Tuzla"
+     ]
+    ],
+    "onecikanlar": [
+     "Die erste Besiedlung der Insel reicht bis in die Kupfersteinzeit zurück; ihr antiker Name war Halone.",
+     "Der Legende nach hat die Insel ihren heutigen Namen von Lala Mustafa Pascha, der hier auf der Rückkehr aus Zypern vor einem Sturm Schutz suchte.",
+     "Die Insel besteht aus fünf kleinen Dörfern: Paşalimanı, Harmanlı, Balıklı, Poyrazlı und Tuzla.",
+     "Einheimische Oliven und Olivenöl, Weine aus Inseltrauben und täglich gefangener Fisch sind die Grundlage der Inselküche.",
+     "Eine Insel zum Erholen, mit ruhigen Buchten und unberührter Natur."
+    ]
+   },
    "en": {
     "ad": "Paşalimanı Island",
     "slogan": "A hidden island of quiet villages and natural coves",
