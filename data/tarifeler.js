@@ -1,6 +1,6 @@
 // Bu dosya scripts/tarife-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.TARIFE_VERISI = {
-  "guncelleme": "2026-12-04T10:22",
+  "guncelleme": "2026-12-04T12:10",
   "hatlar": {
     "gestas": {
       "duraklar": [
@@ -158,7 +158,7 @@ window.TARIFE_VERISI = {
         ]
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-04T10:22",
+      "sonBasarili": "2026-12-04T12:10",
       "sonDegisiklik": "2026-11-25T21:56"
     },
     "cnr-roro": {
@@ -311,7 +311,7 @@ window.TARIFE_VERISI = {
         }
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-04T10:22",
+      "sonBasarili": "2026-12-04T12:10",
       "sonDegisiklik": "2026-11-25T21:56"
     },
     "marmara-roro": {
@@ -323,7 +323,7 @@ window.TARIFE_VERISI = {
       "yeniGorseller": [
         "https://www.marmararoro.com/uploads/images/2026-11/6b091d1de0e07.jpeg"
       ],
-      "sonBasarili": "2026-12-04T10:22"
+      "sonBasarili": "2026-12-04T12:10"
     },
     "ido": {
       "durum": "hata",
