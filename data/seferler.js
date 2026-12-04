@@ -56,7 +56,7 @@ window.SEFER_VERISI = {
       kaynak: "https://gdu.com.tr/sefer-tarifeleri",
       duyurular: "https://www.gdu.com.tr/gduonline/duyurular",
       bilet: "https://online.gdu.com.tr/bilet-al#bilet",
-      telefon: { genel: "444 0 752", genelAd: "Çağrı merkezi (7/24)", iskele: {} },
+      telefon: { genel: "444 0 752", genelAd: "Çağrı merkezi", iskele: {} },
       duraklar: [
         "AVSA", "EKINLIK", "MARMARA", "BALIKLI", "ERDEK", "BALIKLI", "AVSA", "EKINLIK", "MARMARA",
         "EKINLIK", "AVSA", "BALIKLI", "ERDEK", "BALIKLI", "MARMARA", "EKINLIK", "AVSA"
