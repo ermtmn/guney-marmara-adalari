@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-04T23:53",
+ "guncelleme": "2026-12-05T00:53",
  "firmalar": [
   {
    "isletmeci": "Gestaş",
@@ -28,7 +28,7 @@
      "tarih": "2026-12-03",
      "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1046b752c79.jpeg",
      "yayin": "2026-12-04",
-     "aktif": true
+     "aktif": false
     },
     {
      "tur": "İptal",
@@ -37,7 +37,7 @@
      "tarih": "2026-12-02",
      "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b0eb5604cc30.jpeg",
      "yayin": "2026-12-04",
-     "aktif": true
+     "aktif": false
     }
    ]
   },

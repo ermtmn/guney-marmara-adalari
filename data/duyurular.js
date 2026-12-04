@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-04T23:53",
+  "guncelleme": "2026-12-05T00:53",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -29,7 +29,7 @@ window.DUYURU_VERISI = {
           "tarih": "2026-12-03",
           "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1046b752c79.jpeg",
           "yayin": "2026-12-04",
-          "aktif": true
+          "aktif": false
         },
         {
           "tur": "İptal",
@@ -38,7 +38,7 @@ window.DUYURU_VERISI = {
           "tarih": "2026-12-02",
           "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b0eb5604cc30.jpeg",
           "yayin": "2026-12-04",
-          "aktif": true
+          "aktif": false
         }
       ]
     },
