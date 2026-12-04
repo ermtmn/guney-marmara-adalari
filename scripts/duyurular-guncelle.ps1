@@ -74,7 +74,12 @@ try {
 
   # Görsel duyurular: /uploads/announcements/... altındaki resimler
   $resimler = [regex]::Matches($c, '(?i)<img[^>]+src="([^"]*/uploads/announcements/[^"]+\.(?:jpe?g|png|webp))"') |
-    ForEach-Object { $u = $_.Groups[1].Value; if ($u -notmatch '^https?://') { $u = $taban + "/" + $u.TrimStart("/") }; $u } |
+    ForEach-Object {
+      $u = $_.Groups[1].Value
+      if ($u -notmatch '^https?://') { $u = $taban + "/" + $u.TrimStart("/") }
+      # Sunucu adresleri sıkıştırıp değişken kodla verir: x6b0e...jpeg.pagespeed.ic.MakLKSuhhX.jpg -> 6b0e...jpeg
+      $u -replace '/x([^/]+?\.(?:jpe?g|png|webp))\.pagespeed\.[^/]+$', '/$1'
+    } |
     Select-Object -Unique
   foreach ($u in $resimler) {
     if ($arsiv.Contains($u) -or -not $ocrVar) { continue }
@@ -98,6 +103,8 @@ foreach ($u in $arsiv.Keys) {
   $a = $arsiv[$u]
   $gun = if ($a.tarih) { $a.tarih } else { "$($a.ilkGorulme)".Substring(0, 10) }
   if ($gun -lt $sinir) { continue }
+  # Aynı duyuru farklı adresle ikinci kez gelirse (aynı tarih ve metin) tekrar eklenmez
+  if (@($yeniArsiv.Values | Where-Object { $_.tarih -eq $a.tarih -and $_.metin -eq $a.metin }).Count) { continue }
   $yeniArsiv[$u] = $a
 }
 $f.duyurular += @($yeniArsiv.Keys | ForEach-Object {
