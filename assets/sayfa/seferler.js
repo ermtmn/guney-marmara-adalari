@@ -320,10 +320,10 @@ function ciz() {
 
   const a = durum.nereden, b = durum.nereye, g = durum.gun;
   if (b && window.Sayac) Sayac.olay(`rota/${a}-${b}`, `${iskeleler[a] || a} → ${iskeleler[b] || b}`);
-  $("sonucBaslik").textContent = `${ad(a)} → ${ad(b)} · ${GUNLER[g]}`;
+  $("sonucBaslik").textContent = `${ad(a)} → ${ad(b)} | ${GUNLER[g]}`;
 
   if (!b) {
-    $("sonucBaslik").textContent = `${ad(a)} · ${GUNLER[g]}`;
+    $("sonucBaslik").textContent = `${ad(a)} | ${GUNLER[g]}`;
     const filtreNot = durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : "";
     $("sonuclar").innerHTML = `<p class="empty">${L(`${GUNLER[g]} günü ${adH(a)} iskelesinden sefer yok`, `No sailings from ${adH(a)} on ${GUNLER[g]}`, `Am ${GUNLER[g]} keine Abfahrten ab ${adH(a)}`)}${filtreNot}.</p>`;
   } else {
@@ -344,7 +344,6 @@ function ciz() {
         </div>
         <div class="t-arr">${varis}</div>
         <div class="t-meta">${aracRozet(s.hat)}<span>${guzergah}${devam}</span></div>
-        ${s.hat.uyari ? `<div class="t-meta small">⚠️ ${kacis(L(s.hat.uyari, s.hat.uyariEn))}</div>` : ""}
         <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime Ekle", "Add to Calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span><a class="bilet" href="${kacis(guvenliUrl(s.hat.bilet))}" target="_blank" rel="noopener noreferrer" data-sayac="bilet/${kacis(s.hat.id)}" style="--opc:${kacis(s.hat.renk)}">${L("Bilet Al", "Buy Ticket")} ↗</a></div>
       </div>`;
     }).join("")

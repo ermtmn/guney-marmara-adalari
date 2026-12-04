@@ -114,7 +114,7 @@
   const trTarih = s => s ? s.slice(0, 10).split("-").reverse().join(".") : "";
 
   // Firmaların sitesinden saatte bir çekilen tarifeleri (data/tarifeler.js) elle girilmiş verinin üzerine uygular.
-  // Okunamayan firmada elle girilmiş saatler kalır ve hat.uyari ile kullanıcıya not gösterilir.
+  // Okunamayan firmada en son bilinen saatler kalır (yönetici GitHub bildirimiyle haberdar edilir).
   // --- Güvenlik: firmaların sitesinden otomatik gelen veriyi kullanmadan önce temizle ---
   // data/tarifeler.js başka sitelerden okunur; o siteler ele geçirilse bile buradan sayfaya kod sızmasın diye
   // saatler, iskele kodları, renkler ve bağlantılar beklenen biçimde değilse atılır, metinler kısaltılır.
@@ -178,13 +178,8 @@
         if (h.tip === "seferler" && t.seferler) k.seferler = t.seferler;
       }
       if (t.durum === "ok" && h.tip !== "kalkislar") k.tarife = "Firmanın sitesinden saatte bir otomatik alınır";
-      if (t.durum === "eski") k.uyari = `Tarife ${trTarih(t.sonBasarili)} tarihinde firmanın sitesinden alındı; kesin saat için firmayı arayın.`;
-      if (t.durum === "hata") k.uyari = "Tarife şu an firmanın sitesinden alınamadı; kesin saat için firmayı arayın.";
-      if (t.durum === "yeni-gorsel") k.uyari = "Firma yeni bir tarife yayımladı, bu saatler henüz güncellenmedi; kesin saat için firmayı arayın.";
-      // İngilizce karşılığı (site/uygulama İngilizce açıldığında)
-      if (t.durum === "eski") k.uyariEn = `Timetable taken from the operator's website on ${trTarih(t.sonBasarili)}; call the operator for exact times.`;
-      if (t.durum === "hata") k.uyariEn = "The timetable could not be retrieved from the operator's website right now; call the operator for exact times.";
-      if (t.durum === "yeni-gorsel") k.uyariEn = "The operator has published a new timetable and these times have not been updated yet; call the operator for exact times.";
+      // Tarife okunamazsa ya da firma yeni tarife koyarsa kullanıcıya uyarı gösterilmez; son doğru bilinen saatler
+      // gösterilmeye devam eder. Yöneticiye GitHub'da bildirim (issue) açılır: .github/workflows/veri-guncelle.yml
       return k;
     });
     // Sezonluk firmalar (İDO): data/seferler.js'te olmayan, tamamen siteden gelen hatlar ve iskeleleri

@@ -137,6 +137,7 @@ a.bilet:hover { filter: brightness(1.1); }
 .bildirim-dugme:hover { border-color: var(--opc); }
 .bildirim-dugme[aria-pressed="true"] { background: var(--opc); border-color: var(--opc); color: #fff; }
 .dy-bildirim-not { margin: 0 0 10px; }
+.sonuc-not { margin: -6px 0 12px; }
 .dy { padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem; }
 .dy:first-of-type { border-top: 0; }
 .dy-metin { margin-top: 2px; }

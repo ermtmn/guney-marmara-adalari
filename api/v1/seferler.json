@@ -629,9 +629,7 @@
    "notlar": [
     "Gerekli hallerde (aşırı yoğunluk, geminin bir tarafta kalması gibi) ek sefer düzenlenir."
    ],
-   "tarifeDurum": "yeni-gorsel",
-   "uyari": "Firma yeni bir tarife yayımladı, bu saatler henüz güncellenmedi; kesin saat için firmayı arayın.",
-   "uyariEn": "The operator has published a new timetable and these times have not been updated yet; call the operator for exact times."
+   "tarifeDurum": "yeni-gorsel"
   },
   {
    "id": "cnr-roro",
