@@ -14,6 +14,16 @@
     "Yangına hazırlık",
     "Ağaçlandırma"
    ],
+   "en": {
+    "tanim": "An association that follows Ekinlik Island's needs and aims to be the voice of the islanders. It works on transport, environmental improvement, fire preparedness and tree planting, and keeps the island's social life alive with cultural events.",
+    "calismalar": [
+     "Kite Festival",
+     "Ekinlik Island Charity Fair",
+     "Book talks",
+     "Fire preparedness",
+     "Tree planting"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -50,6 +60,16 @@
     "Teneke Kayık",
     "Ada Okuryazarlığı / Mavi Okul"
    ],
+   "en": {
+    "tanim": "An association founded on respect for people, the ecological balance and historical and cultural heritage. It supports rural development and tourism through work in farming, tourism, livestock and culture, and runs arts and culture projects on Marmara, Avşa and Ekinlik islands.",
+    "calismalar": [
+     "Marmara Island Literature Days",
+     "Marmara AKS",
+     "Slow Food Community",
+     "Teneke Kayık (Tin Boat)",
+     "Island literacy / Blue School"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -90,6 +110,16 @@
     "Marmara Kültürleri Ağı",
     "Marmara AKS"
    ],
+   "en": {
+    "tanim": "A long-established association working to protect nature, keep culture alive and build the future. It runs projects in marine ecology, culture and rural development, supports sea life with artificial reefs and clears ghost nets from the sea.",
+    "calismalar": [
+     "Artificial reefs",
+     "Ghost nets",
+     "Marmara Island Literature Days",
+     "Marmara Cultures Network",
+     "Marmara AKS"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -139,6 +169,16 @@
     "Adaya has lezzetler",
     "Tarihi yapılar"
    ],
+   "en": {
+    "tanim": "An association focused on protecting the cultural heritage of the South Marmara Islands and strengthening solidarity among islanders. It works in history, archaeology, tourism, farming and fishing, and promotes the islands' olives, wine, food and traditions.",
+    "calismalar": [
+     "Tourism Committee",
+     "Olives and Adakarası grapes",
+     "Hıdırellez",
+     "Island specialities",
+     "Historic buildings"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -182,6 +222,15 @@
     "Balık Ekmek Festivali",
     "Hayalet ağ temizliği"
    ],
+   "en": {
+    "tanim": "An association working to protect and keep alive the cultural heritage of Asmalı village. It keeps village life lively with fairs, festivals and environmental work, and shares village news and events.",
+    "calismalar": [
+     "Asmalı Children's Fair",
+     "Open-Air Film Festival",
+     "Fish Sandwich Festival",
+     "Ghost net clean-up"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -213,6 +262,12 @@
    "calismalar": [
     "Marmara Adası Edebiyat Günleri"
    ],
+   "en": {
+    "tanim": "A volunteer community working to keep the island's cultural riches alive. Together with the Gündoğdu and Galimi Çınarlı associations, it co-organises the Marmara Island Literature Days.",
+    "calismalar": [
+     "Marmara Island Literature Days"
+    ]
+   },
    "linkler": [
     [
      "Bilgi kaynağı: Gündoğdu STK listesi",
@@ -228,6 +283,12 @@
    "calismalar": [
     "Köy kalkınması"
    ],
+   "en": {
+    "tanim": "An association active in Topağaç on Marmara Island. It contributes to the sustainability of village life and the development of the neighbourhood.",
+    "calismalar": [
+     "Village development"
+    ]
+   },
    "linkler": [
     [
      "Bilgi kaynağı: Gündoğdu STK listesi",
@@ -244,6 +305,12 @@
    "calismalar": [
     "Kültürel miras araştırmaları"
    ],
+   "en": {
+    "tanim": "A civil society initiative that researches and protects the cultural heritage of the Marmara Islands and aims to pass it on to future generations. The association's website is under construction.",
+    "calismalar": [
+     "Cultural heritage research"
+    ]
+   },
    "linkler": [
     [
      "Web sitesi",
@@ -264,6 +331,13 @@
     "Köy güzelleştirme",
     "Sosyal dayanışma"
    ],
+   "en": {
+    "tanim": "An association founded in 2025 to strengthen solidarity among the people of Paşalimanı village and those who love the island, and to improve the village.",
+    "calismalar": [
+     "Village improvement",
+     "Social solidarity"
+    ]
+   },
    "linkler": [
     [
      "Bilgi kaynağı: Dernek Gücü",
@@ -284,6 +358,16 @@
     "Koruyucu ailelik",
     "Burs desteği"
    ],
+   "en": {
+    "tanim": "An association working for children and young people under state protection. At Kalben Children's Village on Ekinlik Island, it offers children a summer camp full of art workshops, sports, nature activities and psychosocial support.",
+    "calismalar": [
+     "Kalben Children's Village summer camp",
+     "Art workshops",
+     "Nature walks",
+     "Foster care",
+     "Scholarships"
+    ]
+   },
    "linkler": [
     [
      "Kalben Çocuk Köyü",

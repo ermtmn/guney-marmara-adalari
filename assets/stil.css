@@ -171,6 +171,10 @@ main { padding-top: 4px; }
 .menu a { color: #fff; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
 .menu a:hover { background: rgba(255,255,255,.22); }
+/* Dil düğmesi (assets/dil.js): menünün sağ ucunda */
+.menu .dil-dugme { margin-left: auto; font: inherit; font-size: .8rem; font-weight: 800; letter-spacing: .04em; color: #fff;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 5px 11px; min-height: 32px; cursor: pointer; }
+.menu .dil-dugme:hover { background: rgba(255,255,255,.25); }
 .menu a[aria-current="page"] { background: #fff; color: #0a4f7c; border-color: #fff; }
 
 /* Dernekler sayfası */

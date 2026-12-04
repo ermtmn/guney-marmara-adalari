@@ -3,6 +3,7 @@
 // logo: derneğin kendi sitesinden alınmış resmi logosu (assets/dernekler/)
 // logoZemin: logo açık renkliyse arkasına konacak zemin rengi (isteğe bağlı)
 // calismalar: öne çıkan çalışma ve projeler (kısa etiketler)
+// en: İngilizce tanım ve çalışmalar (site İngilizce açıldığında; dernek adları özgün haliyle kalır)
 // linkler: [görünen ad, adres]. İlk link "ana" düğme olarak gösterilir.
 window.DERNEK_VERISI = {
   guncelleme: "2026-11-25",
@@ -14,6 +15,7 @@ window.DERNEK_VERISI = {
       konum: "Ekinlik, Marmara / Balıkesir",
       tanim: "Ekinlik Adası'nın ihtiyaçlarını takip eden ve ada halkının sesi olmayı amaçlayan dernek. Ulaşım, çevre düzenlemesi, yangına hazırlık ve ağaçlandırma gibi konularda çalışıyor; kültürel etkinliklerle adanın sosyal yaşamını canlı tutuyor.",
       calismalar: ["Uçurtma Festivali", "Ekinlik Adası Kermesi", "Kitap sohbetleri", "Yangına hazırlık", "Ağaçlandırma"],
+      en: {"tanim": "An association that follows Ekinlik Island's needs and aims to be the voice of the islanders. It works on transport, environmental improvement, fire preparedness and tree planting, and keeps the island's social life alive with cultural events.", "calismalar": ["Kite Festival", "Ekinlik Island Charity Fair", "Book talks", "Fire preparedness", "Tree planting"]},
       linkler: [
         ["Web sitesi", "https://www.ekinlikadasi.com/"],
         ["İletişim", "https://www.ekinlikadasi.com/%C4%B0leti%C5%9Fim/"],
@@ -29,6 +31,7 @@ window.DERNEK_VERISI = {
       konum: "Çınarlı (Galimi) Mahallesi, Marmara / Balıkesir",
       tanim: "İnsana, ekolojik dengeye ve tarihsel-kültürel mirasa saygıyı ilke edinen dernek. Tarım, turizm, hayvancılık ve kültür alanındaki çalışmalarla kırsal kalkınmayı ve turizmi destekliyor; Marmara, Avşa ve Ekinlik adalarında kültür-sanat projeleri yürütüyor.",
       calismalar: ["Marmara Adası Edebiyat Günleri", "Marmara AKS", "Slow Food Topluluğu", "Teneke Kayık", "Ada Okuryazarlığı / Mavi Okul"],
+      en: {"tanim": "An association founded on respect for people, the ecological balance and historical and cultural heritage. It supports rural development and tourism through work in farming, tourism, livestock and culture, and runs arts and culture projects on Marmara, Avşa and Ekinlik islands.", "calismalar": ["Marmara Island Literature Days", "Marmara AKS", "Slow Food Community", "Teneke Kayık (Tin Boat)", "Island literacy / Blue School"]},
       linkler: [
         ["Web sitesi", "https://galimicinarlidernegi.com/"],
         ["Projeler: Marmara AKS", "https://marmaraaks.galimicinarlidernegi.com/"],
@@ -45,6 +48,7 @@ window.DERNEK_VERISI = {
       konum: "Gündoğdu Mahallesi, Marmara / Balıkesir · 1988",
       tanim: "Doğayı korumak, kültürü yaşatmak ve geleceği inşa etmek için çalışan köklü dernek. Deniz ekolojisi, kültür ve kırsal kalkınma alanında projeler yürütüyor; yapay resiflerle deniz yaşamını destekliyor, denizdeki hayalet ağları temizliyor.",
       calismalar: ["Yapay Resifler", "Hayalet Ağlar", "Marmara Adası Edebiyat Günleri", "Marmara Kültürleri Ağı", "Marmara AKS"],
+      en: {"tanim": "A long-established association working to protect nature, keep culture alive and build the future. It runs projects in marine ecology, culture and rural development, supports sea life with artificial reefs and clears ghost nets from the sea.", "calismalar": ["Artificial reefs", "Ghost nets", "Marmara Island Literature Days", "Marmara Cultures Network", "Marmara AKS"]},
       linkler: [
         ["Web sitesi", "https://gundogduder.com/"],
         ["Projeler", "https://gundogduder.com/projeler"],
@@ -64,6 +68,7 @@ window.DERNEK_VERISI = {
       konum: "Marmara / Balıkesir · Güney Marmara Adaları geneli",
       tanim: "Güney Marmara Adaları'nın kültürel mirasını korumaya ve adalılar arasındaki dayanışmayı güçlendirmeye odaklanan dernek. Tarih, arkeoloji, turizm, tarım ve balıkçılık alanlarında çalışıyor; adaların zeytinini, şarabını, lezzetlerini ve geleneklerini tanıtıyor.",
       calismalar: ["Turizm Komisyonu", "Zeytin ve Adakarası", "Hıdırellez", "Adaya has lezzetler", "Tarihi yapılar"],
+      en: {"tanim": "An association focused on protecting the cultural heritage of the South Marmara Islands and strengthening solidarity among islanders. It works in history, archaeology, tourism, farming and fishing, and promotes the islands' olives, wine, food and traditions.", "calismalar": ["Tourism Committee", "Olives and Adakarası grapes", "Hıdırellez", "Island specialities", "Historic buildings"]},
       linkler: [
         ["Web sitesi", "https://marmader.org.tr/"],
         ["İletişim", "https://marmader.org.tr/iletisim/"],
@@ -81,6 +86,7 @@ window.DERNEK_VERISI = {
       konum: "Asmalı Mahallesi, Marmara / Balıkesir · 2001",
       tanim: "Asmalı köyünün kültürel mirasını korumak ve yaşatmak için çalışan dernek. Şenlikler, festivaller ve çevre çalışmalarıyla köy yaşamını canlı tutuyor, köyle ilgili haber ve etkinlikleri duyuruyor.",
       calismalar: ["Asmalı Çocuk Şenliği", "Açık Hava Film Festivali", "Balık Ekmek Festivali", "Hayalet ağ temizliği"],
+      en: {"tanim": "An association working to protect and keep alive the cultural heritage of Asmalı village. It keeps village life lively with fairs, festivals and environmental work, and shares village news and events.", "calismalar": ["Asmalı Children's Fair", "Open-Air Film Festival", "Fish Sandwich Festival", "Ghost net clean-up"]},
       linkler: [
         ["Web sitesi", "https://www.asmalider.org.tr/"],
         ["Çalışmalar", "https://asmalider.org.tr/calismalar"],
@@ -95,6 +101,7 @@ window.DERNEK_VERISI = {
       konum: "Marmara / Balıkesir",
       tanim: "Adanın kültürel zenginliklerini yaşatmaya çalışan gönüllü bir topluluk. Gündoğdu ve Galimi Çınarlı dernekleriyle birlikte Marmara Adası Edebiyat Günleri'nin ortak düzenleyicilerinden.",
       calismalar: ["Marmara Adası Edebiyat Günleri"],
+      en: {"tanim": "A volunteer community working to keep the island's cultural riches alive. Together with the Gündoğdu and Galimi Çınarlı associations, it co-organises the Marmara Island Literature Days.", "calismalar": ["Marmara Island Literature Days"]},
       linkler: [
         ["Bilgi kaynağı: Gündoğdu STK listesi", "https://gundogduder.com/marmara/stk"]
       ]
@@ -105,6 +112,7 @@ window.DERNEK_VERISI = {
       konum: "Topağaç Mahallesi, Marmara / Balıkesir",
       tanim: "Marmara Adası Topağaç Mahallesi'nde faaliyet gösteren dernek. Köy yaşamının sürdürülebilirliğine ve mahallenin kalkınmasına katkı sağlıyor.",
       calismalar: ["Köy kalkınması"],
+      en: {"tanim": "An association active in Topağaç on Marmara Island. It contributes to the sustainability of village life and the development of the neighbourhood.", "calismalar": ["Village development"]},
       linkler: [
         ["Bilgi kaynağı: Gündoğdu STK listesi", "https://gundogduder.com/marmara/stk"]
       ]
@@ -116,6 +124,7 @@ window.DERNEK_VERISI = {
       konum: "Marmara Adaları geneli",
       tanim: "Marmara Adaları'nın kültürel mirasını araştıran, koruyan ve gelecek kuşaklara aktarmayı amaçlayan bir sivil toplum girişimi. Derneğin web sitesi şu an yapım aşamasında.",
       calismalar: ["Kültürel miras araştırmaları"],
+      en: {"tanim": "A civil society initiative that researches and protects the cultural heritage of the Marmara Islands and aims to pass it on to future generations. The association's website is under construction.", "calismalar": ["Cultural heritage research"]},
       linkler: [
         ["Web sitesi", "https://www.marmarakulturelmiras.com/tr"],
         ["E-posta", "mailto:marmaraadalarikulturelmirasi@gmail.com"]
@@ -127,6 +136,7 @@ window.DERNEK_VERISI = {
       konum: "Paşalimanı Mahallesi, Erdek / Balıkesir · 2025",
       tanim: "Paşalimanı köylüleri ve adayı sevenler arasında dayanışmayı güçlendirmek ve köyü güzelleştirmek amacıyla 2025 yılında kurulan dernek.",
       calismalar: ["Köy güzelleştirme", "Sosyal dayanışma"],
+      en: {"tanim": "An association founded in 2025 to strengthen solidarity among the people of Paşalimanı village and those who love the island, and to improve the village.", "calismalar": ["Village improvement", "Social solidarity"]},
       linkler: [
         ["Bilgi kaynağı: Dernek Gücü", "https://dernekgucu.com/dernek/pasalimani-adasi-pasalimani-koyu-sosyal-dayanisma-ve-guzellestirme-dernegi"]
       ]
@@ -138,6 +148,7 @@ window.DERNEK_VERISI = {
       konum: "Kalben Çocuk Köyü, Ekinlik Adası",
       tanim: "Devlet koruması altındaki çocuklar ve gençler için çalışan dernek. Ekinlik Adası'ndaki Kalben Çocuk Köyü'nde çocuklara sanat atölyeleri, spor ve doğa etkinlikleri ile psikososyal destekle dolu bir yaz kampı sunuyor.",
       calismalar: ["Kalben Çocuk Köyü yaz kampı", "Sanat atölyeleri", "Doğa yürüyüşleri", "Koruyucu ailelik", "Burs desteği"],
+      en: {"tanim": "An association working for children and young people under state protection. At Kalben Children's Village on Ekinlik Island, it offers children a summer camp full of art workshops, sports, nature activities and psychosocial support.", "calismalar": ["Kalben Children's Village summer camp", "Art workshops", "Nature walks", "Foster care", "Scholarships"]},
       linkler: [
         ["Kalben Çocuk Köyü", "https://kalben.org.tr/kalben-cocuk-koyu/"],
         ["Web sitesi", "https://kalben.org.tr/"],

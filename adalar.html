@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Güney Marmara Adaları</title>
+<title data-en="South Marmara Islands">Güney Marmara Adaları</title>
 <link rel="icon" href="assets/logo-ada.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/stil.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,22 +12,24 @@
 <meta name="apple-mobile-web-app-title" content="Adalar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<script src="assets/dil.js"></script>
 <script src="assets/pwa.js"></script>
+<script src="assets/sayac.js"></script>
 </head>
 <body class="tema-ada">
 <header class="hero">
   <div class="hero-ic">
-    <nav class="menu" aria-label="Site menüsü">
-      <a href="index.html">⛴️ Seferler</a>
-      <a href="adalar.html" aria-current="page">🏝️ Adalar</a>
-      <a href="rehber.html">🧭 Rehber</a>
-      <a href="dernekler.html">🤝 Dernekler</a>
+    <nav class="menu" aria-label="Site menüsü" data-en-aria-label="Site menu">
+      <a href="index.html" data-en="⛴️ Ferries">⛴️ Seferler</a>
+      <a href="adalar.html" aria-current="page" data-en="🏝️ Islands">🏝️ Adalar</a>
+      <a href="rehber.html" data-en="🧭 Guide">🧭 Rehber</a>
+      <a href="dernekler.html" data-en="🤝 Associations">🤝 Dernekler</a>
     </nav>
     <div class="hero-baslik">
       <img class="logo" src="assets/logo-ada.svg" alt="" width="64" height="64">
-      <h1>Güney Marmara Adaları</h1>
+      <h1 data-en="South Marmara Islands">Güney Marmara Adaları</h1>
     </div>
-    <p class="hero-alt">Ekinlik, Marmara, Avşa ve Paşalimanı. Dört adanın tarihini, doğasını ve öne çıkan yerlerini yakından tanıyın.</p>
+    <p class="hero-alt" data-en="Ekinlik, Marmara, Avşa and Paşalimanı. Get to know the history, nature and highlights of the four islands.">Ekinlik, Marmara, Avşa ve Paşalimanı. Dört adanın tarihini, doğasını ve öne çıkan yerlerini yakından tanıyın.</p>
   </div>
   <svg class="hero-dalga" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,32 C180,58 360,6 540,26 C720,46 900,10 1080,28 C1260,46 1350,22 1440,30 L1440,60 L0,60 Z"></path>
@@ -35,7 +37,7 @@
 </header>
 <main>
   <section class="card">
-    <div class="filters-title" style="margin-top:0">Adaya git</div>
+    <div class="filters-title" style="margin-top:0" data-en="Go to island">Adaya git</div>
     <div class="chips" id="atla"></div>
   </section>
   <div id="adalar"></div>
@@ -49,8 +51,9 @@
   const $ = id => document.getElementById(id);
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sefer = window.SEFER_VERISI, dernek = window.DERNEK_VERISI;
+  const { L, alan } = window.Dil;
 
-  $("atla").innerHTML = ADA_VERISI.adalar.map(a => `<a class="chip" style="text-decoration:none" href="#${a.id}">${a.simge} ${kacis(a.ad)}</a>`).join("");
+  $("atla").innerHTML = ADA_VERISI.adalar.map(a => `<a class="chip" style="text-decoration:none" href="#${a.id}">${a.simge} ${kacis(alan(a, "ad"))}</a>`).join("");
 
   $("adalar").innerHTML = ADA_VERISI.adalar.map(a => {
     const dSayi = dernek.dernekler.filter(d => d.ada === a.dernekAdi).length;
@@ -59,19 +62,19 @@
       <div class="ada-bas">
         <span class="ada-simge" aria-hidden="true">${a.simge}</span>
         <div>
-          <h2>${kacis(a.ad)}</h2>
-          <p class="ada-slogan">${kacis(a.slogan)}</p>
+          <h2>${kacis(alan(a, "ad"))}</h2>
+          <p class="ada-slogan">${kacis(alan(a, "slogan"))}</p>
         </div>
       </div>
-      <p class="ada-ozet">${kacis(a.ozet)}</p>
-      <dl class="ada-bilgi">${a.bilgiler.map(([k, v]) => `<div><dt>${kacis(k)}</dt><dd>${kacis(v)}</dd></div>`).join("")}</dl>
-      <h3>Öne çıkanlar</h3>
-      <ul class="ada-liste">${a.onecikanlar.map(o => `<li>${kacis(o)}</li>`).join("")}</ul>
+      <p class="ada-ozet">${kacis(alan(a, "ozet"))}</p>
+      <dl class="ada-bilgi">${alan(a, "bilgiler").map(([k, v]) => `<div><dt>${kacis(k)}</dt><dd>${kacis(v)}</dd></div>`).join("")}</dl>
+      <h3>${L("Öne çıkanlar", "Highlights")}</h3>
+      <ul class="ada-liste">${alan(a, "onecikanlar").map(o => `<li>${kacis(o)}</li>`).join("")}</ul>
       <div class="ada-dugmeler">
-        <a class="ana" href="index.html?nereden=${a.seferNereden}&nereye=${a.iskeleler[0]}">⛴️ Sefer saatlerine bak</a>
-        <a href="rehber.html">🧭 Eczane ve önemli telefonlar</a>
-        ${dSayi ? `<a href="dernekler.html?ada=${encodeURIComponent(a.dernekAdi)}">🤝 Adanın dernekleri (${dSayi})</a>` : ""}
-        <button type="button" class="paylas-dugme" data-paylas="${a.id}">${Paylas.simge} Paylaş</button>
+        <a class="ana" href="index.html?nereden=${a.seferNereden}&nereye=${a.iskeleler[0]}">⛴️ ${L("Sefer saatlerine bak", "See ferry times")}</a>
+        <a href="rehber.html">🧭 ${L("Eczane ve önemli telefonlar", "Pharmacy and useful numbers")}</a>
+        ${dSayi ? `<a href="dernekler.html?ada=${encodeURIComponent(a.dernekAdi)}">🤝 ${L("Adanın dernekleri", "Island associations")} (${dSayi})</a>` : ""}
+        <button type="button" class="paylas-dugme" data-paylas="${a.id}">${Paylas.simge} ${L("Paylaş", "Share")}</button>
       </div>
     </article>`;
   }).join("");
@@ -80,7 +83,9 @@
     const b = e.target.closest("[data-paylas]");
     if (!b) return;
     const a = ADA_VERISI.adalar.find(x => x.id === b.dataset.paylas);
-    Paylas.ac({ baslik: a.ad, metin: `${a.simge} ${a.ad}: ${a.slogan}`, link: `${location.href.split(/[?#]/)[0]}#${a.id}` });
+    if (window.Sayac) Sayac.olay("paylas/ada");
+    Paylas.ac({ baslik: alan(a, "ad"), metin: `${a.simge} ${alan(a, "ad")}: ${alan(a, "slogan")}`,
+      link: `${location.href.split(/[?#]/)[0]}${Dil.en ? "?dil=en" : ""}#${a.id}` });
   };
 </script>
 </body>

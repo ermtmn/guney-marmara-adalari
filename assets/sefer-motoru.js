@@ -129,6 +129,10 @@
       if (t.durum === "eski") k.uyari = `Tarife ${trTarih(t.sonBasarili)} tarihinde firmanın sitesinden alındı; kesin saat için firmayı arayın.`;
       if (t.durum === "hata") k.uyari = "Tarife şu an firmanın sitesinden alınamadı; kesin saat için firmayı arayın.";
       if (t.durum === "yeni-gorsel") k.uyari = "Firma yeni bir tarife yayımladı, bu saatler henüz güncellenmedi; kesin saat için firmayı arayın.";
+      // İngilizce karşılığı (site/uygulama İngilizce açıldığında)
+      if (t.durum === "eski") k.uyariEn = `Timetable taken from the operator's website on ${trTarih(t.sonBasarili)}; call the operator for exact times.`;
+      if (t.durum === "hata") k.uyariEn = "The timetable could not be retrieved from the operator's website right now; call the operator for exact times.";
+      if (t.durum === "yeni-gorsel") k.uyariEn = "The operator has published a new timetable and these times have not been updated yet; call the operator for exact times.";
       return k;
     });
     // Sezonluk firmalar (İDO): data/seferler.js'te olmayan, tamamen siteden gelen hatlar ve iskeleleri

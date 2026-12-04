@@ -5,6 +5,7 @@
 //
 // Kullanım: Paylas.ac({ baslik: "...", metin: "...", link: "https://..." })
 (function () {
+  const L = (tr, en) => (window.Dil ? window.Dil.L(tr, en) : tr);
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   // Bağlantı ile paylaşılabilen uygulamalar (Instagram'ın web paylaşım adresi yok; telefonda sistem ekranından çıkar)
@@ -14,7 +15,7 @@
     { ad: "Telegram", renk: "#229ed9", simge: "✈️", url: (m, l) => `https://t.me/share/url?url=${encodeURIComponent(l || location.href)}&text=${encodeURIComponent(m)}` },
     { ad: "X", renk: "#111111", simge: "𝕏", url: (m, l) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(m)}&url=${encodeURIComponent(l || location.href)}` },
     { ad: "SMS", renk: "#34c759", simge: "✉️", url: (m, l) => `sms:?&body=${encodeURIComponent(m + (l ? "\n" + l : ""))}` },
-    { ad: "E-posta", renk: "#6b7785", simge: "📧", url: (m, l, b) => `mailto:?subject=${encodeURIComponent(b || "")}&body=${encodeURIComponent(m + (l ? "\n\n" + l : ""))}` },
+    { ad: L("E-posta", "Email"), renk: "#6b7785", simge: "📧", url: (m, l, b) => `mailto:?subject=${encodeURIComponent(b || "")}&body=${encodeURIComponent(m + (l ? "\n\n" + l : ""))}` },
   ];
 
   async function kopyala(metin) {
@@ -41,12 +42,12 @@
     p.id = "paylasPencere"; p.className = "paylas-arka";
     p.innerHTML = `
       <div class="paylas-kutu" role="dialog" aria-modal="true" aria-labelledby="paylasBaslik">
-        <div class="paylas-ust"><b id="paylasBaslik">Paylaş</b><button type="button" class="paylas-kapat" aria-label="Kapat">✕</button></div>
+        <div class="paylas-ust"><b id="paylasBaslik">${L("Paylaş", "Share")}</b><button type="button" class="paylas-kapat" aria-label="${L("Kapat", "Close")}">✕</button></div>
         ${baslik ? `<p class="paylas-onizleme">${kacis(baslik)}</p>` : ""}
         <div class="paylas-izgara">
           ${HEDEFLER.map((h, i) => `<a class="paylas-hedef" data-i="${i}" href="#" style="--h:${h.renk}"><span>${h.simge}</span>${h.ad}</a>`).join("")}
           <button type="button" class="paylas-hedef" data-kopyala style="--h:#e1306c"><span>📷</span>Instagram</button>
-          <button type="button" class="paylas-hedef" data-kopyala style="--h:#0b6fa4"><span>🔗</span>Bağlantıyı kopyala</button>
+          <button type="button" class="paylas-hedef" data-kopyala style="--h:#0b6fa4"><span>🔗</span>${L("Bağlantıyı kopyala", "Copy link")}</button>
         </div>
         <p class="paylas-not" hidden></p>
       </div>`;
@@ -58,6 +59,7 @@
       if (h) {
         e.preventDefault();
         const hedef = HEDEFLER[+h.dataset.i];
+        if (window.Sayac) window.Sayac.olay("paylas-hedef/" + hedef.ad);
         const url = hedef.url(metin, link, baslik);
         if (/^https:/.test(url)) window.open(url, "_blank", "noopener"); else location.href = url;
         return pencereKapat();
@@ -66,9 +68,9 @@
       if (k) {
         const ok = await kopyala(metin + (link ? "\n" + link : ""));
         not.hidden = false;
-        not.textContent = !ok ? "Kopyalanamadı." : /Instagram/.test(k.textContent)
-          ? "Metin kopyalandı. Instagram'da mesaj ya da hikâyeye yapıştırabilirsiniz."
-          : "Kopyalandı.";
+        not.textContent = !ok ? L("Kopyalanamadı.", "Could not copy.") : /Instagram/.test(k.textContent)
+          ? L("Metin kopyalandı. Instagram'da mesaj ya da hikâyeye yapıştırabilirsiniz.", "Text copied. You can paste it into an Instagram message or story.")
+          : L("Kopyalandı.", "Copied.");
       }
     });
     document.addEventListener("keydown", escKapat);
