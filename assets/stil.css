@@ -130,6 +130,13 @@ a.bilet:hover { filter: brightness(1.1); }
   color: #fff; background: var(--opc); padding: 2px 7px; border-radius: 6px; }
 .dy-firma { border: 1px solid var(--line); border-left: 5px solid var(--opc); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
 .dy-firma .ophead { margin: 0 0 4px; }
+/* Firma başlığındaki bildirim düğmesi */
+.dy-ust { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bildirim-dugme { margin-left: auto; font: inherit; font-size: .78rem; font-weight: 700; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; min-height: 32px; cursor: pointer; }
+.bildirim-dugme:hover { border-color: var(--opc); }
+.bildirim-dugme[aria-pressed="true"] { background: var(--opc); border-color: var(--opc); color: #fff; }
+.dy-bildirim-not { margin: 0 0 10px; }
 .dy { padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem; }
 .dy:first-of-type { border-top: 0; }
 .dy-metin { margin-top: 2px; }
@@ -142,6 +149,7 @@ a.bilet:hover { filter: brightness(1.1); }
 .dy-gun { display: block; font-size: .78rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
 .dy.gecmis { opacity: .7; }
 .dy-gorsel { display: inline-block; margin-top: 4px; font-size: .8rem; }
+.test-notu.sayac-notu { margin: 16px 0 0; text-align: center; }
 .test-notu { margin: -4px 0 12px; font-size: .8rem; font-weight: 700; color: #d32f2f; }
 @media (prefers-color-scheme: dark) { .test-notu { color: #ff6b6b; } }
 .dy-filtre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: .85rem; }

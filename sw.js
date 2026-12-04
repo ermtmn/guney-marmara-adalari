@@ -7,7 +7,7 @@
 //  - Diğer her şey (sayfalar, stil, logolar, tarife): önce önbellek (hızlı açılış), arka planda tazelenir
 // Bu dosyada değişiklik yapınca SURUM'u artırın.
 
-const SURUM = "v10";
+const SURUM = "v11";
 const ONBELLEK = "adalar-" + SURUM;
 const UYGULAMA = [
   "./", "index.html", "adalar.html", "rehber.html", "dernekler.html", "manifest.webmanifest",
@@ -70,34 +70,40 @@ self.addEventListener("fetch", e => {
   })());
 });
 
-// --- Takip edilen yönler için duyuru kontrolü ---
+// --- Seçilen firmaların iptal/ek sefer duyuruları için bildirim ---
+// Sayfa, seçilen firmaları ve dili "__takip.json" olarak bu önbelleğe yazar: { firmalar, dil, gorulen }
 
 async function takipOku() {
   const y = await (await caches.open("adalar-takip")).match(TAKIP_ADRESI);
-  return y ? y.json() : { takip: [], gorulen: [] };
+  return y ? y.json() : { firmalar: [], gorulen: [] };
 }
 async function takipYaz(v) {
   await (await caches.open("adalar-takip")).put(TAKIP_ADRESI, new Response(JSON.stringify(v), { headers: { "Content-Type": "application/json" } }));
 }
 
+const TUR_EN = { "İptal": "Cancelled", "Ek Sefer": "Extra sailing", "Sefer Değişikliği": "Schedule change" };
+
 async function duyuruKontrol() {
   if (!self.Notification || Notification.permission !== "granted") return;
   const v = await takipOku();
-  if (!v.takip.length) return;
+  // Eski sürüm (yön takibi) kaydı: takip edilen yönlerin firmaları
+  const firmalar = v.firmalar || [...new Set((v.takip || []).flatMap(t => t.firmalar || []))];
+  if (!firmalar.length) return;
+  const en = v.dil === "en";
   const duyuru = await fetch("api/v1/duyurular.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
-  const gorulen = new Set(v.gorulen);
-  for (const t of v.takip) {
-    for (const d of SeferMotoru.duyuruEslesir(t, duyuru)) {
-      if (gorulen.has(d.anahtar)) continue;
-      gorulen.add(d.anahtar);
-      await self.registration.showNotification(`⚠️ ${t.ad}: ${d.isletmeci} duyurusu`, {
-        body: (d.baslik ? d.baslik + " · " : "") + d.metin.slice(0, 180),
-        icon: "assets/ikon/icon-192.png", badge: "assets/ikon/icon-192.png", tag: d.anahtar,
-        data: { url: `index.html?nereden=${t.nereden}&nereye=${t.nereye}#iptal` }
-      });
-    }
+  const gorulen = new Set(v.gorulen || []);
+  for (const d of SeferMotoru.bildirimDuyurulari(duyuru, firmalar)) {
+    if (gorulen.has(d.anahtar)) continue;
+    gorulen.add(d.anahtar);
+    const tur = d.tur && d.tur !== "Duyuru" ? (en ? TUR_EN[d.tur] || d.tur : d.tur) : (en ? "Announcement" : "Duyuru");
+    await self.registration.showNotification(`⚠️ ${d.isletmeci}: ${tur}`, {
+      body: (d.baslik ? d.baslik + " · " : "") + d.metin.replace(/\n/g, " ").slice(0, 180),
+      icon: "assets/ikon/icon-192.png", badge: "assets/ikon/icon-192.png", tag: d.anahtar,
+      data: { url: `index.html${en ? "?dil=en" : ""}#iptal` }
+    });
   }
-  v.gorulen = [...gorulen].slice(-200);
+  v.firmalar = firmalar; delete v.takip;
+  v.gorulen = [...gorulen].slice(-300);
   await takipYaz(v);
 }
 

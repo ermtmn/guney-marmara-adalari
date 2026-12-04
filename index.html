@@ -37,8 +37,6 @@
 </header>
 <main>
 
-  <section class="card" id="takipKart" hidden aria-live="polite"></section>
-
   <section class="card">
     <div class="row">
       <div><label class="l" for="nereden" data-en="From">Nereden</label><select id="nereden"></select></div>
@@ -57,13 +55,11 @@
   </section>
 
   <section class="card">
-    <div class="sonuc-ust">
-      <h2 id="sonucBaslik" data-en="Sailings">Seferler</h2>
-      <button type="button" class="takip-dugme" id="takipDugme" hidden></button>
-    </div>
+    <h2 id="sonucBaslik" data-en="Sailings">Seferler</h2>
     <div id="simdi" aria-live="polite"></div>
     <div id="sonuclar"></div>
     <p class="small" data-en="Departure and arrival times may vary depending on docking times.">Gemilerin kalkış ve varış saatleri yanaşma sürelerine göre değişiklik gösterebilir.</p>
+    <p class="small" data-en="Tickets are sold by each operator on its own official website; the “Buy ticket” links take you to the operator’s ticketing page.">Bilet satışı firmaların kendi resmi internet siteleri üzerinden yapılmaktadır; “Bilet Al” bağlantıları sizi ilgili firmanın bilet sayfasına yönlendirir.</p>
   </section>
 
   <section class="card" id="iptal">
@@ -76,6 +72,8 @@
     </div>
     <!-- TEST: tarih filtresi deneme için eklendi; canlıya alırken bu not ve gerekirse filtre kaldırılacak -->
     <p class="test-notu" data-en="⚠️ Date filter added for testing. Will be removed when live.">⚠️ Tarih filtresi test için eklendi. Canlıda kaldırılacak.</p>
+    <p class="small dy-bildirim-not" id="bildirimNot" data-en="To get a phone notification when an operator posts a cancellation or extra sailing, tap 🔔 next to that operator.">Bir firma iptal ya da ek sefer duyurusu yayımladığında telefonunuza bildirim gelmesi için o firmanın yanındaki 🔔 düğmesine dokunun.</p>
+    <p class="small" id="bildirimIzinNot" hidden></p>
     <div id="iptalListe"></div>
   </section>
 
@@ -201,22 +199,14 @@
     setInterval(simdiCiz, 30000);   // kalan süre yarım dakikada bir yenilenir
     setInterval(duyurulariTazele, 600000);   // sayfa açık kaldıkça iptal/ek sefer duyuruları 10 dakikada bir
 
-    // Yön takibi: düğme, takip kartındaki bağlantılar, ✕ ve bildirim izni
-    $("takipDugme").onclick = takipDegistir;
-    $("takipKart").onclick = async e => {
-      const ac = e.target.closest("[data-takip-ac]"), sil = e.target.closest("[data-takip-sil]");
-      if (ac) {
-        e.preventDefault();
-        const t = takipler[+ac.dataset.takipAc];
-        yonAc(t.nereden, t.nereye);
-        $("sonucBaslik").scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (sil) {
-        takipler.splice(+sil.dataset.takipSil, 1);
-        await takipKaydet(); takipCiz();
-      } else if (e.target.closest("#bildirimIzni")) {
-        await bildirimIzniIste(); takipCiz();
-      }
-    };
+    // İptal/ek sefer bildirimleri: firma kartlarındaki 🔔 düğmeleri ve izin düğmesi
+    $("iptalListe").addEventListener("click", e => {
+      const b = e.target.closest("[data-bildirim]");
+      if (b) bildirimDegistir(b.dataset.bildirim);
+    });
+    $("bildirimIzinNot").addEventListener("click", async e => {
+      if (e.target.closest("#bildirimIzni")) { await bildirimIzniIste(); bildirimCiz(); }
+    });
 
     duyurulariCiz();
 
@@ -289,8 +279,12 @@
           ${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<a class="dy-gorsel" href="${kacis(x.gorsel)}" target="_blank" rel="noopener">${L("Duyuru görselini aç", "Open announcement image")} ↗</a>` : ""}
         </div>`;
       }).join("");
+      const acik = bildirimFirmalari.includes(f.isletmeci);
       return `<div class="dy-firma" style="--opc:${f.renk}">
-        <div class="ophead"><span class="dot"></span>${kacis(f.isletmeci)}</div>${govde}</div>`;
+        <div class="ophead dy-ust"><span class="dot"></span>${kacis(f.isletmeci)}
+          <button type="button" class="bildirim-dugme" data-bildirim="${kacis(f.isletmeci)}" aria-pressed="${acik}"
+            title="${kacis(acik ? L("Bildirimi kapatmak için dokunun", "Tap to turn off notifications") : L("Bu firmanın iptal/ek sefer duyurularında bildirim al", "Get notified of this operator's cancellations and extra sailings"))}">${acik ? L("🔔 Bildirim açık", "🔔 Notifications on") : L("🔕 Bildirim al", "🔕 Notify me")}</button>
+        </div>${govde}</div>`;
     }).join("")
     + `<p class="small">${L("Son güncelleme", "Last updated")}: ${d.guncelleme.replace(/(\d+)-(\d+)-(\d+)T/, "$3.$2.$1 ")}</p>`;
   }
@@ -444,34 +438,41 @@
     }
     if (!b) gosterilen = [];
     simdiCiz();
-    takipCiz();
   }
 
-  // --- Yön takibi ve iptal/ek sefer uyarıları ---
-  // Takip listesi bu cihazda saklanır. Duyurular sayfa açılınca ve açık kaldıkça kontrol edilir;
-  // bildirim izni verilmişse service worker (sw.js) yeni duyuruyu telefon bildirimi olarak gösterir.
+  // --- Firma bazlı iptal/ek sefer bildirimleri ---
+  // Seçilen firmalar bu cihazda saklanır ("adalar-bildirim"). Bildirimleri service worker (sw.js) gösterir:
+  // sayfa açıkken 10 dakikada bir, Android'de yüklü uygulamada tarayıcının uygun gördüğü aralıklarla.
+  // Hangi duyuruların bildirileceği assets/sefer-motoru.js -> bildirimDuyurulari() (CNR RoRo tanıtım şeridi hariç).
 
-  let takipler = [];
-  try { takipler = JSON.parse(localStorage.getItem("adalar-takip") || "[]").filter(t => iskeleler[t.nereden] && iskeleler[t.nereye]); } catch (e) {}
-  // Tarife değişmiş olabilir: o yönde sefer yapan firmaları güncel veriden yeniden hesapla
-  takipler = takipler.map(t => Motor.takipBilgisi(veri, t.nereden, t.nereye));
-  const takipVar = (a, b) => takipler.some(t => t.nereden === a && t.nereye === b);
+  let bildirimFirmalari = [];
+  try { bildirimFirmalari = JSON.parse(localStorage.getItem("adalar-bildirim") || "null") || []; } catch (e) {}
+  // Eski "yön takibi" kullananlar: takip ettikleri yönlerdeki firmalar bildirim listesine aktarılır
+  try {
+    const eski = JSON.parse(localStorage.getItem("adalar-takip") || "[]");
+    if (eski.length && !localStorage.getItem("adalar-bildirim")) {
+      bildirimFirmalari = [...new Set(eski.flatMap(t => t.firmalar || []))];
+    }
+    localStorage.removeItem("adalar-takip");
+  } catch (e) {}
 
-  async function takipKaydet() {
-    try { localStorage.setItem("adalar-takip", JSON.stringify(takipler)); } catch (e) {}
-    // service worker'ın okuyabilmesi için kopyası (önceden bildirilen duyurular korunur)
+  async function bildirimKaydet(simdikileriGorulduSay) {
+    try { localStorage.setItem("adalar-bildirim", JSON.stringify(bildirimFirmalari)); } catch (e) {}
     if (!("caches" in window)) return;
     try {
       const c = await caches.open("adalar-takip");
       const eski = await c.match("__takip.json").then(r => r ? r.json() : {});
-      await c.put("__takip.json", new Response(JSON.stringify({ takip: takipler, gorulen: eski.gorulen || [] }),
+      let gorulen = eski.gorulen || [];
+      // Yeni açılan firmanın o anki duyuruları tekrar bildirilmesin; yalnızca bundan sonra gelenler
+      if (simdikileriGorulduSay) gorulen = [...new Set([...gorulen, ...Motor.bildirimDuyurulari(window.DUYURU_VERISI, simdikileriGorulduSay).map(d => d.anahtar)])];
+      await c.put("__takip.json", new Response(JSON.stringify({ firmalar: bildirimFirmalari, dil: Dil.dil, gorulen: gorulen.slice(-300) }),
         { headers: { "Content-Type": "application/json" } }));
     } catch (e) {}
   }
 
-  // service worker'dan takip edilen yönleri kontrol etmesini iste (yeni duyuru varsa bildirim gösterir)
+  // service worker'dan seçili firmaların duyurularını kontrol etmesini iste (yeni duyuru varsa bildirim gösterir)
   function bildirimKontrol() {
-    if (!("serviceWorker" in navigator)) return;
+    if (!("serviceWorker" in navigator) || !bildirimFirmalari.length) return;
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("duyuru-kontrol")).catch(() => {});
   }
 
@@ -487,61 +488,34 @@
     bildirimKontrol();
   }
 
-  async function takipDegistir() {
-    const a = durum.nereden, b = durum.nereye;
-    if (!b) return;
-    if (takipVar(a, b)) takipler = takipler.filter(t => !(t.nereden === a && t.nereye === b));
-    else takipler.push(Motor.takipBilgisi(veri, a, b));
-    await takipKaydet();
-    takipCiz();
-    if (takipVar(a, b)) bildirimIzniIste();
+  async function bildirimDegistir(firma) {
+    const acilacak = !bildirimFirmalari.includes(firma);
+    bildirimFirmalari = acilacak ? [...bildirimFirmalari, firma] : bildirimFirmalari.filter(f => f !== firma);
+    await bildirimKaydet(acilacak ? [firma] : null);
+    if (window.Sayac && acilacak) Sayac.olay("bildirim/" + firma);
+    duyurulariCiz();
+    bildirimCiz();
+    if (acilacak) { await bildirimIzniIste(); bildirimCiz(); }
   }
 
-  // Takip kartından bir yöne geç: o yönde sefer olan ilk günü (bugünden başlayarak) seç
-  function yonAc(a, b) {
-    durum.nereden = a; durum.nereye = b;
-    const bugun = Motor.bugunGun();
-    for (let i = 0; i < 7; i++) if (gidilebilir((bugun + i) % 7, a).has(b)) { durum.gun = (bugun + i) % 7; break; }
-    $("nereden").value = a;
-    ciz();
-  }
-
-  function takipCiz() {
-    const d = $("takipDugme");
-    d.hidden = !durum.nereye;
-    const v = durum.nereye && takipVar(durum.nereden, durum.nereye);
-    d.textContent = v ? L("🔔 Takip ediliyor", "🔔 Following") : L("🔕 Bu yönü takip et", "🔕 Follow this route");
-    d.title = v ? L("Takibi bırakmak için dokunun", "Tap to stop following")
-      : L("Bu yönde iptal/ek sefer duyurusu olursa haber verilir", "You will be notified of cancellations or extra sailings on this route");
-    d.setAttribute("aria-pressed", v ? "true" : "false");
-
-    const k = $("takipKart");
-    k.hidden = !takipler.length;
-    if (!takipler.length) return;
-    const izin = !("Notification" in window) ? L("Bu tarayıcı bildirim göstermiyor; uyarılar siteyi açtığınızda burada görünür.",
-        "This browser does not show notifications; alerts appear here when you open the site.")
+  // İzin durumu notu (bildirim seçili ama izin yoksa)
+  function bildirimCiz() {
+    const n = $("bildirimIzinNot");
+    if (!bildirimFirmalari.length) { n.hidden = true; return; }
+    const izin = !("Notification" in window) ? L("Bu tarayıcı bildirim göstermiyor. Telefonda siteyi ana ekrana ekleyip oradan açarsanız bildirim alabilirsiniz.",
+        "This browser cannot show notifications. On your phone, add the site to your home screen and open it from there to get notifications.")
       : Notification.permission === "granted" ? ""
-      : Notification.permission === "denied" ? L("Bildirim izni kapalı; uyarılar siteyi açtığınızda burada görünür.",
-        "Notifications are turned off; alerts appear here when you open the site.")
+      : Notification.permission === "denied" ? L("Bildirim izni kapalı. Telefonunuzun ayarlarından bu site için bildirimlere izin verin.",
+        "Notifications are blocked. Allow notifications for this site in your phone's settings.")
       : `<button type="button" class="eylem" id="bildirimIzni">🔔 ${L("Telefon bildirimlerine izin ver", "Allow phone notifications")}</button>`;
-    k.innerHTML = `<h2>${L("Takip ettiğiniz yönler", "Routes you follow")}</h2>` + takipler.map((t, i) => {
-      const es = Motor.duyuruEslesir(t, window.DUYURU_VERISI);
-      return `<div class="takip${es.length ? " uyari" : ""}">
-        <div class="takip-ust">
-          <a href="?nereden=${t.nereden}&nereye=${t.nereye}" data-takip-ac="${i}">${kacis(`${ad(t.nereden)} → ${ad(t.nereye)}`)}</a>
-          <span class="takip-durum">${es.length ? `⚠️ ${L(`${es.length} iptal/ek sefer duyurusu`, `${es.length} cancellation/extra sailing notice${es.length > 1 ? "s" : ""}`)}` : L("✅ Duyuru yok", "✅ No notices")}</span>
-          <button type="button" class="takip-sil" data-takip-sil="${i}" aria-label="${kacis(L(`${t.ad} takibini bırak`, `Stop following ${t.ad}`))}">✕</button>
-        </div>
-        ${es.map(x => `<div class="takip-duyuru" style="--opc:${x.renk}"><b>${kacis(x.isletmeci)}</b>${x.baslik ? ` · ${kacis(x.baslik)}` : ""}
-          <div>${kacis(x.metin).replace(/\n/g, "<br>")}</div></div>`).join("")}
-      </div>`;
-    }).join("") + (izin ? `<p class="small">${izin}</p>` : "");
+    n.hidden = !izin;
+    n.innerHTML = izin;
   }
 
   async function duyurulariTazele() {
     try {
       const d = await fetch("api/v1/duyurular.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
-      if (d && d.firmalar) { window.DUYURU_VERISI = d; duyurulariCiz(); takipCiz(); bildirimKontrol(); }
+      if (d && d.firmalar) { window.DUYURU_VERISI = d; duyurulariCiz(); bildirimKontrol(); }
     } catch (e) {}
   }
 
@@ -686,7 +660,8 @@
 
   kur();
   ciz();
-  if (takipler.length) { takipKaydet(); bildirimKontrol(); }
+  bildirimCiz();
+  if (bildirimFirmalari.length) { bildirimKaydet(); bildirimKontrol(); }
 </script>
 </body>
 </html>

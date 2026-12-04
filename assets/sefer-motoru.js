@@ -195,6 +195,33 @@
     return sonuc;
   }
 
-  return { donguAra, kalkisAra, seferlerAra, ARAYICILAR, aktifHatlar, seferBul, gidilebilir, tumIskeleler, seferTelefonu, bugunGun, tarifeUygula,
+  // --- Firma bazlı iptal/ek sefer bildirimleri ---
+  // Kullanıcı bildirim almak istediği firmaları seçer; o firmaların güncel duyuruları (bugün ve sonrası ya da
+  // firmanın sitesinde hâlâ duran tarihsiz duyurular) bildirilir. Aşağıdaki duyurular hiç bildirilmez.
+  const BILDIRIM_HARIC = [
+    // CNR RoRo'nun sitesinde sürekli duran tanıtım şeridi, sefer durumu bildirmiyor
+    { isletmeci: "CNR RoRo", metin: /adalarimiza yeni hat cnr ?roro/ }
+  ];
+  const bildirimHaric = (isletmeci, d) =>
+    BILDIRIM_HARIC.some(h => h.isletmeci === isletmeci && h.metin.test(normal(`${d.baslik} ${d.metin}`)));
+
+  function bildirimDuyurulari(duyuruVeri, firmalar) {
+    const sonuc = [];
+    if (!duyuruVeri || !duyuruVeri.firmalar || !firmalar || !firmalar.length) return sonuc;
+    const bugun = bugunTarih();
+    duyuruVeri.firmalar.forEach(f => {
+      if (f.durum !== "ok" || !firmalar.includes(f.isletmeci)) return;
+      f.duyurular.forEach(d => {
+        const gun = duyuruGunu(d.tarih);
+        if (gun ? gun < bugun : d.aktif === false) return;
+        if (bildirimHaric(f.isletmeci, d)) return;
+        sonuc.push({ isletmeci: f.isletmeci, renk: f.renk, tur: d.tur, baslik: d.baslik, metin: d.metin, tarih: d.tarih,
+          anahtar: `${f.isletmeci}|${ozet((d.gorsel || "") + d.baslik + d.metin)}` });
+      });
+    });
+    return sonuc;
+  }
+
+  return { bildirimDuyurulari, bildirimHaric, donguAra, kalkisAra, seferlerAra, ARAYICILAR, aktifHatlar, seferBul, gidilebilir, tumIskeleler, seferTelefonu, bugunGun, tarifeUygula,
     takipBilgisi, duyuruEslesir, duyuruGunu, bugunTarih };
 });

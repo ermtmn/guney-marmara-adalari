@@ -58,5 +58,19 @@
     document.head.appendChild(s);
   }
 
-  window.Sayac = { olay };
+  // GELİŞTİRİLECEK: sayaç kodu girilmediği sürece her sayfanın altında kırmızı not görünür (kod girilince kendiliğinden kalkar)
+  if (!GOATCOUNTER_KODU) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const main = document.querySelector("main");
+      if (!main) return;
+      const n = document.createElement("p");
+      n.className = "test-notu sayac-notu";
+      n.textContent = window.Dil && window.Dil.en
+        ? "⚠️ Usage statistics (GoatCounter) are not connected yet. To be connected when the site goes live."
+        : "⚠️ Kullanım istatistiği (GoatCounter) henüz bağlı değil. Canlıya geçerken bağlanacak.";
+      main.appendChild(n);
+    });
+  }
+
+  window.Sayac = { olay, bagli: !!GOATCOUNTER_KODU };
 })();
