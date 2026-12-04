@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Güney Marmara Adaları</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/stil.css">
@@ -80,6 +80,7 @@
 
 <script src="data/seferler.js"></script>
 <script src="assets/sefer-motoru.js"></script>
+<script src="assets/paylas.js"></script>
 <script>
   // Saatte bir güncellenen dosyalar: tarayıcı önbelleğinden eski kopyayı okumasın
   const tazele = "?t=" + Math.floor(Date.now() / 300000);   // 5 dakikada bir değişen ek
@@ -98,16 +99,24 @@
   const durum = {
     nereden: "ERDEK", nereye: "AVSA",
     gun: window.SeferMotoru.bugunGun(),
-    kapaliFirmalar: [], sadeceArac: false
+    seciliFirmalar: [], kapaliFirmalar: [], sadeceArac: false
+  };
+  // Firma filtresi: hiçbiri seçili değilse hepsi görünür; seçilenler varsa yalnız onlar.
+  // Sefer motoru "kapalı firmalar" listesiyle çalıştığı için seçimden türetilir.
+  const firmaFiltresiUygula = () => {
+    const tumu = veri.hatlar.map(h => h.id);
+    durum.seciliFirmalar = durum.seciliFirmalar.filter(id => tumu.includes(id));
+    durum.kapaliFirmalar = durum.seciliFirmalar.length ? tumu.filter(id => !durum.seciliFirmalar.includes(id)) : [];
   };
 
   // Kayıtlı seçimleri geri yükle (yalnızca bu tarayıcıda)
   try {
     const k = JSON.parse(localStorage.getItem("adalar-secim") || "null");
     if (k && iskeleler[k.nereden] && iskeleler[k.nereye]) { durum.nereden = k.nereden; durum.nereye = k.nereye; }
-    if (k && Array.isArray(k.kapaliFirmalar)) durum.kapaliFirmalar = k.kapaliFirmalar;
+    if (k && Array.isArray(k.seciliFirmalar)) durum.seciliFirmalar = k.seciliFirmalar;
     if (k && typeof k.sadeceArac === "boolean") durum.sadeceArac = k.sadeceArac;
   } catch (e) {}
+  firmaFiltresiUygula();
   // Başka sayfadan gelen seçim: index.html?nereden=ERDEK&nereye=AVSA
   const adresParam = new URLSearchParams(location.search);
   if (iskeleler[adresParam.get("nereden")]) durum.nereden = adresParam.get("nereden");
@@ -154,9 +163,9 @@
     $("filtreler").onclick = e => {
       const f = e.target.closest("[data-firma]");
       if (f) {
-        const id = f.dataset.firma, i = durum.kapaliFirmalar.indexOf(id);
-        i >= 0 ? durum.kapaliFirmalar.splice(i, 1) : durum.kapaliFirmalar.push(id);
-        ciz();
+        const id = f.dataset.firma, i = durum.seciliFirmalar.indexOf(id);
+        i >= 0 ? durum.seciliFirmalar.splice(i, 1) : durum.seciliFirmalar.push(id);
+        firmaFiltresiUygula(); ciz();
       } else if (e.target.closest("#aracFiltre")) {
         durum.sadeceArac = !durum.sadeceArac; ciz();
       }
@@ -169,13 +178,13 @@
     };
 
 
-    // Sefer kartlarındaki "Takvime ekle" / "WhatsApp" düğmeleri
+    // Sefer kartlarındaki "Takvime ekle" / "Paylaş" düğmeleri
     $("sonuclar").onclick = e => {
       const d = e.target.closest("[data-eylem]");
       if (!d) return;
       const s = gosterilen[+d.closest(".trip").dataset.i];
       if (!s) return;
-      d.dataset.eylem === "takvim" ? takvimeEkle(s) : whatsappPaylas(s);
+      d.dataset.eylem === "takvim" ? takvimeEkle(s) : seferPaylas(s);
     };
     // "Şimdi" kutusundaki "Göster": sonraki seferin gününe geç
     $("simdi").onclick = e => {
@@ -215,16 +224,17 @@
 
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  // Tarih filtresi: "guncel" = bugün ve sonrası (+ tarihsiz duyurular), "tumu" = geçmiş dahil, "tarih" = seçilen gün
+  // Tarih filtresi: "guncel" = bugün ve sonrası (+ firmanın sitesinde hâlâ duran tarihsiz duyurular),
+  // "tumu" = geçmiş dahil, "tarih" = seçilen gün. Tarihsiz duyurular ilk görüldükleri güne (yayin) göre seçilir.
   const dyFiltre = { mod: "guncel", tarih: "" };
   const HAFTA_GUNU = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
   const gunYaz = g => { const [y, a, d] = g.split("-"); return `${d}.${a}.${y} ${HAFTA_GUNU[new Date(+y, a - 1, +d).getDay()]}`; };
 
   function dyGoster(x, bugun) {
     const g = Motor.duyuruGunu(x.tarih);
-    if (dyFiltre.mod === "tarih") return g === dyFiltre.tarih;
+    if (dyFiltre.mod === "tarih") return (g || Motor.duyuruGunu(x.yayin)) === dyFiltre.tarih;
     if (dyFiltre.mod === "tumu") return true;
-    return !g || g >= bugun;
+    return g ? g >= bugun : x.aktif !== false;
   }
 
   document.getElementById("dyFiltre").addEventListener("click", e => {
@@ -254,10 +264,13 @@
       else govde = liste.map(x => {
         const g = Motor.duyuruGunu(x.tarih);
         const tur = x.tur && x.tur !== "Duyuru" ? x.tur : "";
+        const y = Motor.duyuruGunu(x.yayin);
+        const gecmis = g ? g < bugun : x.aktif === false;
         return `
-        <div class="dy${g && g < bugun ? " gecmis" : ""}">
-          ${g ? `<span class="dy-gun">${gunYaz(g)}${g === bugun ? " · Bugün" : g < bugun ? " · Geçmiş" : ""}</span>` : ""}
-          ${tur ? `<span class="dy-tur${/ptal/i.test(tur) ? " iptal" : /ek sefer/i.test(tur) ? " ek" : /de.i.iklik/i.test(tur) ? " degisik" : ""}">${kacis(tur)}</span>` : ""}
+        <div class="dy${gecmis ? " gecmis" : ""}">
+          ${g ? `<span class="dy-gun">${gunYaz(g)}${g === bugun ? " · Bugün" : g < bugun ? " · Geçmiş" : ""}</span>`
+            : y ? `<span class="dy-gun">Yayın: ${gunYaz(y)}${x.aktif === false ? " · Kaldırıldı" : ""}</span>` : ""}
+          ${tur ? `<span class="dy-tur${/ptal/i.test(tur) ? " iptal" : /ek sefer/i.test(tur) ? " ek" : /de.i.ikli/i.test(tur) ? " degisik" : ""}">${kacis(tur)}</span>` : ""}
           ${x.baslik ? `<b>${kacis(x.baslik)}</b>` : ""}
           <div class="dy-metin">${kacis(x.metin).replace(/\n/g, "<br>")}</div>
           ${x.tarih && !g ? `<div class="small">${kacis(x.tarih)}</div>` : ""}
@@ -373,7 +386,8 @@
     havaCiz();
     try { localStorage.setItem("adalar-secim", JSON.stringify(durum)); } catch (e) {}
     document.querySelectorAll("[data-gun]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.gun === durum.gun));
-    document.querySelectorAll("[data-firma]").forEach(b => b.setAttribute("aria-pressed", !durum.kapaliFirmalar.includes(b.dataset.firma)));
+    document.querySelectorAll("[data-firma]").forEach(b => b.setAttribute("aria-pressed", durum.seciliFirmalar.includes(b.dataset.firma)));
+    $("filtreler").classList.toggle("secimli", durum.seciliFirmalar.length > 0);
     $("aracFiltre").setAttribute("aria-pressed", durum.sadeceArac);
 
     const a = durum.nereden, b = durum.nereye, g = durum.gun;
@@ -401,7 +415,7 @@
           <div class="t-arr">${varis}</div>
           <div class="t-meta">${aracRozet(s.hat)}<span>${guzergah}${devam}</span></div>
           ${s.hat.uyari ? `<div class="t-meta small">⚠️ ${s.hat.uyari}</div>` : ""}
-          <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 Takvime ekle</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">💬 WhatsApp</button></span><a class="bilet" href="${s.hat.bilet}" target="_blank" rel="noopener" style="--opc:${s.hat.renk}">Bilet Al ↗</a></div>
+          <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 Takvime ekle</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} Paylaş</button></span><a class="bilet" href="${s.hat.bilet}" target="_blank" rel="noopener" style="--opc:${s.hat.renk}">Bilet Al ↗</a></div>
         </div>`;
       }).join("")
       : `<p class="empty">Bu gün için ${ad(a)} → ${ad(b)} seferi yok${durum.kapaliFirmalar.length || durum.sadeceArac ? " (filtreleri kontrol edin)" : ""}.</p>`;
@@ -555,7 +569,7 @@
     }
   }
 
-  // --- Takvime ekle (.ics) ve WhatsApp'ta paylaş ---
+  // --- Takvime ekle (.ics) ve paylaş ---
 
   // Seferin gerçek tarihi: seçilen günün bu haftaki (bugün dahil) karşılığı; bugün kalkmışsa gelecek hafta
   function seferTarihi(s) {
@@ -619,11 +633,11 @@
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  function whatsappPaylas(s) {
+  // Telefonda sistemin paylaşım ekranı (WhatsApp, Instagram, Facebook...), masaüstünde seçim penceresi (assets/paylas.js)
+  function seferPaylas(s) {
     const tarih = seferTarihi(s), m = seferMetni(s, tarih);
     const link = `${location.href.split(/[?#]/)[0]}?nereden=${durum.nereden}&nereye=${durum.nereye}&gun=${durum.gun}`;
-    const metin = [m.baslik, ...m.satirlar, "", `Tüm seferler: ${link}`].join("\n");
-    window.open("https://wa.me/?text=" + encodeURIComponent(metin), "_blank", "noopener");
+    Paylas.ac({ baslik: m.baslik, metin: [m.baslik, ...m.satirlar, "", "Tüm seferler:"].join("\n"), link });
   }
 
   // Adresle gelinen hedefe bugün sefer yoksa, sefer olan ilk günü seç

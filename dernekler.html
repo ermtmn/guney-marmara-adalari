@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Güney Marmara Adaları</title>
 <link rel="icon" href="assets/logo-dernek.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/stil.css">
@@ -41,11 +41,47 @@
 
   <div id="liste"></div>
 
-  <footer id="alt"></footer>
+  <section class="card dernek-form" id="dernek-ekle">
+    <h2>Derneğinizi ekleyin</h2>
+    <p class="form-aciklama">Listede olmayan bir dernek mi var ya da bilgiler güncel değil mi? Formu doldurun, inceleyip ekleyelim.</p>
+    <!-- GELİŞTİRİLECEK: form henüz bir yere bağlı değil. Gönderim adresi belirlenince formGonder() içinde bağlanacak. -->
+    <p class="form-gelistir">⚠️ Bu kısım geliştirilecek: form henüz bir mail adresine bağlı değil. Gönderilen bilgiler şu an hiçbir yere iletilmiyor.</p>
+    <form id="dernekForm" novalidate>
+      <div class="form-alan">
+        <label for="fDernek">Derneğin adı <span class="zorunlu">*</span></label>
+        <input id="fDernek" name="dernek" type="text" required maxlength="150" autocomplete="organization" enterkeyhint="next">
+      </div>
+      <div class="form-alan">
+        <label for="fWeb">Web sayfası</label>
+        <input id="fWeb" name="web" type="url" inputmode="url" maxlength="200" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://" enterkeyhint="next">
+      </div>
+      <div class="form-alan">
+        <label for="fAd">Ad soyad <span class="zorunlu">*</span></label>
+        <input id="fAd" name="adSoyad" type="text" required maxlength="100" autocomplete="name" enterkeyhint="next">
+      </div>
+      <div class="form-ikili">
+        <div class="form-alan">
+          <label for="fTel">Telefon <span class="zorunlu">*</span></label>
+          <input id="fTel" name="telefon" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx" enterkeyhint="next">
+        </div>
+        <div class="form-alan">
+          <label for="fMail">E-posta <span class="zorunlu">*</span></label>
+          <input id="fMail" name="eposta" type="email" inputmode="email" required maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+        </div>
+      </div>
+      <div class="form-alan">
+        <label for="fAciklama">Açıklama</label>
+        <textarea id="fAciklama" name="aciklama" maxlength="2000" placeholder="Derneğin hangi adada olduğu, çalışmaları, eklenmesini ya da düzeltilmesini istediğiniz bilgiler..."></textarea>
+      </div>
+      <button type="submit" class="form-gonder">Gönder</button>
+      <div id="formSonuc" class="form-sonuc" role="status" hidden></div>
+    </form>
+  </section>
 </main>
 
 <script src="data/dernekler.js"></script>
 <script src="data/adalar.js"></script>
+<script src="assets/paylas.js"></script>
 <script>
   const veri = window.DERNEK_VERISI;
   const $ = id => document.getElementById(id);
@@ -93,12 +129,58 @@
         ${d.calismalar && d.calismalar.length ? `<div class="dernek-calisma">${d.calismalar.map(c => `<span>${kacis(c)}</span>`).join("")}</div>` : ""}
         <div class="dernek-linkler">
           ${d.linkler.map(([ad, url], i) => `<a href="${kacis(url)}"${i === 0 ? ' class="ana"' : ""}>${kacis(ad)}</a>`).join("")}
+          <button type="button" class="paylas-dugme" data-paylas="${veri.dernekler.indexOf(d)}">${Paylas.simge} Paylaş</button>
         </div>
       </article>`).join("");
 
-    $("alt").innerHTML = `<div>Derneğinizi eklemek ya da bilgileri güncellemek için bize ulaşın.</div>`
-      + `<div>Güncelleme Tarihi: ${veri.guncelleme.split("-").reverse().join(".")}</div>`;
   }
+
+  $("liste").onclick = e => {
+    const b = e.target.closest("[data-paylas]");
+    if (!b) return;
+    const d = veri.dernekler[+b.dataset.paylas];
+    const link = `${location.href.split(/[?#]/)[0]}?ada=${encodeURIComponent(d.ada)}`;
+    Paylas.ac({ baslik: d.ad, metin: `🤝 ${d.ad} (${d.ada})\n${d.tanim}`, link });
+  };
+
+  // --- Dernek ekleme formu ---
+  // GELİŞTİRİLECEK: gönderim adresi (mail, Formspree, Google Form vb.) henüz belli değil.
+  // Karar verilince yalnızca formGonder() değişecek; şimdilik bilgiler hiçbir yere gönderilmez.
+  async function formGonder(bilgi) {
+    console.info("Dernek formu (test, gönderilmedi):", bilgi);
+    return { tamam: true, test: true };
+  }
+
+  $("dernekForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, sonuc = $("formSonuc");
+    form.querySelectorAll("input, textarea").forEach(el => el.value = el.value.trim());
+    const tel = $("fTel");
+    tel.setCustomValidity(tel.value && tel.value.replace(/\D/g, "").length < 10 ? "Telefon numarası eksik görünüyor." : "");
+    const web = $("fWeb");
+    if (web.value && !/^https?:\/\//i.test(web.value)) web.value = "https://" + web.value;
+    if (!form.checkValidity()) {
+      const ilk = form.querySelector(":invalid");
+      sonuc.hidden = false; sonuc.className = "form-sonuc hata";
+      sonuc.textContent = `Lütfen "${ilk.labels[0].textContent.replace("*", "").trim()}" alanını kontrol edin.`;
+      ilk.focus();
+      return;
+    }
+    const bilgi = Object.fromEntries(new FormData(form));
+    const dugme = form.querySelector(".form-gonder");
+    dugme.disabled = true;
+    try {
+      const r = await formGonder(bilgi);
+      sonuc.hidden = false; sonuc.className = "form-sonuc";
+      sonuc.textContent = r.test
+        ? "Test: form doğru dolduruldu. Gönderim adresi henüz bağlı olmadığı için bilgiler iletilmedi."
+        : "Teşekkürler! Bilgileriniz bize ulaştı, en kısa sürede inceleyeceğiz.";
+      if (!r.test) form.reset();
+    } catch (err) {
+      sonuc.hidden = false; sonuc.className = "form-sonuc hata";
+      sonuc.textContent = "Gönderilemedi. Lütfen daha sonra tekrar deneyin.";
+    } finally { dugme.disabled = false; }
+  });
 
   $("adalar").onclick = e => {
     const b = e.target.closest("[data-ada]");

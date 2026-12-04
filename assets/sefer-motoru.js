@@ -179,9 +179,9 @@
     duyuruVeri.firmalar.forEach(f => {
       if (f.durum !== "ok" || !(takip.firmalar.includes(f.isletmeci) || f.isletmeci === "İDO")) return;
       f.duyurular.forEach(d => {
-        // Geçmiş günlere ait duyurular (arşivdekiler) uyarı vermez
+        // Geçmiş günlere ait ya da firmanın sitesinden kalkmış duyurular (arşivdekiler) uyarı vermez
         const gun = duyuruGunu(d.tarih);
-        if (gun && gun < bugun) return;
+        if (gun ? gun < bugun : d.aktif === false) return;
         const metin = normal(`${d.tur} ${d.baslik} ${d.metin}`);
         if (!SEFER_DURUMU.test(metin) || !adlar.some(x => metin.includes(x))) return;
         sonuc.push({ isletmeci: f.isletmeci, renk: f.renk, tur: d.tur, baslik: d.baslik, metin: d.metin, tarih: d.tarih,

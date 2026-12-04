@@ -147,6 +147,91 @@ try {
 } catch { $f.durum = "hata" }
 $firmalar += $f
 
+# --- Tüm firmalar: metin duyurularına tarih ve arşiv ---
+# tarih : duyurunun ilgili olduğu gün. Metinde yazıyorsa oradan ("03.12.2026", "3 Aralık"), İDO'da duyuru tarihinden.
+# yayin : duyurunun ilk görüldüğü gün (tarih yoksa sayfadaki tarih filtresi buna göre çalışır)
+# aktif : duyuru şu an firmanın sitesinde duruyor mu (kalkan duyurular 45 gün "geçmiş" olarak gösterilir)
+$AYLAR_TR = @{ "ocak"=1; "şubat"=2; "subat"=2; "mart"=3; "nisan"=4; "mayıs"=5; "mayis"=5; "haziran"=6; "temmuz"=7;
+  "ağustos"=8; "agustos"=8; "eylül"=9; "eylul"=9; "ekim"=10; "kasım"=11; "kasim"=11; "aralık"=12; "aralik"=12 }
+function Get-MetinTarihi([string]$t) {
+  $m = [regex]::Match($t, '\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b')
+  if ($m.Success) { return "{0}-{1:D2}-{2:D2}" -f [int]$m.Groups[3].Value, [int]$m.Groups[2].Value, [int]$m.Groups[1].Value }
+  $m = [regex]::Match($t.ToLower([Globalization.CultureInfo]::GetCultureInfo("tr-TR")), '\b(\d{1,2})\s+(ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)\b(?:\s+(20\d{2}))?')
+  if ($m.Success) {
+    $ay = $AYLAR_TR[$m.Groups[2].Value]; $simdi = Get-Date
+    $yil = if ($m.Groups[3].Success) { [int]$m.Groups[3].Value } else { $simdi.Year }
+    # Yılsız tarih: aralıkta "5 Ocak" yazıyorsa gelecek yıldır
+    if (-not $m.Groups[3].Success -and ($ay - $simdi.Month) -lt -6) { $yil++ }
+    return "{0}-{1:D2}-{2:D2}" -f $yil, $ay, [int]$m.Groups[1].Value
+  }
+  # İDO: "2026-12-03T10:00:00" ya da benzeri
+  $m = [regex]::Match($t, '\b(20\d{2})-(\d{2})-(\d{2})')
+  if ($m.Success) { return "$($m.Groups[1].Value)-$($m.Groups[2].Value)-$($m.Groups[3].Value)" }
+  return ""
+}
+function Get-Ozet([string]$t) {
+  $b = [Security.Cryptography.SHA1]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($t))
+  -join ($b[0..5] | ForEach-Object { $_.ToString("x2") })
+}
+
+$metinArsivDosya = Join-Path (Join-Path $kok "data") "duyuru-metin-arsiv.json"
+$metinArsiv = [ordered]@{}
+if (Test-Path $metinArsivDosya) {
+  $eski = [IO.File]::ReadAllText($metinArsivDosya) | ConvertFrom-Json
+  foreach ($p in $eski.PSObject.Properties) { $metinArsiv[$p.Name] = $p.Value }
+}
+$bugun = (Get-Date).ToString("yyyy-MM-dd")
+foreach ($fi in $firmalar) {
+  $simdikiler = @{}
+  foreach ($d in @($fi.duyurular | Where-Object { -not $_.gorsel })) {
+    $anahtar = "$($fi.isletmeci)|$(Get-Ozet "$($d.baslik)`n$($d.metin)")"
+    $simdikiler[$anahtar] = $true
+    $tarih = Get-MetinTarihi "$($d.baslik) $($d.metin)"
+    if (-not $tarih -and $d.tarih) { $tarih = Get-MetinTarihi "$($d.tarih)" }
+    $yayin = if ($metinArsiv.Contains($anahtar)) { $metinArsiv[$anahtar].yayin } else { $bugun }
+    # Türü belirtilmemiş duyurular metne göre etiketlenir ("Erdek seferleri" içindeki "ek sefer" sayılmasın)
+    $tur = $d.tur
+    if ($tur -eq "Duyuru") {
+      if ("$($d.baslik) $($d.metin)" -match '(?i)iptal|yapılamay|yapilamay') { $tur = "İptal" }
+      elseif ("$($d.baslik) $($d.metin)" -match '(?i)(^|[^a-zçğıöşü])ek sefer') { $tur = "Ek Sefer" }
+    }
+    $metinArsiv[$anahtar] = [ordered]@{ isletmeci = $fi.isletmeci; tur = $tur; baslik = $d.baslik; metin = $d.metin
+      tarih = $tarih; yayin = $yayin; aktif = $true }
+  }
+  # Sitesi okunabildiyse, bu çalışmada görünmeyen duyurular artık sitede değil
+  if ($fi.durum -eq "ok") {
+    foreach ($k in @($metinArsiv.Keys)) {
+      if ($metinArsiv[$k].isletmeci -eq $fi.isletmeci -and -not $simdikiler.ContainsKey($k)) { $metinArsiv[$k].aktif = $false }
+    }
+  }
+  # Görsel duyurular (Marmara RoRo): yayın günü ilk görüldüğü gün, sitede duruyorsa aktif
+  foreach ($d in @($fi.duyurular | Where-Object { $_.gorsel })) {
+    $a = $arsiv[$d.gorsel]
+    $d.yayin = if ($a -and $a.ilkGorulme) { "$($a.ilkGorulme)".Substring(0, 10) } else { $bugun }
+    $d.aktif = ($fi.durum -ne "ok") -or ($resimler -contains $d.gorsel)
+  }
+}
+# 45 günden eski ve artık sitede olmayan metin duyurularını sil
+$sinir = (Get-Date).AddDays(-$ARSIV_GUN).ToString("yyyy-MM-dd")
+$yeniMetin = [ordered]@{}
+foreach ($k in $metinArsiv.Keys) {
+  $a = $metinArsiv[$k]
+  $gun = if ($a.tarih) { $a.tarih } else { $a.yayin }
+  if (-not $a.aktif -and $gun -lt $sinir) { continue }
+  $yeniMetin[$k] = $a
+}
+foreach ($fi in $firmalar) {
+  $gorseller = @($fi.duyurular | Where-Object { $_.gorsel })
+  $metinler = @($yeniMetin.Values | Where-Object { $_.isletmeci -eq $fi.isletmeci } | ForEach-Object {
+      [ordered]@{ tur = $_.tur; baslik = $_.baslik; metin = $_.metin; tarih = $_.tarih; yayin = $_.yayin; aktif = [bool]$_.aktif }
+    })
+  # Sıra: sitede duranlar önce, sonra en yeni tarihli
+  $fi.duyurular = @(@($metinler + $gorseller) | Sort-Object @{ Expression = { [bool]$_.aktif }; Descending = $true },
+    @{ Expression = { if ($_.tarih) { $_.tarih } else { $_.yayin } }; Descending = $true })
+}
+$metinJson = if ($yeniMetin.Count) { $yeniMetin | ConvertTo-Json -Depth 4 } else { "{}" }
+[IO.File]::WriteAllText($metinArsivDosya, $metinJson + "`n", (New-Object System.Text.UTF8Encoding $false))
+
 $veri = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); firmalar = $firmalar }
 $json = $veri | ConvertTo-Json -Depth 6
 $icerik = "// Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.`nwindow.DUYURU_VERISI = $json;`n"

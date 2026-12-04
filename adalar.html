@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Güney Marmara Adaları</title>
 <link rel="icon" href="assets/logo-ada.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/stil.css">
@@ -39,12 +39,12 @@
     <div class="chips" id="atla"></div>
   </section>
   <div id="adalar"></div>
-  <footer><div>Bilgiler; ada dernekleri, akademik çalışmalar ve açık kaynaklardan derlenmiştir. Düzeltme ve önerileriniz için bize ulaşın.</div></footer>
 </main>
 
 <script src="data/seferler.js"></script>
 <script src="data/dernekler.js"></script>
 <script src="data/adalar.js"></script>
+<script src="assets/paylas.js"></script>
 <script>
   const $ = id => document.getElementById(id);
   const kacis = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -71,9 +71,17 @@
         <a class="ana" href="index.html?nereden=${a.seferNereden}&nereye=${a.iskeleler[0]}">⛴️ Sefer saatlerine bak</a>
         <a href="rehber.html">🧭 Eczane ve önemli telefonlar</a>
         ${dSayi ? `<a href="dernekler.html?ada=${encodeURIComponent(a.dernekAdi)}">🤝 Adanın dernekleri (${dSayi})</a>` : ""}
+        <button type="button" class="paylas-dugme" data-paylas="${a.id}">${Paylas.simge} Paylaş</button>
       </div>
     </article>`;
   }).join("");
+
+  $("adalar").onclick = e => {
+    const b = e.target.closest("[data-paylas]");
+    if (!b) return;
+    const a = ADA_VERISI.adalar.find(x => x.id === b.dataset.paylas);
+    Paylas.ac({ baslik: a.ad, metin: `${a.simge} ${a.ad}: ${a.slogan}`, link: `${location.href.split(/[?#]/)[0]}#${a.id}` });
+  };
 </script>
 </body>
 </html>
