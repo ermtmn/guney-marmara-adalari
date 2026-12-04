@@ -83,9 +83,12 @@ try {
     Select-Object -Unique
   foreach ($u in $resimler) {
     if ($arsiv.Contains($u) -or -not $ocrVar) { continue }
-    $gecici = Join-Path ([IO.Path]::GetTempPath()) ([IO.Path]::GetFileName($u))
+    # Güvenlik: yalnızca Marmara RoRo'nun kendi duyuru klasöründeki resimler indirilir
+    if ($u -notmatch '^https://www\.marmararoro\.com/uploads/announcements/[\w\-/]+\.(jpe?g|png|webp)$') { "Atlandı (beklenmeyen adres): $u"; continue }
+    # Dosya adı adresten alınmaz (rastgele ad): adresteki tuhaf karakterler dosya yoluna karışmasın
+    $gecici = Join-Path ([IO.Path]::GetTempPath()) ("duyuru-" + [guid]::NewGuid().ToString("N") + ".img")
     try {
-      Invoke-WebRequest $u -UseBasicParsing -UserAgent $UA -TimeoutSec 30 -OutFile $gecici
+      Invoke-WebRequest $u -UseBasicParsing -UserAgent $UA -TimeoutSec 30 -OutFile $gecici -MaximumRedirection 3
       $o = (& node (Join-Path $PSScriptRoot "gorsel-oku.js") $gecici) | ConvertFrom-Json
       if ($o.metin) {
         $arsiv[$u] = [ordered]@{ tur = $o.tur; tarih = $o.tarih; metin = $o.metin; ilkGorulme = (Get-Date).ToString("yyyy-MM-ddTHH:mm") }

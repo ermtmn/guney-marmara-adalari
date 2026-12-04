@@ -43,7 +43,10 @@
     window.goatcounter = { no_onload: true };
     const s = document.createElement("script");
     s.async = true;
-    s.src = "https://gc.zgo.at/count.js";
+    // Sürümlü dosya + bütünlük kontrolü: dosya değiştirilirse tarayıcı çalıştırmaz (goatcounter.com/help/countjs-versions)
+    s.src = "https://gc.zgo.at/count.v5.js";
+    s.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+    s.crossOrigin = "anonymous";
     s.dataset.goatcounter = `https://${GOATCOUNTER_KODU}.goatcounter.com/count`;
     s.onload = () => {
       hazir = true;

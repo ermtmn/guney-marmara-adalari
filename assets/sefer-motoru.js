@@ -115,8 +115,60 @@
 
   // Firmaların sitesinden saatte bir çekilen tarifeleri (data/tarifeler.js) elle girilmiş verinin üzerine uygular.
   // Okunamayan firmada elle girilmiş saatler kalır ve hat.uyari ile kullanıcıya not gösterilir.
-  function tarifeUygula(veri, tarife) {
-    if (!tarife || !tarife.hatlar) return veri;
+  // --- Güvenlik: firmaların sitesinden otomatik gelen veriyi kullanmadan önce temizle ---
+  // data/tarifeler.js başka sitelerden okunur; o siteler ele geçirilse bile buradan sayfaya kod sızmasın diye
+  // saatler, iskele kodları, renkler ve bağlantılar beklenen biçimde değilse atılır, metinler kısaltılır.
+  // (Sayfalar ayrıca her metni HTML'e yazarken kaçışlar; bu ikinci bir korumadır. Mobil uygulama da bu dosyayı kullanır.)
+  const SAAT = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const KOD = /^[A-Z]{2,24}$/;
+  const temizSaat = x => (typeof x === "string" && SAAT.test(x) ? x : null);
+  const temizKod = x => (typeof x === "string" && KOD.test(x) ? x : null);
+  const temizMetin = (x, n) => (x == null ? "" : String(x).replace(/[<>"`]/g, "").replace(/\s+/g, " ").trim().slice(0, n || 80));
+  const temizRenk = x => (typeof x === "string" && /^#[0-9a-fA-F]{3,8}$/.test(x) ? x : "#5d6b78");
+  const temizUrl = x => { try { const u = new URL(String(x)); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; } };
+  const temizGunler = g => (Array.isArray(g) ? g.filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : []);
+  function temizSeferler(liste) {
+    return (Array.isArray(liste) ? liste : []).map(sf => ({
+      gunler: temizGunler(sf && sf.gunler),
+      gemi: temizMetin(sf && sf.gemi, 60),
+      duraklar: (Array.isArray(sf && sf.duraklar) ? sf.duraklar : [])
+        .map(d => Array.isArray(d) ? [temizKod(d[0]), temizSaat(d[1]), temizSaat(d[2])] : [null, null, null])
+        .filter(d => d[0])
+    })).filter(sf => sf.duraklar.length >= 2 && sf.gunler.length);
+  }
+  function temizTarife(t) {
+    const k = {};
+    if (!t || typeof t !== "object") return k;
+    k.durum = ["ok", "eski", "hata", "yeni-gorsel", "sezon-disi"].includes(t.durum) ? t.durum : "hata";
+    if (typeof t.sonBasarili === "string" && /^\d{4}-\d{2}-\d{2}/.test(t.sonBasarili)) k.sonBasarili = t.sonBasarili.slice(0, 16);
+    if (Array.isArray(t.duraklar) && Array.isArray(t.saatler)) {
+      k.duraklar = t.duraklar.map(temizKod);
+      k.saatler = t.saatler.map(gun => (Array.isArray(gun) ? gun.map(temizSaat) : []));
+      if (k.duraklar.includes(null)) { delete k.duraklar; delete k.saatler; }
+    }
+    if (Array.isArray(t.seferler)) k.seferler = temizSeferler(t.seferler);
+    return k;
+  }
+  function temizEkHat(h) {
+    if (!h || typeof h !== "object" || !/^[a-z0-9-]{2,20}$/.test(h.id || "")) return null;
+    return {
+      id: h.id, tip: "seferler", isletmeci: temizMetin(h.isletmeci, 40), renk: temizRenk(h.renk), arac: !!h.arac,
+      ad: temizMetin(h.ad, 60), aciklama: temizMetin(h.aciklama, 160), tarife: temizMetin(h.tarife, 160),
+      kaynak: temizUrl(h.kaynak), bilet: temizUrl(h.bilet),
+      telefon: h.telefon ? { genel: temizMetin(h.telefon.genel, 20), genelAd: temizMetin(h.telefon.genelAd, 40), iskele: {} } : undefined,
+      seferler: temizSeferler(h.seferler)
+    };
+  }
+
+  function tarifeUygula(veri, tarifeHam) {
+    if (!tarifeHam || !tarifeHam.hatlar) return veri;
+    const tarife = {
+      guncelleme: typeof tarifeHam.guncelleme === "string" ? tarifeHam.guncelleme.slice(0, 16) : "",
+      hatlar: Object.fromEntries(Object.entries(tarifeHam.hatlar).map(([id, t]) => [id, temizTarife(t)])),
+      ekHatlar: (Array.isArray(tarifeHam.ekHatlar) ? tarifeHam.ekHatlar : []).map(temizEkHat).filter(Boolean),
+      ekIskeleler: Object.fromEntries(Object.entries(tarifeHam.ekIskeleler || {})
+        .filter(([k]) => KOD.test(k)).map(([k, v]) => [k, temizMetin(v, 60)]))
+    };
     const hatlar = veri.hatlar.map(h => {
       const t = tarife.hatlar[h.id];
       if (!t) return h;

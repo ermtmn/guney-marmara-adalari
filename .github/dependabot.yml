@@ -1,0 +1,13 @@
+# GitHub Actions eklentilerini güncel tutar: yeni sürüm (özellikle güvenlik düzeltmesi) çıkınca
+# otomatik bir "pull request" açar; incelenip birleştirilince iş akışları güncellenir.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Istanbul"
+    commit-message:
+      prefix: "Güvenlik/güncelleme"

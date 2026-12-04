@@ -340,6 +340,7 @@ main { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 .form-alan textarea { min-height: 110px; resize: vertical; }
 .form-alan input:focus, .form-alan textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .form-alan input:user-invalid, .form-alan textarea:user-invalid { border-color: #d32f2f; }
+.form-tuzak { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 480px) { .form-ikili { grid-template-columns: 1fr; } }
 .form-gonder { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; }

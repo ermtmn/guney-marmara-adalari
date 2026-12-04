@@ -11,7 +11,9 @@ while ($l.IsListening) {
   $yol = [Uri]::UnescapeDataString($c.Request.Url.AbsolutePath.TrimStart('/'))
   if ($yol -eq "") { $yol = "index.html" }
   $dosya = [IO.Path]::GetFullPath((Join-Path $kok $yol))
-  if ($dosya.StartsWith($kok) -and (Test-Path $dosya -PathType Leaf)) {
+  # Kök klasörün dışına çıkılamasın ("..\Proje2\..." gibi benzer adlı klasörler dahil)
+  $kokAyrac = $kok.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+  if ($dosya.StartsWith($kokAyrac, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $dosya -PathType Leaf)) {
     $b = [IO.File]::ReadAllBytes($dosya)
     $t = $tipler[[IO.Path]::GetExtension($dosya).ToLower()]
     if ($t) { $c.Response.ContentType = $t }

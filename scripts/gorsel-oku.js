@@ -14,7 +14,7 @@ const path = require("path");
 
 function tsvOku(resim) {
   const cikti = execFileSync("tesseract", [resim, "-", "-l", "tur", "--psm", "6", "tsv"],
-    { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 90000, maxBuffer: 4 * 1024 * 1024 });
   const kelimeler = [];
   for (const satir of cikti.split("\n").slice(1)) {
     const s = satir.split("\t");
@@ -34,13 +34,31 @@ function cakisir(a, b) {
   return x * y > 0.4 * Math.min(a.g * a.h, b.g * b.h);
 }
 
+// Güvenlik: resim başka bir siteden indirildiği için işlemeden önce denetlenir.
+// Boyut sınırı ve dosyanın gerçekten JPEG/PNG/WEBP olduğu (ilk baytlarından) kontrol edilir; ImageMagick'e biçim
+// açıkça söylenir (jpeg:dosya), böylece uzantısı ya da içeriği farklı bir dosya başka bir okuyucuyu tetikleyemez.
+const EN_BUYUK = 8 * 1024 * 1024;   // 8 MB
+function bicim(resim) {
+  const boyut = fs.statSync(resim).size;
+  if (boyut === 0 || boyut > EN_BUYUK) throw new Error("Resim boyutu uygun değil: " + boyut);
+  const b = Buffer.alloc(12);
+  const fd = fs.openSync(resim, "r"); fs.readSync(fd, b, 0, 12, 0); fs.closeSync(fd);
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpeg";
+  if (b.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (b.slice(0, 4).toString("latin1") === "RIFF" && b.slice(8, 12).toString("latin1") === "WEBP") return "webp";
+  throw new Error("Desteklenmeyen resim biçimi");
+}
+
 function oku(resim) {
+  const tur = bicim(resim);
   const gecici = fs.mkdtempSync(path.join(os.tmpdir(), "ocr-"));
   try {
     const normal = path.join(gecici, "n.png"), ters = path.join(gecici, "t.png");
-    const ortak = [resim, "-colorspace", "gray", "-resize", "200%", "-threshold", "55%"];
-    execFileSync("convert", [...ortak, normal]);
-    execFileSync("convert", [...ortak, "-negate", ters]);
+    // Bellek/disk/boyut sınırları: bozuk ya da kasıtlı hazırlanmış bir resim makineyi kilitlemesin
+    const sinir = ["-limit", "memory", "256MiB", "-limit", "disk", "1GiB", "-limit", "width", "8000", "-limit", "height", "8000", "-limit", "time", "60"];
+    const ortak = [...sinir, `${tur}:${resim}`, "-colorspace", "gray", "-resize", "200%", "-threshold", "55%"];
+    execFileSync("convert", [...ortak, "png:" + normal], { timeout: 90000 });
+    execFileSync("convert", [...ortak, "-negate", "png:" + ters], { timeout: 90000 });
 
     // İki geçişin kelimelerini birleştir; aynı yerde iki kez okunan kelimeden güveni yüksek olanı tut
     const hepsi = [];
@@ -65,7 +83,7 @@ function oku(resim) {
       .filter(t => t.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, "").length >= 3)
       .filter(t => !/^DUYURU$/i.test(t) && !/^(marmara)?roro$/i.test(t.replace(/\s/g, "")));
 
-    return cozumle(metinSatirlari.join("\n"));
+    return cozumle(metinSatirlari.join("\n").slice(0, 1500));
   } finally {
     fs.rmSync(gecici, { recursive: true, force: true });
   }

@@ -1,0 +1,45 @@
+# Otomatik güvenlik taraması (GitHub CodeQL, herkese açık depolarda ücretsiz).
+# Sitedeki JavaScript kodunu ve iş akışı dosyalarını bilinen açık türlerine (XSS, güvensiz bağlantı,
+# iş akışına dışarıdan komut sızdırma vb.) karşı tarar. Sonuçlar: depo > Security > Code scanning.
+# Kod her değiştiğinde ve haftada bir çalışır; Actions sekmesinden elle de başlatılabilir.
+name: Güvenlik taraması
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/duyurular.js"
+      - "data/hava.js"
+      - "data/tarifeler.js"
+      - "data/eczane.js"
+      - "data/duyuru-arsiv.json"
+      - "data/duyuru-metin-arsiv.json"
+      - "api/**"
+  schedule:
+    - cron: "17 3 * * 1"   # pazartesi 06:17 (Türkiye)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: ["javascript-typescript", "actions"]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+      - uses: github/codeql-action/init@bf58c2ac1f8060aa73f1225f461c80391348076a   # v4
+        with:
+          languages: ${{ matrix.dil }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@bf58c2ac1f8060aa73f1225f461c80391348076a   # v4
+        with:
+          category: "/dil:${{ matrix.dil }}"

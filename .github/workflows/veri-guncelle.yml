@@ -36,7 +36,7 @@ jobs:
     env:
       TZ: Europe/Istanbul
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0 (sabit sürüm; Dependabot günceller)
 
       - name: Görsel duyurular için OCR araçlarını kur
         run: |
