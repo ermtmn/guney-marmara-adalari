@@ -38,7 +38,7 @@
 </header>
 <main>
   <section class="card">
-    <div class="filters-title" style="margin-top:0" data-en="Go to island">Adaya git</div>
+    <div class="filters-title" style="margin-top:0" data-en="Go to Island">Adaya Git</div>
     <div class="chips" id="atla"></div>
   </section>
   <div id="adalar"></div>
@@ -69,12 +69,12 @@
       </div>
       <p class="ada-ozet">${kacis(alan(a, "ozet"))}</p>
       <dl class="ada-bilgi">${alan(a, "bilgiler").map(([k, v]) => `<div><dt>${kacis(k)}</dt><dd>${kacis(v)}</dd></div>`).join("")}</dl>
-      <h3>${L("Öne çıkanlar", "Highlights")}</h3>
+      <h3>${L("Öne Çıkanlar", "Highlights")}</h3>
       <ul class="ada-liste">${alan(a, "onecikanlar").map(o => `<li>${kacis(o)}</li>`).join("")}</ul>
       <div class="ada-dugmeler">
-        <a class="ana" href="index.html?nereden=${a.seferNereden}&nereye=${a.iskeleler[0]}">⛴️ ${L("Sefer saatlerine bak", "See ferry times")}</a>
-        <a href="rehber.html">🧭 ${L("Eczane ve önemli telefonlar", "Pharmacy and useful numbers")}</a>
-        ${dSayi ? `<a href="dernekler.html?ada=${encodeURIComponent(a.dernekAdi)}">🤝 ${L("Adanın dernekleri", "Island associations")} (${dSayi})</a>` : ""}
+        <a class="ana" href="index.html?nereden=${a.seferNereden}&nereye=${a.iskeleler[0]}">⛴️ ${L("Sefer Saatlerine Bak", "See Ferry Times")}</a>
+        <a href="rehber.html">🧭 ${L("Önemli Telefonlar", "Important Phone Numbers")}</a>
+        ${dSayi ? `<a href="dernekler.html?ada=${encodeURIComponent(a.dernekAdi)}">🤝 ${L("Adanın Dernekleri", "Island Associations", "Vereine der Insel")} (${dSayi})</a>` : ""}
         <button type="button" class="paylas-dugme" data-paylas="${a.id}">${Paylas.simge} ${L("Paylaş", "Share")}</button>
       </div>
     </article>`;

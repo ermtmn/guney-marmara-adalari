@@ -45,7 +45,7 @@
       <div><label class="l" for="nereye" data-en="To">Nereye</label><select id="nereye"></select></div>
     </div>
     <div class="chips" id="gunler" role="group" aria-label="Gün" data-en-aria-label="Day"></div>
-    <div class="filters-title" data-en="Operators and vehicles">Firmalar ve araç</div>
+    <div class="filters-title" data-en="Operators and Vehicles">Firmalar ve Araç</div>
     <div class="chips" id="filtreler"></div>
   </section>
 
@@ -67,8 +67,8 @@
     <h2 data-en="Cancelled / Extra Sailings">İptal/Ek Seferler</h2>
     <p class="small" style="margin:0 0 12px" data-en="Sailings cancelled due to bad weather and extra sailings are listed here. Announcements are published in Turkish by the operators.">Hava muhalefeti nedeniyle iptal edilen ya da ek seferler yer almaktadır.</p>
     <div class="dy-filtre" id="dyFiltre" role="group" aria-label="Duyuru tarihi" data-en-aria-label="Announcement date">
-      <button type="button" data-mod="guncel" class="secili" data-en="Today and later">Bugün ve sonrası</button>
-      <button type="button" data-mod="tumu" data-en="All, including past">Geçmiş dahil tümü</button>
+      <button type="button" data-mod="guncel" class="secili" data-en="Today and Later">Bugün ve Sonrası</button>
+      <button type="button" data-mod="tumu" data-en="All, Including Past">Geçmiş Dahil Tümü</button>
       <label><span data-en="Date:">Tarih:</span> <input type="date" id="dyTarih"></label>
     </div>
     <!-- TEST: tarih filtresi deneme için eklendi; canlıya alırken bu not ve gerekirse filtre kaldırılacak -->
@@ -139,8 +139,8 @@
   }
 
   const aracRozet = h => h.arac
-    ? `<span class="badge car">🚗 ${L("Araç da taşır", "Takes vehicles")}</span>`
-    : `<span class="badge foot">🚶 ${L("Yalnız yolcu", "Passengers only")}</span>`;
+    ? `<span class="badge car">🚗 ${L("Araç da Taşır", "Takes Vehicles")}</span>`
+    : `<span class="badge foot">🚶 ${L("Yalnız Yolcu", "Passengers Only")}</span>`;
 
   // --- Sefer arama: assets/sefer-motoru.js (mobil uygulama da aynı dosyayı kullanır) ---
   const Motor = window.SeferMotoru;
@@ -166,7 +166,7 @@
 
     $("filtreler").innerHTML = veri.hatlar.map(h =>
       `<button type="button" class="chip op" data-firma="${h.id}" style="--opc:${h.renk}"><span class="dot"></span>${h.isletmeci}</button>`).join("")
-      + `<button type="button" class="chip" id="aracFiltre">🚗 ${L("Sadece araçlı", "Vehicle ferries only")}</button>`;
+      + `<button type="button" class="chip" id="aracFiltre">🚗 ${L("Sadece Araçlı", "Vehicle Ferries Only")}</button>`;
     $("filtreler").onclick = e => {
       const f = e.target.closest("[data-firma]");
       if (f) {
@@ -185,7 +185,7 @@
     };
 
 
-    // Sefer kartlarındaki "Takvime ekle" / "Paylaş" düğmeleri
+    // Sefer kartlarındaki "Takvime Ekle" / "Paylaş" düğmeleri
     $("sonuclar").onclick = e => {
       const d = e.target.closest("[data-eylem]");
       if (!d) return;
@@ -277,14 +277,14 @@
           ${x.baslik ? `<b>${kacis(x.baslik)}</b>` : ""}
           <div class="dy-metin">${kacis(x.metin).replace(/\n/g, "<br>")}</div>
           ${x.tarih && !g ? `<div class="small">${kacis(x.tarih)}</div>` : ""}
-          ${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<a class="dy-gorsel" href="${kacis(x.gorsel)}" target="_blank" rel="noopener">${L("Duyuru görselini aç", "Open announcement image")} ↗</a>` : ""}
+          ${x.gorsel && /^https:\/\//.test(x.gorsel) ? `<a class="dy-gorsel" href="${kacis(x.gorsel)}" target="_blank" rel="noopener">${L("Duyuru Görselini Aç", "Open Announcement Image")} ↗</a>` : ""}
         </div>`;
       }).join("");
       const acik = bildirimFirmalari.includes(f.isletmeci);
       return `<div class="dy-firma" style="--opc:${f.renk}">
         <div class="ophead dy-ust"><span class="dot"></span>${kacis(f.isletmeci)}
           <button type="button" class="bildirim-dugme" data-bildirim="${kacis(f.isletmeci)}" aria-pressed="${acik}"
-            title="${kacis(acik ? L("Bildirimi kapatmak için dokunun", "Tap to turn off notifications") : L("Bu firmanın iptal/ek sefer duyurularında bildirim al", "Get notified of this operator's cancellations and extra sailings"))}">${acik ? L("🔔 Bildirim açık", "🔔 Notifications on") : L("🔕 Bildirim al", "🔕 Notify me")}</button>
+            title="${kacis(acik ? L("Bildirimi kapatmak için dokunun", "Tap to turn off notifications") : L("Bu firmanın iptal/ek sefer duyurularında bildirim al", "Get notified of this operator's cancellations and extra sailings"))}">${acik ? L("🔔 Bildirim Açık", "🔔 Notifications On") : L("🔕 Bildirim Al", "🔕 Notify Me")}</button>
         </div>${govde}</div>`;
     }).join("")
     + `<p class="small">${L("Son güncelleme", "Last updated")}: ${d.guncelleme.replace(/(\d+)-(\d+)-(\d+)T/, "$3.$2.$1 ")}</p>`;
@@ -433,7 +433,7 @@
           <div class="t-arr">${varis}</div>
           <div class="t-meta">${aracRozet(s.hat)}<span>${guzergah}${devam}</span></div>
           ${s.hat.uyari ? `<div class="t-meta small">⚠️ ${L(s.hat.uyari, s.hat.uyariEn)}</div>` : ""}
-          <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime ekle", "Add to calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span><a class="bilet" href="${s.hat.bilet}" target="_blank" rel="noopener" data-sayac="bilet/${s.hat.id}" style="--opc:${s.hat.renk}">${L("Bilet Al", "Buy ticket")} ↗</a></div>
+          <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime Ekle", "Add to Calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span><a class="bilet" href="${s.hat.bilet}" target="_blank" rel="noopener" data-sayac="bilet/${s.hat.id}" style="--opc:${s.hat.renk}">${L("Bilet Al", "Buy Ticket")} ↗</a></div>
         </div>`;
       }).join("")
       : `<p class="empty">${L(`Bu gün için ${ad(a)} → ${ad(b)} seferi yok`, `No ${ad(a)} → ${ad(b)} sailings on this day`, `An diesem Tag keine Fahrten ${ad(a)} → ${ad(b)}`)}${durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
@@ -509,7 +509,7 @@
       : Notification.permission === "granted" ? ""
       : Notification.permission === "denied" ? L("Bildirim izni kapalı. Telefonunuzun ayarlarından bu site için bildirimlere izin verin.",
         "Notifications are blocked. Allow notifications for this site in your phone's settings.")
-      : `<button type="button" class="eylem" id="bildirimIzni">🔔 ${L("Telefon bildirimlerine izin ver", "Allow phone notifications")}</button>`;
+      : `<button type="button" class="eylem" id="bildirimIzni">🔔 ${L("Telefon Bildirimlerine İzin Ver", "Allow Phone Notifications")}</button>`;
     n.hidden = !izin;
     n.innerHTML = izin;
   }
@@ -557,7 +557,8 @@
     if (!n) { kutu.innerHTML = ""; return; }
     const s = n.sefer;
     const ne = n.fark === 0 ? L(`<b>${sureYaz(n.kalan)}</b> sonra`, `in <b>${sureYaz(n.kalan)}</b>`, `in <b>${sureYaz(n.kalan)}</b>`) : n.fark === 1 ? L("yarın", "tomorrow") : GUNLER[n.gun];
-    const ust = `${ad(durum.nereden)} → ${ad(durum.nereye)} · ${n.fark === 0 ? L("sonraki gemi", "next ferry") : L("bugün başka sefer yok", "no more sailings today")}`;
+    const ust = L("En Yakın Sefer", "Next Sailing", "Nächste Abfahrt")
+      + (n.fark === 0 ? "" : ` · ${L("bugün başka sefer yok", "no more sailings today")}`);
     const goster = durum.gun !== n.gun ? `<button type="button" class="simdi-git" data-gun-git="${n.gun}">${L("Göster", "Show")}</button>` : "";
     kutu.innerHTML = `<div class="simdi${n.fark === 0 && n.kalan <= 30 ? " yakin" : ""}" style="--opc:${s.hat.renk}">
       <span class="simdi-ikon" aria-hidden="true">⛴️</span>
@@ -625,7 +626,7 @@
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const dosyaAdi = `sefer-${durum.nereden}-${durum.nereye}-${tarih}-${s.kalkis.replace(":", "")}.ics`.toLowerCase();
-    // iPhone/iPad: dosyayı doğrudan açınca "Takvime ekle" ekranı gelir; diğerleri dosyayı indirip takvimle açar
+    // iPhone/iPad: dosyayı doğrudan açınca "Takvime Ekle" ekranı gelir; diğerleri dosyayı indirip takvimle açar
     if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
       location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
       return;

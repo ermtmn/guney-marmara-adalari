@@ -47,7 +47,7 @@
         <div class="paylas-izgara">
           ${HEDEFLER.map((h, i) => `<a class="paylas-hedef" data-i="${i}" href="#" style="--h:${h.renk}"><span>${h.simge}</span>${h.ad}</a>`).join("")}
           <button type="button" class="paylas-hedef" data-kopyala style="--h:#e1306c"><span>📷</span>Instagram</button>
-          <button type="button" class="paylas-hedef" data-kopyala style="--h:#0b6fa4"><span>🔗</span>${L("Bağlantıyı kopyala", "Copy link")}</button>
+          <button type="button" class="paylas-hedef" data-kopyala style="--h:#0b6fa4"><span>🔗</span>${L("Bağlantıyı Kopyala", "Copy Link")}</button>
         </div>
         <p class="paylas-not" hidden></p>
       </div>`;

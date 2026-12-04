@@ -38,7 +38,7 @@
 </header>
 <main>
   <section class="card rehber-acil">
-    <h2 data-en="🚨 Emergency numbers">🚨 Acil numaralar</h2>
+    <h2 data-en="🚨 Emergency Numbers">🚨 Acil Numaralar</h2>
     <div class="tel-liste" id="acil"></div>
   </section>
 
@@ -82,7 +82,7 @@
         <div class="eczane">
           <b>${kacis(x.ad)}</b> <span class="small">· ${kacis(adaAdi(x.ada))}</span>
           ${x.adres ? `<div class="small">${kacis(x.adres)}</div>` : ""}
-          <div class="eczane-alt">${x.tel ? telLink(x.tel) : ""}${x.konum ? `<a class="eylem" href="https://www.google.com/maps?q=${encodeURIComponent(x.konum)}" target="_blank" rel="noopener">📍 ${L("Haritada aç", "Open in maps")}</a>` : ""}</div>
+          <div class="eczane-alt">${x.tel ? telLink(x.tel) : ""}${x.konum ? `<a class="eylem" href="https://www.google.com/maps?q=${encodeURIComponent(x.konum)}" target="_blank" rel="noopener">📍 ${L("Haritada Aç", "Open in Maps")}</a>` : ""}</div>
         </div>`).join("");
     } else {
       govde = `<p class="empty">${L(`Bugün adalarda nöbetçi eczane listelenmiyor; Balıkesir Eczacı Odası'nın nöbet çizelgesinde ada eczaneleri yer almıyor.
@@ -90,7 +90,7 @@
         "No on-duty pharmacy is listed on the islands today; island pharmacies are not on the Balıkesir Chamber of Pharmacists' rota. For medicines at night or on holidays call 182, or 112 in an emergency.")}</p>`;
     }
     return `<section class="card">
-      <h2>💊 ${L("Bugünkü nöbetçi eczane", "Today's on-duty pharmacy")}</h2>
+      <h2>💊 ${L("Bugünkü Nöbetçi Eczane", "Today's On-Duty Pharmacy")}</h2>
       ${govde}
       <p class="small">${L("Kaynak", "Source")}: <a href="https://www.balikesireczaciodasi.org.tr/nobetci-eczaneler" target="_blank" rel="noopener">${L("Balıkesir Eczacı Odası", "Balıkesir Chamber of Pharmacists")}</a>${e ? ` · ${L("Son kontrol", "Last checked")}: ${trTarih(e.guncelleme)} ${e.guncelleme.slice(11, 16)}` : ""}</p>
     </section>`;
@@ -100,7 +100,7 @@
   $("rehber").innerHTML = `
     ${eczaneKart()}
     <section class="card">
-      <h2>📞 ${L("Önemli telefonlar", "Useful phone numbers")}</h2>
+      <h2>📞 ${L("Önemli Telefonlar", "Important Phone Numbers")}</h2>
       ${R.gruplar.map(g => `<h3 class="rehber-grup">${kacis(alan(g, "baslik"))}</h3><div class="tel-liste">${g.kalemler.map(telSatiri).join("")}</div>`).join("")}
       ${R.not ? `<p class="small" style="margin-top:12px">ℹ️ ${kacis(alan(R, "not"))}</p>` : ""}
     </section>`;

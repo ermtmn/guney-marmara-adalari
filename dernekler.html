@@ -38,28 +38,28 @@
 </header>
 <main>
   <section class="card">
-    <div class="filters-title" style="margin-top:0" data-en="Choose an island">Ada seçin</div>
+    <div class="filters-title" style="margin-top:0" data-en="Choose an Island">Ada Seçin</div>
     <div class="chips" id="adalar" role="group" aria-label="Ada" data-en-aria-label="Island"></div>
   </section>
 
   <div id="liste"></div>
 
   <section class="card dernek-form" id="dernek-ekle">
-    <h2 data-en="Add your association">Derneğinizi ekleyin</h2>
+    <h2 data-en="Add Your Association">Derneğinizi Ekleyin</h2>
     <p class="form-aciklama" data-en="Is an association missing from the list, or is the information out of date? Fill in the form and we will review it and add it.">Listede olmayan bir dernek mi var ya da bilgiler güncel değil mi? Formu doldurun, inceleyip ekleyelim.</p>
     <!-- GELİŞTİRİLECEK: form henüz bir yere bağlı değil. Gönderim adresi belirlenince formGonder() içinde bağlanacak. -->
     <p class="form-gelistir" data-en="⚠️ To be developed: the form is not yet connected to an email address. Submitted details are not sent anywhere for now.">⚠️ Bu kısım geliştirilecek: form henüz bir mail adresine bağlı değil. Gönderilen bilgiler şu an hiçbir yere iletilmiyor.</p>
     <form id="dernekForm" novalidate>
       <div class="form-alan">
-        <label for="fDernek"><span data-en="Association name">Derneğin adı</span> <span class="zorunlu">*</span></label>
+        <label for="fDernek"><span data-en="Association Name">Derneğin Adı</span> <span class="zorunlu">*</span></label>
         <input id="fDernek" name="dernek" type="text" required maxlength="150" autocomplete="organization" enterkeyhint="next">
       </div>
       <div class="form-alan">
-        <label for="fWeb" data-en="Website">Web sayfası</label>
+        <label for="fWeb" data-en="Website">Web Sayfası</label>
         <input id="fWeb" name="web" type="url" inputmode="url" maxlength="200" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://" enterkeyhint="next">
       </div>
       <div class="form-alan">
-        <label for="fAd"><span data-en="Full name">Ad soyad</span> <span class="zorunlu">*</span></label>
+        <label for="fAd"><span data-en="Full Name">Ad Soyad</span> <span class="zorunlu">*</span></label>
         <input id="fAd" name="adSoyad" type="text" required maxlength="100" autocomplete="name" enterkeyhint="next">
       </div>
       <div class="form-ikili">
