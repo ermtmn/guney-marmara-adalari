@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-05T23:51",
+  "guncelleme": "2026-12-06T00:48",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -20,7 +20,7 @@ window.DUYURU_VERISI = {
           "tarih": "2026-12-03",
           "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1043bcbc0d6.jpeg",
           "yayin": "2026-12-04",
-          "aktif": true
+          "aktif": false
         },
         {
           "tur": "Ek Sefer",
