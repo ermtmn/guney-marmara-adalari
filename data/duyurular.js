@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-05T05:58",
+  "guncelleme": "2026-12-05T07:01",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
