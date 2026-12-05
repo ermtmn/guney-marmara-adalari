@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-05T18:48",
+ "guncelleme": "2026-12-05T19:50",
  "yayin": "06.12.2026",
  "durum": "ok",
  "gunler": [
@@ -245,8 +245,8 @@
     },
     {
      "tarih": "2026-12-06",
-     "enDusuk": -1,
-     "enYuksek": 5,
+     "enDusuk": 0,
+     "enYuksek": 4,
      "hadise": "CB",
      "ruzgarHiz": 28,
      "ruzgarYon": 335,
