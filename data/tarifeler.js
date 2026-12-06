@@ -1,6 +1,6 @@
 // Bu dosya scripts/tarife-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.TARIFE_VERISI = {
-  "guncelleme": "2026-12-06T09:02",
+  "guncelleme": "2026-12-06T10:12",
   "hatlar": {
     "gestas": {
       "duraklar": [
@@ -158,14 +158,10 @@ window.TARIFE_VERISI = {
         ]
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-06T09:02",
+      "sonBasarili": "2026-12-06T10:12",
       "sonDegisiklik": "2026-11-25T21:56"
     },
     "cnr-roro": {
-      "durum": "eski",
-      "hata": "The request was canceled due to the configured HttpClient.Timeout of 30 seconds elapsing.",
-      "sonBasarili": "2026-12-06T08:04",
-      "sonDegisiklik": "2026-11-25T21:56",
       "seferler": [
         {
           "gunler": [
@@ -313,7 +309,10 @@ window.TARIFE_VERISI = {
             ]
           ]
         }
-      ]
+      ],
+      "durum": "ok",
+      "sonBasarili": "2026-12-06T10:12",
+      "sonDegisiklik": "2026-11-25T21:56"
     },
     "marmara-roro": {
       "durum": "yeni-gorsel",
@@ -324,7 +323,7 @@ window.TARIFE_VERISI = {
       "yeniGorseller": [
         "https://www.marmararoro.com/uploads/images/2026-11/6b091d1de0e07.jpeg"
       ],
-      "sonBasarili": "2026-12-06T09:02"
+      "sonBasarili": "2026-12-06T10:12"
     },
     "ido": {
       "durum": "hata",

@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-06T09:02",
+ "guncelleme": "2026-12-06T10:12",
  "firmalar": [
   {
    "isletmeci": "Gestaş",
@@ -44,7 +44,7 @@
   {
    "isletmeci": "CNR RoRo",
    "renk": "#c26a00",
-   "durum": "hata",
+   "durum": "ok",
    "duyurular": [
     {
      "tur": "Duyuru",
