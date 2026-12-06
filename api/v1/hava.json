@@ -1,7 +1,264 @@
 {
- "guncelleme": "2026-12-06T15:10",
+ "guncelleme": "2026-12-06T15:23",
  "yayin": "",
- "durum": "hata",
- "gunler": [],
- "lokasyon": {}
+ "durum": "ok",
+ "kaynak": "open-meteo",
+ "gunler": [
+  {
+   "tarih": "2026-12-06",
+   "baslik": "",
+   "firtina": "",
+   "firtinaMarmara": false,
+   "hava": "",
+   "ruzgar": "Yıldız 5-6 kuvvetinde",
+   "dalga": "En fazla 1,0 metre",
+   "gorus": ""
+  },
+  {
+   "tarih": "2026-12-07",
+   "baslik": "",
+   "firtina": "",
+   "firtinaMarmara": false,
+   "hava": "",
+   "ruzgar": "Yıldız 4-5 kuvvetinde",
+   "dalga": "En fazla 0,9 metre",
+   "gorus": ""
+  },
+  {
+   "tarih": "2026-12-08",
+   "baslik": "",
+   "firtina": "",
+   "firtinaMarmara": false,
+   "hava": "",
+   "ruzgar": "Karayel 3-4 kuvvetinde",
+   "dalga": "En fazla 0,5 metre",
+   "gorus": ""
+  }
+ ],
+ "lokasyon": {
+  "91003": {
+   "ad": "Bandırma",
+   "kaynak": "open-meteo",
+   "gunler": [
+    {
+     "tarih": "2026-12-06",
+     "enDusuk": 3,
+     "enYuksek": 5,
+     "hadise": "YKY",
+     "ruzgarHiz": 31,
+     "ruzgarYon": 13,
+     "nemMin": 72,
+     "nemMax": 88
+    },
+    {
+     "tarih": "2026-12-07",
+     "enDusuk": 0,
+     "enYuksek": 3,
+     "hadise": "K",
+     "ruzgarHiz": 27,
+     "ruzgarYon": 1,
+     "nemMin": 66,
+     "nemMax": 84
+    },
+    {
+     "tarih": "2026-12-08",
+     "enDusuk": 1,
+     "enYuksek": 5,
+     "hadise": "CB",
+     "ruzgarHiz": 17,
+     "ruzgarYon": 326,
+     "nemMin": 63,
+     "nemMax": 79
+    },
+    {
+     "tarih": "2026-12-09",
+     "enDusuk": 1,
+     "enYuksek": 8,
+     "hadise": "CB",
+     "ruzgarHiz": 8,
+     "ruzgarYon": 175,
+     "nemMin": 63,
+     "nemMax": 78
+    },
+    {
+     "tarih": "2026-12-10",
+     "enDusuk": 4,
+     "enYuksek": 12,
+     "hadise": "HY",
+     "ruzgarHiz": 13,
+     "ruzgarYon": 175,
+     "nemMin": 56,
+     "nemMax": 81
+    }
+   ]
+  },
+  "91008": {
+   "ad": "Erdek",
+   "kaynak": "open-meteo",
+   "gunler": [
+    {
+     "tarih": "2026-12-06",
+     "enDusuk": 3,
+     "enYuksek": 5,
+     "hadise": "HSY",
+     "ruzgarHiz": 30,
+     "ruzgarYon": 16,
+     "nemMin": 74,
+     "nemMax": 86
+    },
+    {
+     "tarih": "2026-12-07",
+     "enDusuk": 1,
+     "enYuksek": 3,
+     "hadise": "CB",
+     "ruzgarHiz": 28,
+     "ruzgarYon": 6,
+     "nemMin": 66,
+     "nemMax": 81
+    },
+    {
+     "tarih": "2026-12-08",
+     "enDusuk": 2,
+     "enYuksek": 5,
+     "hadise": "CB",
+     "ruzgarHiz": 13,
+     "ruzgarYon": 308,
+     "nemMin": 66,
+     "nemMax": 77
+    },
+    {
+     "tarih": "2026-12-09",
+     "enDusuk": 3,
+     "enYuksek": 8,
+     "hadise": "CB",
+     "ruzgarHiz": 6,
+     "ruzgarYon": 181,
+     "nemMin": 65,
+     "nemMax": 74
+    },
+    {
+     "tarih": "2026-12-10",
+     "enDusuk": 6,
+     "enYuksek": 12,
+     "hadise": "HY",
+     "ruzgarHiz": 12,
+     "ruzgarYon": 183,
+     "nemMin": 59,
+     "nemMax": 75
+    }
+   ]
+  },
+  "91018": {
+   "ad": "Marmara",
+   "kaynak": "open-meteo",
+   "gunler": [
+    {
+     "tarih": "2026-12-06",
+     "enDusuk": -1,
+     "enYuksek": 3,
+     "hadise": "K",
+     "ruzgarHiz": 30,
+     "ruzgarYon": 10,
+     "nemMin": 74,
+     "nemMax": 86
+    },
+    {
+     "tarih": "2026-12-07",
+     "enDusuk": -3,
+     "enYuksek": 1,
+     "hadise": "CB",
+     "ruzgarHiz": 25,
+     "ruzgarYon": 5,
+     "nemMin": 61,
+     "nemMax": 83
+    },
+    {
+     "tarih": "2026-12-08",
+     "enDusuk": -1,
+     "enYuksek": 3,
+     "hadise": "CB",
+     "ruzgarHiz": 14,
+     "ruzgarYon": 303,
+     "nemMin": 62,
+     "nemMax": 81
+    },
+    {
+     "tarih": "2026-12-09",
+     "enDusuk": 2,
+     "enYuksek": 8,
+     "hadise": "CB",
+     "ruzgarHiz": 12,
+     "ruzgarYon": 211,
+     "nemMin": 64,
+     "nemMax": 84
+    },
+    {
+     "tarih": "2026-12-10",
+     "enDusuk": 5,
+     "enYuksek": 10,
+     "hadise": "HY",
+     "ruzgarHiz": 8,
+     "ruzgarYon": 186,
+     "nemMin": 62,
+     "nemMax": 85
+    }
+   ]
+  },
+  "95901": {
+   "ad": "Süleymanpaşa",
+   "kaynak": "open-meteo",
+   "gunler": [
+    {
+     "tarih": "2026-12-06",
+     "enDusuk": -2,
+     "enYuksek": 4,
+     "hadise": "CB",
+     "ruzgarHiz": 28,
+     "ruzgarYon": 346,
+     "nemMin": 57,
+     "nemMax": 79
+    },
+    {
+     "tarih": "2026-12-07",
+     "enDusuk": -4,
+     "enYuksek": 2,
+     "hadise": "PB",
+     "ruzgarHiz": 20,
+     "ruzgarYon": 339,
+     "nemMin": 51,
+     "nemMax": 76
+    },
+    {
+     "tarih": "2026-12-08",
+     "enDusuk": -1,
+     "enYuksek": 5,
+     "hadise": "PB",
+     "ruzgarHiz": 14,
+     "ruzgarYon": 298,
+     "nemMin": 56,
+     "nemMax": 81
+    },
+    {
+     "tarih": "2026-12-09",
+     "enDusuk": 0,
+     "enYuksek": 8,
+     "hadise": "CB",
+     "ruzgarHiz": 12,
+     "ruzgarYon": 288,
+     "nemMin": 53,
+     "nemMax": 84
+    },
+    {
+     "tarih": "2026-12-10",
+     "enDusuk": 5,
+     "enYuksek": 11,
+     "hadise": "HY",
+     "ruzgarHiz": 11,
+     "ruzgarYon": 188,
+     "nemMin": 70,
+     "nemMax": 90
+    }
+   ]
+  }
+ }
 }
