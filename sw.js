@@ -7,7 +7,7 @@
 //  - Diğer her şey (sayfalar, stil, logolar, tarife): önce önbellek (hızlı açılış), arka planda tazelenir
 // Bu dosyada değişiklik yapınca SURUM'u artırın.
 
-const SURUM = "v19";
+const SURUM = "v20";
 const ONBELLEK = "adalar-" + SURUM;
 const UYGULAMA = [
   "./", "index.html", "adalar.html", "rehber.html", "dernekler.html", "manifest.webmanifest",
@@ -24,7 +24,8 @@ const TAKIP_ADRESI = "__takip.json";    // sayfanın kaydettiği takip listesi v
 importScripts("assets/sefer-motoru.js");
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(UYGULAMA)).then(() => self.skipWaiting()));
+  // cache: "reload": tarayıcının kendi önbelleğindeki (GitHub 10 dk tutar) eski dosyalar değil, sunucudaki güncel dosyalar
+  e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(UYGULAMA.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -61,13 +62,17 @@ self.addEventListener("fetch", e => {
     })());
     return;
   }
-  // Önce önbellek, arka planda tazele
+  // Uygulama dosyaları: önce internet (sunucuya "değişti mi?" diye sorulur, 3 sn beklenir), olmazsa son kaydedilen.
+  // Böylece yapılan değişiklikler bir sonraki açılışta değil, hemen görünür; internet yokken uygulama yine açılır.
   e.respondWith((async () => {
     const c = await caches.open(ONBELLEK);
-    const kayitli = await c.match(k);
-    const ag = fetch(istek).then(y => { if (y.ok) c.put(k, y.clone()); return y; }).catch(() => null);
-    if (kayitli) { e.waitUntil(ag); return kayitli; }
-    return (await ag) || (istek.mode === "navigate" ? c.match(new URL("index.html", self.registration.scope).href) : Response.error());
+    try {
+      const yanit = await Promise.race([fetch(istek, { cache: "no-cache" }), new Promise((_, r) => setTimeout(() => r(new Error("zaman aşımı")), 3000))]);
+      if (yanit.ok) { c.put(k, yanit.clone()); return yanit; }
+      return (await c.match(k)) || yanit;
+    } catch (err) {
+      return (await c.match(k)) || (istek.mode === "navigate" ? c.match(new URL("index.html", self.registration.scope).href) : Response.error());
+    }
   })());
 });
 

@@ -1,7 +1,13 @@
 // Tüm sayfalarda: service worker kaydı (çevrimdışı çalışma), "Uygulamayı yükle" önerisi ve internet yok uyarısı.
 (function () {
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
+    // Yeni sürüm yüklenip devreye girince sayfayı bir kez yenile (eski dosyalarla açık kalmasın)
+    const ilkKontrol = !!navigator.serviceWorker.controller;
+    let yenilendi = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (ilkKontrol && !yenilendi) { yenilendi = true; location.reload(); }
+    });
   }
 
   const L = (tr, en) => (window.Dil ? window.Dil.L(tr, en) : tr);
