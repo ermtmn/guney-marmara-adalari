@@ -126,8 +126,13 @@ a.bilet:hover { filter: brightness(1.1); }
 .cevrimdisi { position: sticky; top: 0; z-index: 60; background: var(--warn-bg); color: var(--warn); text-align: center;
   font-size: .85rem; font-weight: 700; padding: 8px 12px; border-bottom: 1px solid var(--warn); }
 .trip.siradaki { box-shadow: 0 0 0 2px var(--opc); }
-.trip.siradaki .t-dep::after { content: "Sıradaki"; margin-left: 8px; vertical-align: middle; font-size: .7rem; font-weight: 700;
+.trip.siradaki .t-dep::after, .trip.kalkti .t-dep::after { content: attr(data-etiket); margin-left: 8px; vertical-align: middle; font-size: .7rem; font-weight: 700;
   color: #fff; background: var(--opc); padding: 2px 7px; border-radius: 6px; }
+.trip.siradaki .t-dep::after, .trip.kalkti .t-dep::after { content: attr(data-etiket); }
+.trip.kalkti { opacity: .55; }
+.trip.kalkti .t-dep::after { background: var(--muted); }
+.kalkan-dugme { display: block; width: 100%; margin: 0 0 10px; padding: 9px 12px; border: 1px dashed var(--line); border-radius: 10px;
+  background: transparent; color: var(--muted); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; text-align: center; }
 .dy-firma { border: 1px solid var(--line); border-left: 5px solid var(--opc); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
 .dy-firma .ophead { margin: 0 0 4px; }
 /* Firma başlığındaki bildirim düğmesi */

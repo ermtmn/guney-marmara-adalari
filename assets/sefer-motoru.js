@@ -242,15 +242,19 @@
     return sonuc;
   }
 
+  // --- Hiç gösterilmeyen duyurular ---
+  // Firmaların sitesinde sürekli duran, sefer durumu bildirmeyen tanıtım metinleri: iptal/ek sefer listesinde
+  // görünmez ve bildirim göndermez. Yeni bir tane çıkarsa buraya bir satır eklemek yeterli.
+  const DUYURU_GIZLE = [
+    { isletmeci: "CNR RoRo", metin: /adalarimiza yeni hat cnr ?roro/ }
+  ];
+  const duyuruGizli = (isletmeci, d) =>
+    DUYURU_GIZLE.some(h => h.isletmeci === isletmeci && h.metin.test(normal(`${d.baslik || ""} ${d.metin || ""}`)));
+
   // --- Firma bazlı iptal/ek sefer bildirimleri ---
   // Kullanıcı bildirim almak istediği firmaları seçer; o firmaların güncel duyuruları (bugün ve sonrası ya da
   // firmanın sitesinde hâlâ duran tarihsiz duyurular) bildirilir. Aşağıdaki duyurular hiç bildirilmez.
-  const BILDIRIM_HARIC = [
-    // CNR RoRo'nun sitesinde sürekli duran tanıtım şeridi, sefer durumu bildirmiyor
-    { isletmeci: "CNR RoRo", metin: /adalarimiza yeni hat cnr ?roro/ }
-  ];
-  const bildirimHaric = (isletmeci, d) =>
-    BILDIRIM_HARIC.some(h => h.isletmeci === isletmeci && h.metin.test(normal(`${d.baslik} ${d.metin}`)));
+  const bildirimHaric = duyuruGizli;
 
   function bildirimDuyurulari(duyuruVeri, firmalar) {
     const sonuc = [];
@@ -269,6 +273,6 @@
     return sonuc;
   }
 
-  return { bildirimDuyurulari, bildirimHaric, donguAra, kalkisAra, seferlerAra, ARAYICILAR, aktifHatlar, seferBul, gidilebilir, tumIskeleler, seferTelefonu, bugunGun, tarifeUygula,
+  return { bildirimDuyurulari, bildirimHaric, duyuruGizli, donguAra, kalkisAra, seferlerAra, ARAYICILAR, aktifHatlar, seferBul, gidilebilir, tumIskeleler, seferTelefonu, bugunGun, tarifeUygula,
     takipBilgisi, duyuruEslesir, duyuruGunu, bugunTarih };
 });

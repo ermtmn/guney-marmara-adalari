@@ -97,6 +97,7 @@ function kur() {
 
   // Sefer kartlarındaki "Takvime Ekle" / "Paylaş" düğmeleri
   $("sonuclar").onclick = e => {
+    if (e.target.closest("#kalkanDugme")) { kalkanlariGoster = !kalkanlariGoster; ciz(); return; }
     const d = e.target.closest("[data-eylem]");
     if (!d) return;
     const s = gosterilen[+d.closest(".trip").dataset.i];
@@ -169,7 +170,7 @@ function duyurulariCiz() {
     : L("Güney Marmara için güncel iptal/ek sefer duyurusu yok.", "No current cancellation or extra sailing announcements for the South Marmara islands.");
   $("iptalListe").innerHTML = d.firmalar.map(f => {
     let govde;
-    const liste = f.durum === "ok" ? f.duyurular.filter(x => dyGoster(x, bugun)) : [];
+    const liste = f.durum === "ok" ? f.duyurular.filter(x => dyGoster(x, bugun) && !Motor.duyuruGizli(f.isletmeci, x)) : [];
     if (f.durum !== "ok") govde = `<p class="dy-yok">${L("Duyurular alınamadı.", "Announcements could not be retrieved.")}</p>`;
     else if (!liste.length) govde = `<p class="dy-yok">${bosMesaj}</p>`;
     else govde = liste.map(x => {
@@ -262,11 +263,11 @@ function denizBulteni(tarih, h) {
   const kuvvet = enYuksekKuvvet(g.ruzgar);
   const uyari = kuvvet >= 6 || g.firtinaMarmara;
   return `<div class="hv-deniz${uyari ? " uyari" : ""}">
-    <div class="hv-ad">🌊 ${L("Marmara Denizi", "Sea of Marmara")}${Dil.yabanci ? ` <span>${L("", "(marine bulletin, in Turkish)")}</span>` : ""}</div>
+    <div class="hv-ad">🌊 ${L("Marmara Denizi", "Sea of Marmara")}${Dil.yabanci ? ` <span>${L("", "(in Turkish)", "(auf Türkisch)")}</span>` : ""}</div>
     <dl class="hv-liste">
       <dt>${L("Rüzgâr", "Wind")}</dt><dd>${kacis(g.ruzgar)}</dd>
       <dt>${L("Dalga", "Waves")}</dt><dd>${kacis(g.dalga)}</dd>
-      <dt>${L("Görüş", "Visibility")}</dt><dd>${kacis(g.gorus)}</dd>
+      ${g.gorus ? `<dt>${L("Görüş", "Visibility")}</dt><dd>${kacis(g.gorus)}</dd>` : ""}
     </dl>
     ${g.firtinaMarmara ? `<div class="hv-uyari">⚠️ ${kacis(g.firtina)}</div>` : ""}
     ${kuvvet >= 6 ? `<div class="hv-uyari">⚠️ ${L(`Denizde ${kuvvet} kuvvetine varan rüzgâr bekleniyor.`, `Winds up to force ${kuvvet} expected at sea.`, `Auf See wird Wind bis Stärke ${kuvvet} erwartet.`)}</div>` : ""}
@@ -286,7 +287,10 @@ function havaCiz() {
   }
   const iskeleListe = [durum.nereden, durum.nereye].filter(Boolean);
   $("hava").innerHTML = `<div class="hava">${iskeleListe.map(i => konumKutusu(i, tarih, h)).join("")}</div>` + denizBulteni(tarih, h);
-  $("havaNot").textContent = L("Kaynak: Meteoroloji Genel Müdürlüğü", "Source: Turkish State Meteorological Service (MGM)");
+  // MGM yanıt vermediğinde güncelleme betiği Open-Meteo'ya geçer (scripts/duyurular-guncelle.ps1)
+  $("havaNot").textContent = h.kaynak === "open-meteo" ? L("Kaynak: Open-Meteo", "Source: Open-Meteo", "Quelle: Open-Meteo")
+    : h.kaynak === "karma" ? L("Kaynak: Meteoroloji Genel Müdürlüğü ve Open-Meteo", "Source: Turkish State Meteorological Service (MGM) and Open-Meteo", "Quelle: Türkischer Wetterdienst (MGM) und Open-Meteo")
+    : L("Kaynak: Meteoroloji Genel Müdürlüğü", "Source: Turkish State Meteorological Service (MGM)");
 }
 
 // "Nereye" listesi: yalnızca seçilen gün, "Nereden"den gidilebilen iskeleler
@@ -322,9 +326,22 @@ function ciz() {
     const filtreNot = durum.kapaliFirmalar.length ? L(" (filtreleri kontrol edin)", " (check the filters)") : "";
     $("sonuclar").innerHTML = `<p class="empty">${L(`${GUNLER[g]} günü ${adH(a)} iskelesinden sefer yok`, `No sailings from ${adH(a)} on ${GUNLER[g]}`, `Am ${GUNLER[g]} keine Abfahrten ab ${adH(a)}`)}${filtreNot}.</p>`;
   } else {
-    const liste = seferBul(g, a, b);
+    const tum = seferBul(g, a, b);
+    // Bugün seçiliyse kalkmış seferler listelenmez (istenirse "Göster" ile soluk olarak açılır)
+    const simdiDk = (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); })();
+    const bugunMu = g === Motor.bugunGun();
+    const kalkti = s => bugunMu && s.kalkis && dk(s.kalkis) < simdiDk;
+    const kalkanlar = tum.filter(kalkti);
+    const liste = [...(kalkanlariGoster ? kalkanlar : []), ...tum.filter(s => !kalkti(s))];
     gosterilen = liste;
-    $("sonuclar").innerHTML = liste.length ? liste.map((s, i) => {
+    const kalkanSatir = kalkanlar.length ? `<button type="button" class="kalkan-dugme" id="kalkanDugme" aria-expanded="${kalkanlariGoster}">
+      ${kalkanlariGoster ? L("Kalkmış seferleri gizle", "Hide departed sailings", "Abgefahrene Fahrten ausblenden")
+        : L(`Bugün kalkmış ${kalkanlar.length} sefer · Göster`, `${kalkanlar.length} sailing${kalkanlar.length > 1 ? "s" : ""} already departed today · Show`, `Heute bereits ${kalkanlar.length} ${kalkanlar.length > 1 ? "Fahrten" : "Fahrt"} abgefahren · Anzeigen`)}</button>` : "";
+    const bugunBos = bugunMu && tum.length && liste.length === kalkanlar.length * (kalkanlariGoster ? 1 : 0);
+    $("sonuclar").innerHTML = (bugunBos ? `<p class="empty">${L(`Bugün ${adH(a)} → ${adH(b)} için başka sefer yok. En yakın sefer yukarıda.`,
+        `No more ${adH(a)} → ${adH(b)} sailings today. The next sailing is shown above.`,
+        `Heute keine weiteren Fahrten ${adH(a)} → ${adH(b)}. Die nächste Abfahrt steht oben.`)}</p>` : "")
+      + kalkanSatir + (liste.length ? liste.map((s, i) => {
       const varis = s.varis
         ? `${adH(b)}<br><b>${kacis(s.varis)}</b>`
         : `${adH(b)}<br>${L("varış saati<br>tarifede yok", "arrival time<br>not in timetable")}`;
@@ -332,9 +349,9 @@ function ciz() {
       const devam = s.sonra && s.sonra.length ? ` · ${L("sonra", "then")} ${s.sonra.map(adH).join(", ")}` : "";
       const kalkis = s.kalkis ? kacis(s.kalkis) : `<span style="font-size:1rem">${L("Kalkış saati<br>tarifede yok", "Departure time<br>not in timetable")}</span>`;
       return `
-      <div class="trip" data-i="${i}" data-anahtar="${kacis(seferAnahtari(s))}" style="--opc:${kacis(s.hat.renk)}">
+      <div class="trip${kalkti(s) ? " kalkti" : ""}" data-i="${i}" data-anahtar="${kacis(seferAnahtari(s))}" style="--opc:${kacis(s.hat.renk)}">
         <div>
-          <div class="t-dep">${kalkis}</div>
+          <div class="t-dep" data-etiket="${kacis(kalkti(s) ? L("Kalktı", "Departed", "Abgefahren") : L("Sıradaki", "Next", "Nächste"))}">${kalkis}</div>
           <span class="opname">${kacis(s.hat.isletmeci)}</span>${s.gemi ? ` <span class="op" style="color:var(--muted);font-size:.8rem">· ${kacis(Dil.yer(s.gemi))}</span>` : ""}
         </div>
         <div class="t-arr">${varis}</div>
@@ -342,7 +359,7 @@ function ciz() {
         <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime Ekle", "Add to Calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span></div>
       </div>`;
     }).join("")
-    : `<p class="empty">${L(`Bu gün için ${adH(a)} → ${adH(b)} seferi yok`, `No ${adH(a)} → ${adH(b)} sailings on this day`, `An diesem Tag keine Fahrten ${adH(a)} → ${adH(b)}`)}${durum.kapaliFirmalar.length ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
+    : bugunBos ? "" : `<p class="empty">${L(`Bu gün için ${adH(a)} → ${adH(b)} seferi yok`, `No ${adH(a)} → ${adH(b)} sailings on this day`, `An diesem Tag keine Fahrten ${adH(a)} → ${adH(b)}`)}${durum.kapaliFirmalar.length ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`);
   }
   if (!b) gosterilen = [];
   simdiCiz();
@@ -430,6 +447,7 @@ async function duyurulariTazele() {
 // --- "Şimdi": seçilen yönde bir sonraki gemi ve kalan süre (Türkiye saatiyle) ---
 
 let gosterilen = [];   // ekranda listelenen seferler (takvim/paylaş düğmeleri için)
+let kalkanlariGoster = false;   // bugün kalkmış seferler açıldı mı
 const seferAnahtari = s => `${s.hat.id}|${s.kalkis}|${s.gemi || ""}`;
 const dk = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
 

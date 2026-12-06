@@ -266,9 +266,48 @@ try {
       hava = (& $alan "Hava Durumu"); ruzgar = (& $alan "Rüzgar"); dalga = (& $alan "Dalga"); gorus = (& $alan "Görüş")
     }
   }
-  $hv = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); yayin = $yayin; durum = "ok"; gunler = $gunler }
+  if (-not $gunler.Count) { throw "Bültende gün bulunamadı" }
+  $hv = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); yayin = $yayin; durum = "ok"; kaynak = "mgm"; gunler = $gunler }
 } catch {
-  $hv = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); yayin = ""; durum = "hata"; gunler = @() }
+  "MGM deniz bülteni alınamadı: $($_.Exception.Message)"
+  $hv = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); yayin = ""; durum = "hata"; kaynak = ""; gunler = @() }
+}
+
+# --- Yedek hava kaynağı: Open-Meteo (ücretsiz, anahtar gerektirmez) ---
+# MGM yanıt vermezse (kesinti ya da yurtdışı erişim engeli; GitHub sunucuları yurtdışında) aynı biçimde veri üretilir.
+$OM_KONUM = @{ "91008" = @(40.398, 27.793); "91018" = @(40.613, 27.616); "91003" = @(40.352, 27.977); "95901" = @(40.978, 27.511) }
+$OM_DENIZ = @(40.65, 27.75)   # Marmara Denizi, adalar arası
+# WMO hava kodu -> MGM hadise kodu (sayfadaki simge ve metinler MGM kodlarıyla çalışır)
+$WMO = @{ 0="A"; 1="AB"; 2="PB"; 3="CB"; 45="SIS"; 48="SIS"; 51="HY"; 53="HY"; 55="Y"; 56="KKY"; 57="KKY"; 61="HY"; 63="Y"; 65="KY"
+  66="KKY"; 67="KKY"; 71="HKY"; 73="K"; 75="YKY"; 77="K"; 80="HSY"; 81="SY"; 82="KSY"; 85="K"; 86="YKY"; 95="GSY"; 96="KGY"; 99="KGY" }
+$BOFOR_SINIR = @(1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118)
+function Get-Bofor([double]$kmh) { for ($i = 0; $i -lt $BOFOR_SINIR.Count; $i++) { if ($kmh -lt $BOFOR_SINIR[$i]) { return $i } }; return 12 }
+function Get-RuzgarAdi([double]$derece) {
+  $adlar = @("Yıldız", "Poyraz", "Gündoğusu", "Keşişleme", "Kıble", "Lodos", "Batı", "Karayel")
+  return $adlar[[int][math]::Floor((($derece % 360) + 22.5) / 45) % 8]
+}
+function Get-OpenMeteo([double]$enlem, [double]$boylam, [string]$alanlar, [int]$gun, [string]$tur = "forecast") {
+  $ev = if ($tur -eq "marine") { "https://marine-api.open-meteo.com/v1/marine" } else { "https://api.open-meteo.com/v1/forecast" }
+  $u = "{0}?latitude={1}&longitude={2}&daily={3}&timezone=Europe%2FIstanbul&forecast_days={4}" -f $ev,
+    $enlem.ToString([Globalization.CultureInfo]::InvariantCulture), $boylam.ToString([Globalization.CultureInfo]::InvariantCulture), $alanlar, $gun
+  return (Invoke-RestMethod $u -UserAgent $UA -TimeoutSec 30).daily
+}
+
+if ($hv.durum -ne "ok") {
+  try {
+    $d = Get-OpenMeteo $OM_DENIZ[0] $OM_DENIZ[1] "wind_speed_10m_max,wind_direction_10m_dominant" 3
+    $m = Get-OpenMeteo $OM_DENIZ[0] $OM_DENIZ[1] "wave_height_max" 3 "marine"
+    $gunler = @()
+    for ($i = 0; $i -lt $d.time.Count; $i++) {
+      $bf = Get-Bofor ([double]$d.wind_speed_10m_max[$i])
+      $kuvvet = if ($bf -gt 1) { "$($bf - 1)-$bf" } else { "$bf" }
+      $dalga = if ($null -ne $m.wave_height_max[$i]) { "En fazla $(([double]$m.wave_height_max[$i]).ToString("0.0", [Globalization.CultureInfo]::GetCultureInfo("tr-TR"))) metre" } else { "" }
+      $gunler += [ordered]@{ tarih = $d.time[$i]; baslik = ""; firtina = ""; firtinaMarmara = ($bf -ge 8); hava = ""
+        ruzgar = "$(Get-RuzgarAdi ([double]$d.wind_direction_10m_dominant[$i])) $kuvvet kuvvetinde"; dalga = $dalga; gorus = "" }
+    }
+    $hv = [ordered]@{ guncelleme = (Get-Date).ToString("yyyy-MM-ddTHH:mm"); yayin = ""; durum = "ok"; kaynak = "open-meteo"; gunler = $gunler }
+    "Deniz tahmini yedek kaynaktan (Open-Meteo) alındı"
+  } catch { "Open-Meteo deniz tahmini de alınamadı: $($_.Exception.Message)" }
 }
 # --- MGM konum bazlı 5 günlük tahmin (iskelelerin bağlı olduğu ilçeler) ---
 # istNo -> ilçe adı (MGM servis.mgm.gov.tr/web/merkezler/ililcesi listesinden)
@@ -298,9 +337,31 @@ foreach ($ist in $ISTASYONLAR.Keys) {
         nemMin = $t."enDusukNemGun$n"; nemMax = $t."enYuksekNemGun$n"
       }
     }
-    $lokasyon[$ist] = [ordered]@{ ad = $ISTASYONLAR[$ist]; gunler = $gunler }
-  } catch { }
+    if (-not $gunler.Count) { throw "Tahminde gün yok" }
+    $lokasyon[$ist] = [ordered]@{ ad = $ISTASYONLAR[$ist]; kaynak = "mgm"; gunler = $gunler }
+  } catch {
+    "MGM $($ISTASYONLAR[$ist]) tahmini alınamadı: $($_.Exception.Message)"
+    # Yedek: Open-Meteo
+    try {
+      $k = $OM_KONUM[$ist]
+      $o = Get-OpenMeteo $k[0] $k[1] "weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,relative_humidity_2m_max,relative_humidity_2m_min" 5
+      $gunler = @()
+      for ($i = 0; $i -lt $o.time.Count; $i++) {
+        $gunler += [ordered]@{
+          tarih = $o.time[$i]
+          enDusuk = [math]::Round([double]$o.temperature_2m_min[$i]); enYuksek = [math]::Round([double]$o.temperature_2m_max[$i])
+          hadise = $(if ($WMO.ContainsKey([int]$o.weather_code[$i])) { $WMO[[int]$o.weather_code[$i]] } else { "CB" })
+          ruzgarHiz = [math]::Round([double]$o.wind_speed_10m_max[$i]); ruzgarYon = [math]::Round([double]$o.wind_direction_10m_dominant[$i])
+          nemMin = [math]::Round([double]$o.relative_humidity_2m_min[$i]); nemMax = [math]::Round([double]$o.relative_humidity_2m_max[$i])
+        }
+      }
+      $lokasyon[$ist] = [ordered]@{ ad = $ISTASYONLAR[$ist]; kaynak = "open-meteo"; gunler = $gunler }
+    } catch { "Open-Meteo $($ISTASYONLAR[$ist]) tahmini de alınamadı: $($_.Exception.Message)" }
+  }
 }
+# Hangi kaynak kullanıldı (sayfada "Kaynak:" satırı için)
+$kaynaklar = @(@(@($hv.kaynak) + @($lokasyon.Values | ForEach-Object { $_.kaynak })) | Where-Object { $_ } | Select-Object -Unique)
+$hv.kaynak = if ($kaynaklar.Count -gt 1) { "karma" } elseif ($kaynaklar.Count) { $kaynaklar[0] } else { "" }
 $hv.lokasyon = $lokasyon
 "MGM lokasyon  istasyon=$($lokasyon.Count)/$($ISTASYONLAR.Count)"
 
