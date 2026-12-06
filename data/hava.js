@@ -1,263 +1,303 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-06T15:23",
-  "yayin": "",
+  "guncelleme": "2026-12-06T15:57",
+  "yayin": "07.12.2026",
   "durum": "ok",
-  "kaynak": "open-meteo",
+  "kaynak": "mgm",
   "gunler": [
     {
-      "tarih": "2026-12-06",
-      "baslik": "",
-      "firtina": "",
-      "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Yıldız 5-6 kuvvetinde",
-      "dalga": "En fazla 1,0 metre",
-      "gorus": ""
-    },
-    {
       "tarih": "2026-12-07",
-      "baslik": "",
-      "firtina": "",
-      "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Yıldız 4-5 kuvvetinde",
-      "dalga": "En fazla 0,9 metre",
-      "gorus": ""
+      "baslik": "7 Aralık 2026, Pazartesi",
+      "firtina": "Doğu Akdeniz'de kuvvetli fırtına; Karadeniz, Marmara, Ege ve Batı Akdeniz'de fırtına bekleniyor.",
+      "firtinaMarmara": true,
+      "hava": "Parçalı ve çok bulutlu, yer yer kuvvetli olmak üzere kar ve karla karışık yağmurlu",
+      "ruzgar": "Kuzey ve kuzeydoğudan 5 ila 7, öğle saatlerine kadar yer yer 8, akşam saatlerinden sonra 3 ila 5 kuvvetinde",
+      "dalga": "1,5 ila 2,5 m yer yer 3,0 m",
+      "gorus": "Orta, kuvvetli yağış ve fırtına anında zayıf."
     },
     {
       "tarih": "2026-12-08",
-      "baslik": "",
-      "firtina": "",
+      "baslik": "8 Aralık 2026, Salı",
+      "firtina": "Doğu Karadeniz ve Akdeniz'de fırtına; Batı Karadeniz ve Ege'de fırtınamsı rüzgar bekleniyor.",
       "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Karayel 3-4 kuvvetinde",
-      "dalga": "En fazla 0,5 metre",
-      "gorus": ""
+      "hava": "Parçalı ve çok bulutlu, doğusu aralıklı kar ve karla karışık yağmurlu",
+      "ruzgar": "Kuzey ve kuzeybatıdan, öğle saatlerinden sonra batı ve güneybatıdan 3 ila 5 kuvvetinde",
+      "dalga": "0,5 ila 1,5 m",
+      "gorus": "İyi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "9 Aralık 2026, Çarşamba",
+      "firtina": "Karadeniz'de fırtına bekleniyor.",
+      "firtinaMarmara": false,
+      "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
+      "ruzgar": "Batı ve güneybatıdan 3 ila 5, öğle saatlerinde yer yer 6 kuvvetinde",
+      "dalga": "0,5 ila 1,5 m yer yer 2,0 m",
+      "gorus": "İyi, yağış anında orta."
     }
   ],
   "lokasyon": {
     "91008": {
       "ad": "Erdek",
-      "kaynak": "open-meteo",
+      "kaynak": "mgm",
       "gunler": [
         {
           "tarih": "2026-12-06",
-          "enDusuk": 3.0,
-          "enYuksek": 5.0,
-          "hadise": "HSY",
-          "ruzgarHiz": 30.0,
-          "ruzgarYon": 16.0,
-          "nemMin": 74.0,
-          "nemMax": 86.0
+          "enDusuk": 3,
+          "enYuksek": 5,
+          "hadise": "KKY",
+          "ruzgarHiz": 34,
+          "ruzgarYon": 8,
+          "nemMin": 78,
+          "nemMax": 90
         },
         {
           "tarih": "2026-12-07",
-          "enDusuk": 1.0,
-          "enYuksek": 3.0,
-          "hadise": "CB",
-          "ruzgarHiz": 28.0,
-          "ruzgarYon": 6.0,
-          "nemMin": 66.0,
-          "nemMax": 81.0
+          "enDusuk": 1,
+          "enYuksek": 4,
+          "hadise": "HKY",
+          "ruzgarHiz": 31,
+          "ruzgarYon": 6,
+          "nemMin": 66,
+          "nemMax": 87
         },
         {
           "tarih": "2026-12-08",
-          "enDusuk": 2.0,
-          "enYuksek": 5.0,
+          "enDusuk": 1,
+          "enYuksek": 5,
           "hadise": "CB",
-          "ruzgarHiz": 13.0,
-          "ruzgarYon": 308.0,
-          "nemMin": 66.0,
-          "nemMax": 77.0
+          "ruzgarHiz": 16,
+          "ruzgarYon": 10,
+          "nemMin": 60,
+          "nemMax": 76
         },
         {
           "tarih": "2026-12-09",
-          "enDusuk": 3.0,
-          "enYuksek": 8.0,
+          "enDusuk": -1,
+          "enYuksek": 8,
           "hadise": "CB",
-          "ruzgarHiz": 6.0,
-          "ruzgarYon": 181.0,
-          "nemMin": 65.0,
-          "nemMax": 74.0
+          "ruzgarHiz": 13,
+          "ruzgarYon": 158,
+          "nemMin": 68,
+          "nemMax": 94
         },
         {
           "tarih": "2026-12-10",
-          "enDusuk": 6.0,
-          "enYuksek": 12.0,
-          "hadise": "HY",
-          "ruzgarHiz": 12.0,
-          "ruzgarYon": 183.0,
-          "nemMin": 59.0,
-          "nemMax": 75.0
+          "enDusuk": 4,
+          "enYuksek": 12,
+          "hadise": "Y",
+          "ruzgarHiz": 14,
+          "ruzgarYon": 146,
+          "nemMin": 59,
+          "nemMax": 86
+        },
+        {
+          "tarih": "2026-12-11",
+          "enDusuk": 6,
+          "enYuksek": 11,
+          "hadise": "Y",
+          "ruzgarHiz": 16,
+          "ruzgarYon": 133,
+          "nemMin": 81,
+          "nemMax": 96
         }
       ]
     },
     "91018": {
       "ad": "Marmara",
-      "kaynak": "open-meteo",
+      "kaynak": "mgm",
       "gunler": [
         {
           "tarih": "2026-12-06",
-          "enDusuk": -1.0,
-          "enYuksek": 3.0,
-          "hadise": "K",
-          "ruzgarHiz": 30.0,
-          "ruzgarYon": 10.0,
-          "nemMin": 74.0,
-          "nemMax": 86.0
+          "enDusuk": 2,
+          "enYuksek": 5,
+          "hadise": "KKY",
+          "ruzgarHiz": 38,
+          "ruzgarYon": 10,
+          "nemMin": 69,
+          "nemMax": 83
         },
         {
           "tarih": "2026-12-07",
-          "enDusuk": -3.0,
-          "enYuksek": 1.0,
+          "enDusuk": 0,
+          "enYuksek": 4,
           "hadise": "CB",
-          "ruzgarHiz": 25.0,
-          "ruzgarYon": 5.0,
-          "nemMin": 61.0,
-          "nemMax": 83.0
+          "ruzgarHiz": 34,
+          "ruzgarYon": 2,
+          "nemMin": 62,
+          "nemMax": 81
         },
         {
           "tarih": "2026-12-08",
-          "enDusuk": -1.0,
-          "enYuksek": 3.0,
+          "enDusuk": 1,
+          "enYuksek": 4,
           "hadise": "CB",
-          "ruzgarHiz": 14.0,
-          "ruzgarYon": 303.0,
-          "nemMin": 62.0,
-          "nemMax": 81.0
+          "ruzgarHiz": 23,
+          "ruzgarYon": 359,
+          "nemMin": 62,
+          "nemMax": 72
         },
         {
           "tarih": "2026-12-09",
-          "enDusuk": 2.0,
-          "enYuksek": 8.0,
+          "enDusuk": 3,
+          "enYuksek": 9,
           "hadise": "CB",
-          "ruzgarHiz": 12.0,
-          "ruzgarYon": 211.0,
-          "nemMin": 64.0,
-          "nemMax": 84.0
+          "ruzgarHiz": 22,
+          "ruzgarYon": 213,
+          "nemMin": 66,
+          "nemMax": 80
         },
         {
           "tarih": "2026-12-10",
-          "enDusuk": 5.0,
-          "enYuksek": 10.0,
-          "hadise": "HY",
-          "ruzgarHiz": 8.0,
-          "ruzgarYon": 186.0,
-          "nemMin": 62.0,
-          "nemMax": 85.0
+          "enDusuk": 6,
+          "enYuksek": 11,
+          "hadise": "Y",
+          "ruzgarHiz": 20,
+          "ruzgarYon": 155,
+          "nemMin": 64,
+          "nemMax": 81
+        },
+        {
+          "tarih": "2026-12-11",
+          "enDusuk": 8,
+          "enYuksek": 11,
+          "hadise": "Y",
+          "ruzgarHiz": 24,
+          "ruzgarYon": 151,
+          "nemMin": 75,
+          "nemMax": 90
         }
       ]
     },
     "91003": {
       "ad": "Bandırma",
-      "kaynak": "open-meteo",
+      "kaynak": "mgm",
       "gunler": [
         {
           "tarih": "2026-12-06",
-          "enDusuk": 3.0,
-          "enYuksek": 5.0,
+          "enDusuk": 1,
+          "enYuksek": 3,
           "hadise": "YKY",
-          "ruzgarHiz": 31.0,
-          "ruzgarYon": 13.0,
-          "nemMin": 72.0,
-          "nemMax": 88.0
+          "ruzgarHiz": 29,
+          "ruzgarYon": 8,
+          "nemMin": 80,
+          "nemMax": 91
         },
         {
           "tarih": "2026-12-07",
-          "enDusuk": 0.0,
-          "enYuksek": 3.0,
+          "enDusuk": -1,
+          "enYuksek": 2,
           "hadise": "K",
-          "ruzgarHiz": 27.0,
-          "ruzgarYon": 1.0,
-          "nemMin": 66.0,
-          "nemMax": 84.0
+          "ruzgarHiz": 25,
+          "ruzgarYon": 358,
+          "nemMin": 66,
+          "nemMax": 89
         },
         {
           "tarih": "2026-12-08",
-          "enDusuk": 1.0,
-          "enYuksek": 5.0,
+          "enDusuk": 0,
+          "enYuksek": 3,
           "hadise": "CB",
-          "ruzgarHiz": 17.0,
-          "ruzgarYon": 326.0,
-          "nemMin": 63.0,
-          "nemMax": 79.0
+          "ruzgarHiz": 15,
+          "ruzgarYon": 357,
+          "nemMin": 58,
+          "nemMax": 80
         },
         {
           "tarih": "2026-12-09",
-          "enDusuk": 1.0,
-          "enYuksek": 8.0,
+          "enDusuk": -3,
+          "enYuksek": 5,
           "hadise": "CB",
-          "ruzgarHiz": 8.0,
-          "ruzgarYon": 175.0,
-          "nemMin": 63.0,
-          "nemMax": 78.0
+          "ruzgarHiz": 9,
+          "ruzgarYon": 198,
+          "nemMin": 64,
+          "nemMax": 89
         },
         {
           "tarih": "2026-12-10",
-          "enDusuk": 4.0,
-          "enYuksek": 12.0,
-          "hadise": "HY",
-          "ruzgarHiz": 13.0,
-          "ruzgarYon": 175.0,
-          "nemMin": 56.0,
-          "nemMax": 81.0
+          "enDusuk": 1,
+          "enYuksek": 10,
+          "hadise": "Y",
+          "ruzgarHiz": 14,
+          "ruzgarYon": 163,
+          "nemMin": 55,
+          "nemMax": 83
+        },
+        {
+          "tarih": "2026-12-11",
+          "enDusuk": 4,
+          "enYuksek": 10,
+          "hadise": "Y",
+          "ruzgarHiz": 16,
+          "ruzgarYon": 119,
+          "nemMin": 77,
+          "nemMax": 96
         }
       ]
     },
     "95901": {
       "ad": "Süleymanpaşa",
-      "kaynak": "open-meteo",
+      "kaynak": "mgm",
       "gunler": [
         {
           "tarih": "2026-12-06",
-          "enDusuk": -2.0,
-          "enYuksek": 4.0,
+          "enDusuk": 0,
+          "enYuksek": 4,
           "hadise": "CB",
-          "ruzgarHiz": 28.0,
-          "ruzgarYon": 346.0,
-          "nemMin": 57.0,
-          "nemMax": 79.0
+          "ruzgarHiz": 28,
+          "ruzgarYon": 335,
+          "nemMin": 61,
+          "nemMax": 81
         },
         {
           "tarih": "2026-12-07",
-          "enDusuk": -4.0,
-          "enYuksek": 2.0,
-          "hadise": "PB",
-          "ruzgarHiz": 20.0,
-          "ruzgarYon": 339.0,
-          "nemMin": 51.0,
-          "nemMax": 76.0
+          "enDusuk": -4,
+          "enYuksek": 3,
+          "hadise": "CB",
+          "ruzgarHiz": 24,
+          "ruzgarYon": 344,
+          "nemMin": 54,
+          "nemMax": 74
         },
         {
           "tarih": "2026-12-08",
-          "enDusuk": -1.0,
-          "enYuksek": 5.0,
-          "hadise": "PB",
-          "ruzgarHiz": 14.0,
-          "ruzgarYon": 298.0,
-          "nemMin": 56.0,
-          "nemMax": 81.0
+          "enDusuk": -3,
+          "enYuksek": 5,
+          "hadise": "CB",
+          "ruzgarHiz": 16,
+          "ruzgarYon": 319,
+          "nemMin": 54,
+          "nemMax": 81
         },
         {
           "tarih": "2026-12-09",
-          "enDusuk": 0.0,
-          "enYuksek": 8.0,
+          "enDusuk": 0,
+          "enYuksek": 9,
           "hadise": "CB",
-          "ruzgarHiz": 12.0,
-          "ruzgarYon": 288.0,
-          "nemMin": 53.0,
-          "nemMax": 84.0
+          "ruzgarHiz": 14,
+          "ruzgarYon": 240,
+          "nemMin": 52,
+          "nemMax": 86
         },
         {
           "tarih": "2026-12-10",
-          "enDusuk": 5.0,
-          "enYuksek": 11.0,
-          "hadise": "HY",
-          "ruzgarHiz": 11.0,
-          "ruzgarYon": 188.0,
-          "nemMin": 70.0,
-          "nemMax": 90.0
+          "enDusuk": 4,
+          "enYuksek": 10,
+          "hadise": "Y",
+          "ruzgarHiz": 12,
+          "ruzgarYon": 173,
+          "nemMin": 80,
+          "nemMax": 90
+        },
+        {
+          "tarih": "2026-12-11",
+          "enDusuk": 6,
+          "enYuksek": 12,
+          "hadise": "Y",
+          "ruzgarHiz": 14,
+          "ruzgarYon": 16,
+          "nemMin": 72,
+          "nemMax": 93
         }
       ]
     }
