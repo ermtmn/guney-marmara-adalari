@@ -130,7 +130,7 @@
   function temizSeferler(liste) {
     return (Array.isArray(liste) ? liste : []).map(sf => ({
       gunler: temizGunler(sf && sf.gunler),
-      gemi: temizMetin(sf && sf.gemi, 60),
+      gemi: temizMetin(sf && sf.gemi, 60).replace(/\s*\((sabah|öğle|akşam|gece)\)$/i, ""),
       duraklar: (Array.isArray(sf && sf.duraklar) ? sf.duraklar : [])
         .map(d => Array.isArray(d) ? [temizKod(d[0]), temizSaat(d[1]), temizSaat(d[2])] : [null, null, null])
         .filter(d => d[0])

@@ -87,9 +87,9 @@
     else location.reload();
   }
 
-  // Menünün sağ ucunda bayrak düğmesi; dokununca dil listesi açılır
+  // Üst çubuğun sağında bayrak düğmesi; dokununca dil listesi açılır
   function seciciEkle() {
-    const menu = document.querySelector("nav.menu");
+    const menu = document.querySelector(".dil-yeri") || document.querySelector("nav.menu");
     if (!menu || menu.querySelector(".dil-secici")) return;
     const kap = document.createElement("div");
     kap.className = "dil-secici";

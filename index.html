@@ -24,12 +24,10 @@
 <body>
 <header class="hero">
   <div class="hero-ic">
-    <nav class="menu" aria-label="Site menüsü" data-en-aria-label="Site menu">
-      <a href="index.html" aria-current="page" data-en="⛴️ Ferries">⛴️ Seferler</a>
-      <a href="adalar.html" data-en="🏝️ Islands">🏝️ Adalar</a>
-      <a href="rehber.html" data-en="🧭 Guide">🧭 Rehber</a>
-      <a href="dernekler.html" data-en="🤝 Associations">🤝 Dernekler</a>
-    </nav>
+    <div class="ust-cubuk">
+      <span class="uyg-ad" data-en="South Marmara Islands">Güney Marmara Adaları</span>
+      <span class="dil-yeri"></span>
+    </div>
     <div class="hero-baslik">
       <img class="logo" src="assets/logo.svg" alt="" width="64" height="64">
       <h1 data-en="South Marmara Islands Ferry Times">Güney Marmara Adalar Sefer Saatleri</h1>
@@ -49,7 +47,7 @@
       <div><label class="l" for="nereye" data-en="To">Nereye</label><select id="nereye"></select></div>
     </div>
     <div class="chips" id="gunler" role="group" aria-label="Gün" data-en-aria-label="Day"></div>
-    <div class="filters-title" data-en="Operators and Vehicles">Firmalar ve Araç</div>
+    <div class="filters-title" data-en="Operators">Firmalar</div>
     <div class="chips" id="filtreler"></div>
   </section>
 
@@ -65,7 +63,6 @@
     <div id="simdi" aria-live="polite"></div>
     <div id="sonuclar"></div>
     <p class="small" data-en="Departure and arrival times may vary depending on docking times.">Gemilerin kalkış ve varış saatleri yanaşma sürelerine göre değişiklik gösterebilir.</p>
-    <p class="small" data-en="Tickets are sold by each operator on its own official website; the “Buy ticket” links take you to the operator’s ticketing page.">Bilet satışı firmaların kendi resmi internet siteleri üzerinden yapılmaktadır; “Bilet Al” bağlantıları sizi ilgili firmanın bilet sayfasına yönlendirir.</p>
   </section>
 
   <section class="card" id="iptal">
@@ -85,6 +82,14 @@
 
   <footer id="kaynak"></footer>
 </main>
+
+<!-- Uygulama alt menüsü (sekme çubuğu) -->
+<nav class="sekmeler" aria-label="Sayfalar" data-en-aria-label="Pages">
+  <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/><path d="M4 16 3 12h18l-1 4"/><path d="M6 12V8h12v4"/><path d="M10 8V5h4v3"/></svg><span data-en="Ferries">Seferler</span></a>
+  <a href="adalar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c2.5-2.5 15.5-2.5 18 0"/><path d="M12 18.2c0-4 .6-7.2 2-10.2"/><path d="M14 8c-2-2.2-5-2.4-7.5-.6"/><path d="M14 8c2-2.2 5-2.4 7.5-.6"/><path d="M14 8c-.8-2.6-2.8-4-5-4.2"/><path d="M14 8c.8-2.6 2.8-4 5-4.2"/></svg><span data-en="Islands">Adalar</span></a>
+  <a href="rehber.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg><span data-en="Guide">Rehber</span></a>
+  <a href="dernekler.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.3A5.2 5.2 0 0 1 21 19.5"/></svg><span data-en="Associations">Dernekler</span></a>
+</nav>
 
 <script src="data/seferler.js"></script>
 <script src="assets/sefer-motoru.js"></script>

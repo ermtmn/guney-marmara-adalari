@@ -19,7 +19,7 @@ const $ = id => document.getElementById(id);
 const durum = {
   nereden: "ERDEK", nereye: "AVSA",
   gun: window.SeferMotoru.bugunGun(),
-  seciliFirmalar: [], kapaliFirmalar: [], sadeceArac: false
+  seciliFirmalar: [], kapaliFirmalar: []
 };
 // Firma filtresi: hiçbiri seçili değilse hepsi görünür; seçilenler varsa yalnız onlar.
 // Sefer motoru "kapalı firmalar" listesiyle çalıştığı için seçimden türetilir.
@@ -34,7 +34,6 @@ try {
   const k = JSON.parse(localStorage.getItem("adalar-secim") || "null");
   if (k && iskeleler[k.nereden] && iskeleler[k.nereye]) { durum.nereden = k.nereden; durum.nereye = k.nereye; }
   if (k && Array.isArray(k.seciliFirmalar)) durum.seciliFirmalar = k.seciliFirmalar;
-  if (k && typeof k.sadeceArac === "boolean") durum.sadeceArac = k.sadeceArac;
 } catch (e) {}
 firmaFiltresiUygula();
 // Başka sayfadan gelen seçim: index.html?nereden=ERDEK&nereye=AVSA
@@ -79,16 +78,13 @@ function kur() {
   };
 
   $("filtreler").innerHTML = veri.hatlar.map(h =>
-    `<button type="button" class="chip op" data-firma="${kacis(h.id)}" style="--opc:${kacis(h.renk)}"><span class="dot"></span>${kacis(h.isletmeci)}</button>`).join("")
-    + `<button type="button" class="chip" id="aracFiltre">🚗 ${L("Sadece Araçlı", "Vehicle Ferries Only")}</button>`;
+    `<button type="button" class="chip op" data-firma="${kacis(h.id)}" style="--opc:${kacis(h.renk)}"><span class="dot"></span>${kacis(h.isletmeci)}</button>`).join("");
   $("filtreler").onclick = e => {
     const f = e.target.closest("[data-firma]");
     if (f) {
       const id = f.dataset.firma, i = durum.seciliFirmalar.indexOf(id);
       i >= 0 ? durum.seciliFirmalar.splice(i, 1) : durum.seciliFirmalar.push(id);
       firmaFiltresiUygula(); ciz();
-    } else if (e.target.closest("#aracFiltre")) {
-      durum.sadeceArac = !durum.sadeceArac; ciz();
     }
   };
 
@@ -316,7 +312,6 @@ function ciz() {
   document.querySelectorAll("[data-gun]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.gun === durum.gun));
   document.querySelectorAll("[data-firma]").forEach(b => b.setAttribute("aria-pressed", durum.seciliFirmalar.includes(b.dataset.firma)));
   $("filtreler").classList.toggle("secimli", durum.seciliFirmalar.length > 0);
-  $("aracFiltre").setAttribute("aria-pressed", durum.sadeceArac);
 
   const a = durum.nereden, b = durum.nereye, g = durum.gun;
   if (b && window.Sayac) Sayac.olay(`rota/${a}-${b}`, `${iskeleler[a] || a} → ${iskeleler[b] || b}`);
@@ -324,7 +319,7 @@ function ciz() {
 
   if (!b) {
     $("sonucBaslik").textContent = `${ad(a)} | ${GUNLER[g]}`;
-    const filtreNot = durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : "";
+    const filtreNot = durum.kapaliFirmalar.length ? L(" (filtreleri kontrol edin)", " (check the filters)") : "";
     $("sonuclar").innerHTML = `<p class="empty">${L(`${GUNLER[g]} günü ${adH(a)} iskelesinden sefer yok`, `No sailings from ${adH(a)} on ${GUNLER[g]}`, `Am ${GUNLER[g]} keine Abfahrten ab ${adH(a)}`)}${filtreNot}.</p>`;
   } else {
     const liste = seferBul(g, a, b);
@@ -344,10 +339,10 @@ function ciz() {
         </div>
         <div class="t-arr">${varis}</div>
         <div class="t-meta">${aracRozet(s.hat)}<span>${guzergah}${devam}</span></div>
-        <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime Ekle", "Add to Calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span><a class="bilet" href="${kacis(guvenliUrl(s.hat.bilet))}" target="_blank" rel="noopener noreferrer" data-sayac="bilet/${kacis(s.hat.id)}" style="--opc:${kacis(s.hat.renk)}">${L("Bilet Al", "Buy Ticket")} ↗</a></div>
+        <div class="t-meta t-alt">${seferTelefonu(s.hat, a)}<span class="eylemler">${s.kalkis ? `<button type="button" class="eylem" data-eylem="takvim">📅 ${L("Takvime Ekle", "Add to Calendar")}</button>` : ""}<button type="button" class="eylem" data-eylem="paylas">${Paylas.simge} ${L("Paylaş", "Share")}</button></span></div>
       </div>`;
     }).join("")
-    : `<p class="empty">${L(`Bu gün için ${adH(a)} → ${adH(b)} seferi yok`, `No ${adH(a)} → ${adH(b)} sailings on this day`, `An diesem Tag keine Fahrten ${adH(a)} → ${adH(b)}`)}${durum.kapaliFirmalar.length || durum.sadeceArac ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
+    : `<p class="empty">${L(`Bu gün için ${adH(a)} → ${adH(b)} seferi yok`, `No ${adH(a)} → ${adH(b)} sailings on this day`, `An diesem Tag keine Fahrten ${adH(a)} → ${adH(b)}`)}${durum.kapaliFirmalar.length ? L(" (filtreleri kontrol edin)", " (check the filters)") : ""}.</p>`;
   }
   if (!b) gosterilen = [];
   simdiCiz();
@@ -509,8 +504,7 @@ function seferMetni(s, tarih) {
       `📅 ${kisaTarih(tarih)}`,
       `🕐 ${L("Kalkış", "Departs")} ${s.kalkis || L("tarifede yok", "not in timetable")}${s.varis ? ` · ${L("Varış", "Arrives")} ${s.varis}` : ""}`,
       `🚢 ${s.hat.isletmeci}${s.gemi ? ` · ${Dil.yer(s.gemi)}` : ""} · ${s.hat.arac ? L("araç da taşır", "takes vehicles") : L("yalnız yolcu", "passengers only")}`,
-      s.ara.length ? `${L("Uğradığı", "Calls at")}: ${s.ara.map(ad).join(", ")}` : L("Direkt", "Direct"),
-      `🎫 ${L("Bilet", "Tickets")}: ${guvenliUrl(s.hat.bilet)}`
+      s.ara.length ? `${L("Uğradığı", "Calls at")}: ${s.ara.map(ad).join(", ")}` : L("Direkt", "Direct")
     ]
   };
 }
@@ -532,7 +526,7 @@ function takvimeEkle(s) {
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
     `DTSTART:${icsZaman(tarih, s.kalkis)}`, `DTEND:${bitis}`,
     `SUMMARY:${icsKacis(m.baslik)}`, `LOCATION:${icsKacis(ad(durum.nereden) + L(" İskelesi", " Pier"))}`,
-    `DESCRIPTION:${icsKacis(aciklama)}`, `URL:${guvenliUrl(s.hat.bilet)}`,
+    `DESCRIPTION:${icsKacis(aciklama)}`,
     "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT30M", `DESCRIPTION:${icsKacis(m.baslik)}`, "END:VALARM",
     "END:VEVENT", "END:VCALENDAR"
   ].join("\r\n");

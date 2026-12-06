@@ -171,10 +171,10 @@ window.SEFER_VERISI = {
       },
       // Her sefer: hangi günler, gemi adı, iskeleler sırasıyla [iskele, varış, kalkış] (null = yok)
       seferler: [
-        { gunler: HER_GUN, gemi: "Aydın Kaptan 2 (sabah)", duraklar: [
+        { gunler: HER_GUN, gemi: "Aydın Kaptan 2", duraklar: [
           ["ERDEK", null, "07:30"], ["MARMARA", "09:00", "09:15"], ["AVSA", "09:45", "11:00"],
           ["MARMARA", "11:30", "12:00"], ["ERDEK", "13:30", null]] },
-        { gunler: HER_GUN, gemi: "Aydın Kaptan 2 (akşam)", duraklar: [
+        { gunler: HER_GUN, gemi: "Aydın Kaptan 2", duraklar: [
           ["ERDEK", null, "14:30"], ["MARMARA", "16:00", "16:15"], ["AVSA", "16:45", "17:00"],
           ["MARMARA", "17:30", "17:45"], ["ERDEK", "19:15", null]] },
         { gunler: HER_GUN, gemi: "Saraylar - Bandırma", duraklar: [

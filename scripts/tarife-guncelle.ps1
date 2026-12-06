@@ -152,7 +152,7 @@ try {
         $duraklar += , @($kod, (ConvertTo-Saat $s[1]), (ConvertTo-Saat $s[2]))
       }
       if ($duraklar.Count -lt 2) { throw "$hat seferinde yeterli durak yok" }
-      $ad = if ($etiket) { "$gemi ($($etiket.ToLower($tr)))" } else { $gemi }
+      $ad = $gemi   # "(sabah)" / "(akşam)" gibi ekler gösterilmez; seferler saatinden ayırt edilir
       # Sitede gün bilgisi yok, her gün geçerli kabul edilir
       $seferler += [ordered]@{ gunler = @(0, 1, 2, 3, 4, 5, 6); gemi = $ad; duraklar = $duraklar }
     }
