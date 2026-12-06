@@ -1,6 +1,6 @@
 // Bu dosya scripts/tarife-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.TARIFE_VERISI = {
-  "guncelleme": "2026-12-06T14:51",
+  "guncelleme": "2026-12-06T15:10",
   "hatlar": {
     "gestas": {
       "duraklar": [
@@ -158,7 +158,7 @@ window.TARIFE_VERISI = {
         ]
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-06T14:51",
+      "sonBasarili": "2026-12-06T15:10",
       "sonDegisiklik": "2026-11-25T21:56"
     },
     "cnr-roro": {
@@ -173,7 +173,7 @@ window.TARIFE_VERISI = {
             5,
             6
           ],
-          "gemi": "Aydın Kaptan 2 (sabah)",
+          "gemi": "Aydın Kaptan 2",
           "duraklar": [
             [
               "ERDEK",
@@ -212,7 +212,7 @@ window.TARIFE_VERISI = {
             5,
             6
           ],
-          "gemi": "Aydın Kaptan 2 (akşam)",
+          "gemi": "Aydın Kaptan 2",
           "duraklar": [
             [
               "ERDEK",
@@ -311,8 +311,8 @@ window.TARIFE_VERISI = {
         }
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-06T14:51",
-      "sonDegisiklik": "2026-11-25T21:56"
+      "sonBasarili": "2026-12-06T15:10",
+      "sonDegisiklik": "2026-12-06T15:10"
     },
     "marmara-roro": {
       "durum": "yeni-gorsel",
@@ -323,7 +323,7 @@ window.TARIFE_VERISI = {
       "yeniGorseller": [
         "https://www.marmararoro.com/uploads/images/2026-11/6b091d1de0e07.jpeg"
       ],
-      "sonBasarili": "2026-12-06T14:51"
+      "sonBasarili": "2026-12-06T15:10"
     },
     "ido": {
       "durum": "hata",
