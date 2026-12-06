@@ -1,39 +1,39 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-06T21:52",
-  "yayin": "",
+  "guncelleme": "2026-12-06T22:55",
+  "yayin": "07.12.2026",
   "durum": "ok",
-  "kaynak": "karma",
+  "kaynak": "mgm",
   "gunler": [
     {
-      "tarih": "2026-12-06",
-      "baslik": "",
-      "firtina": "",
-      "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Yıldız 4-5 kuvvetinde",
-      "dalga": "En fazla 1,0 metre",
-      "gorus": ""
-    },
-    {
       "tarih": "2026-12-07",
-      "baslik": "",
-      "firtina": "",
-      "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Yıldız 4-5 kuvvetinde",
-      "dalga": "En fazla 0,9 metre",
-      "gorus": ""
+      "baslik": "7 Aralık 2026, Pazartesi",
+      "firtina": "Doğu Akdeniz'de kuvvetli fırtına; Karadeniz, Marmara, Ege ve Batı Akdeniz'de fırtına bekleniyor.",
+      "firtinaMarmara": true,
+      "hava": "Parçalı ve çok bulutlu, yer yer kuvvetli olmak üzere kar ve karla karışık yağmurlu",
+      "ruzgar": "Kuzey ve kuzeydoğudan 5 ila 7, öğle saatlerine kadar yer yer 8, akşam saatlerinden sonra 3 ila 5 kuvvetinde",
+      "dalga": "1,5 ila 2,5 m yer yer 3,0 m",
+      "gorus": "Orta, kuvvetli yağış ve fırtına anında zayıf."
     },
     {
       "tarih": "2026-12-08",
-      "baslik": "",
-      "firtina": "",
+      "baslik": "8 Aralık 2026, Salı",
+      "firtina": "Doğu Karadeniz ve Akdeniz'de fırtına; Batı Karadeniz ve Ege'de fırtınamsı rüzgar bekleniyor.",
       "firtinaMarmara": false,
-      "hava": "",
-      "ruzgar": "Karayel 3-4 kuvvetinde",
-      "dalga": "En fazla 0,5 metre",
-      "gorus": ""
+      "hava": "Parçalı ve çok bulutlu, doğusu aralıklı kar ve karla karışık yağmurlu",
+      "ruzgar": "Kuzey ve kuzeybatıdan, öğle saatlerinden sonra batı ve güneybatıdan 3 ila 5 kuvvetinde",
+      "dalga": "0,5 ila 1,5 m",
+      "gorus": "İyi."
+    },
+    {
+      "tarih": "2026-12-09",
+      "baslik": "9 Aralık 2026, Çarşamba",
+      "firtina": "Karadeniz'de fırtına bekleniyor.",
+      "firtinaMarmara": false,
+      "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
+      "ruzgar": "Batı ve güneybatıdan 3 ila 5, öğle saatlerinde yer yer 6 kuvvetinde",
+      "dalga": "0,5 ila 1,5 m yer yer 2,0 m",
+      "gorus": "İyi, yağış anında orta."
     }
   ],
   "lokasyon": {
