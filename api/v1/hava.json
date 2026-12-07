@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07T16:18",
+ "guncelleme": "2026-12-07T18:05",
  "yayin": "08.12.2026",
  "durum": "ok",
  "kaynak": "mgm",
@@ -270,7 +270,7 @@
     },
     {
      "tarih": "2026-12-10",
-     "enDusuk": 3,
+     "enDusuk": 2,
      "enYuksek": 9,
      "hadise": "Y",
      "ruzgarHiz": 14,
@@ -280,7 +280,7 @@
     },
     {
      "tarih": "2026-12-11",
-     "enDusuk": 4,
+     "enDusuk": 3,
      "enYuksek": 11,
      "hadise": "Y",
      "ruzgarHiz": 13,
@@ -290,7 +290,7 @@
     },
     {
      "tarih": "2026-12-12",
-     "enDusuk": 7,
+     "enDusuk": 6,
      "enYuksek": 12,
      "hadise": "Y",
      "ruzgarHiz": 23,
