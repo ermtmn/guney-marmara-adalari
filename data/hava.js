@@ -1,105 +1,95 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-07T13:19",
-  "yayin": "08.12.2026",
+  "guncelleme": "2026-12-07T15:00",
+  "yayin": "",
   "durum": "ok",
-  "kaynak": "mgm",
+  "kaynak": "karma",
   "gunler": [
     {
-      "tarih": "2026-12-08",
-      "baslik": "8 Aralık 2026, Salı",
-      "firtina": "Doğu Akdeniz'in batısında kuvvetli fırtına; Doğu Karadeniz ve Batı Akdeniz'de fırtına; Batı Karadeniz ve Ege'de fırtınamsı rüzgar bekleniyor.",
+      "tarih": "2026-12-07",
+      "baslik": "",
+      "firtina": "",
       "firtinaMarmara": false,
-      "hava": "Parçalı ve çok bulutlu, doğusu aralıklı kar ve karla karışık yağmurlu",
-      "ruzgar": "Kuzey ve kuzeybatıdan, öğle saatlerinden sonra batı ve güneybatıdan 3 ila 5 kuvvetinde",
-      "dalga": "0,5 ila 1,5 m",
-      "gorus": "İyi, yağış anında orta."
+      "hava": "",
+      "ruzgar": "Yıldız 4-5 kuvvetinde",
+      "dalga": "En fazla 0,9 metre",
+      "gorus": ""
+    },
+    {
+      "tarih": "2026-12-08",
+      "baslik": "",
+      "firtina": "",
+      "firtinaMarmara": false,
+      "hava": "",
+      "ruzgar": "Karayel 3-4 kuvvetinde",
+      "dalga": "En fazla 0,5 metre",
+      "gorus": ""
     },
     {
       "tarih": "2026-12-09",
-      "baslik": "9 Aralık 2026, Çarşamba",
-      "firtina": "Batı Karadeniz'in doğusunda kuvvetli fırtına; Doğu Karadeniz'de fırtına bekleniyor.",
+      "baslik": "",
+      "firtina": "",
       "firtinaMarmara": false,
-      "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
-      "ruzgar": "Batı ve güneybatıdan 3 ila 5, öğle saatlerinde yer yer 6 kuvvetinde",
-      "dalga": "0,5 ila 1,5 m yer yer 2,0 m",
-      "gorus": "İyi, yağış anında orta."
-    },
-    {
-      "tarih": "2026-12-10",
-      "baslik": "10 Aralık 2026, Perşembe",
-      "firtina": "Karadeniz'de fırtına; Güney Ege ve Doğu Akdeniz'in doğusunda fırtınamsı rüzgar bekleniyor.",
-      "firtinaMarmara": false,
-      "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
-      "ruzgar": "Güney ve güneybatıdan 3 ila 5 kuvvetinde",
-      "dalga": "0,5 ila 1,5 m",
-      "gorus": "İyi, yağış anında orta."
+      "hava": "",
+      "ruzgar": "Lodos 3-4 kuvvetinde",
+      "dalga": "En fazla 0,4 metre",
+      "gorus": ""
     }
   ],
   "lokasyon": {
     "91008": {
       "ad": "Erdek",
-      "kaynak": "mgm",
+      "kaynak": "open-meteo",
       "gunler": [
         {
           "tarih": "2026-12-07",
-          "enDusuk": 1,
-          "enYuksek": 4,
-          "hadise": "HKY",
-          "ruzgarHiz": 31,
-          "ruzgarYon": 6,
-          "nemMin": 66,
-          "nemMax": 87
+          "enDusuk": 1.0,
+          "enYuksek": 3.0,
+          "hadise": "CB",
+          "ruzgarHiz": 26.0,
+          "ruzgarYon": 9.0,
+          "nemMin": 65.0,
+          "nemMax": 82.0
         },
         {
           "tarih": "2026-12-08",
-          "enDusuk": 1,
-          "enYuksek": 5,
-          "hadise": "CB",
-          "ruzgarHiz": 15,
-          "ruzgarYon": 7,
-          "nemMin": 61,
-          "nemMax": 87
+          "enDusuk": 2.0,
+          "enYuksek": 5.0,
+          "hadise": "HKY",
+          "ruzgarHiz": 13.0,
+          "ruzgarYon": 312.0,
+          "nemMin": 57.0,
+          "nemMax": 78.0
         },
         {
           "tarih": "2026-12-09",
-          "enDusuk": 0,
-          "enYuksek": 9,
+          "enDusuk": 3.0,
+          "enYuksek": 9.0,
           "hadise": "CB",
-          "ruzgarHiz": 12,
-          "ruzgarYon": 163,
-          "nemMin": 59,
-          "nemMax": 94
+          "ruzgarHiz": 9.0,
+          "ruzgarYon": 234.0,
+          "nemMin": 48.0,
+          "nemMax": 74.0
         },
         {
           "tarih": "2026-12-10",
-          "enDusuk": 3,
-          "enYuksek": 10,
-          "hadise": "Y",
-          "ruzgarHiz": 17,
-          "ruzgarYon": 179,
-          "nemMin": 69,
-          "nemMax": 95
+          "enDusuk": 5.0,
+          "enYuksek": 11.0,
+          "hadise": "HY",
+          "ruzgarHiz": 10.0,
+          "ruzgarYon": 169.0,
+          "nemMin": 61.0,
+          "nemMax": 74.0
         },
         {
           "tarih": "2026-12-11",
-          "enDusuk": 6,
-          "enYuksek": 10,
-          "hadise": "Y",
-          "ruzgarHiz": 9,
-          "ruzgarYon": 139,
-          "nemMin": 78,
-          "nemMax": 96
-        },
-        {
-          "tarih": "2026-12-12",
-          "enDusuk": 5,
-          "enYuksek": 11,
-          "hadise": "Y",
-          "ruzgarHiz": 29,
-          "ruzgarYon": 16,
-          "nemMin": 69,
-          "nemMax": 94
+          "enDusuk": 8.0,
+          "enYuksek": 10.0,
+          "hadise": "HY",
+          "ruzgarHiz": 12.0,
+          "ruzgarYon": 250.0,
+          "nemMin": 66.0,
+          "nemMax": 92.0
         }
       ]
     },
