@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-08T07:04",
+  "guncelleme": "2026-12-08T08:13",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -13,6 +13,15 @@ window.DUYURU_VERISI = {
       "renk": "#c8372d",
       "durum": "ok",
       "duyurular": [
+        {
+          "tur": "Ek Sefer",
+          "baslik": "",
+          "metin": "08.12.2026 (SALI)\nSAAT 13:30'DA\nERDEK SARAYLAR\nEK SEFER YAPILACAKTIR.",
+          "tarih": "2026-12-08",
+          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b178e11419c7.jpeg",
+          "yayin": "2026-12-08",
+          "aktif": true
+        },
         {
           "tur": "Sefer Değişikliği",
           "baslik": "",
