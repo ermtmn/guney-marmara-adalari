@@ -1,35 +1,35 @@
 {
- "guncelleme": "2026-12-08T12:06",
- "yayin": "08.12.2026",
+ "guncelleme": "2026-12-08T14:00",
+ "yayin": "09.12.2026",
  "durum": "ok",
  "kaynak": "mgm",
  "gunler": [
   {
-   "tarih": "2026-12-08",
-   "baslik": "8 Aralık 2026, Salı",
-   "firtina": "Doğu Akdeniz'in batısında kuvvetli fırtına; Doğu Karadeniz ve Batı Akdeniz'de fırtına; Batı Karadeniz ve Ege'de fırtınamsı rüzgar bekleniyor.",
-   "firtinaMarmara": false,
-   "hava": "Parçalı ve çok bulutlu, doğusu aralıklı kar ve karla karışık yağmurlu",
-   "ruzgar": "Kuzey ve kuzeybatıdan, öğle saatlerinden sonra batı ve güneybatıdan 3 ila 5 kuvvetinde",
-   "dalga": "0,5 ila 1,5 m",
-   "gorus": "İyi, yağış anında orta."
-  },
-  {
    "tarih": "2026-12-09",
    "baslik": "9 Aralık 2026, Çarşamba",
-   "firtina": "Batı Karadeniz'in doğusunda kuvvetli fırtına; Doğu Karadeniz'de fırtına bekleniyor.",
-   "firtinaMarmara": false,
-   "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
-   "ruzgar": "Batı ve güneybatıdan 3 ila 5, öğle saatlerinde yer yer 6 kuvvetinde",
-   "dalga": "0,5 ila 1,5 m yer yer 2,0 m",
+   "firtina": "Karadeniz'de kuvvetli fırtına; Marmara ve Batı Akdeniz'de fırtınamsı rüzgar bekleniyor.",
+   "firtinaMarmara": true,
+   "hava": "Parçalı ve çok bulutlu, doğusu yağmurlu",
+   "ruzgar": "Batı ve güneybatıdan, öğle saatlerinde kuzeybatıdan 4 ila 6 yer yer 7, akşam saatlerinde 3 ila 5 kuvvetinde",
+   "dalga": "1,5 ila 2,5 m",
    "gorus": "İyi, yağış anında orta."
   },
   {
    "tarih": "2026-12-10",
    "baslik": "10 Aralık 2026, Perşembe",
-   "firtina": "Karadeniz'de fırtına; Güney Ege ve Doğu Akdeniz'in doğusunda fırtınamsı rüzgar bekleniyor.",
+   "firtina": "Karadeniz'de fırtına bekleniyor.",
    "firtinaMarmara": false,
    "hava": "Parçalı ve çok bulutlu, aralıklı yağmurlu",
+   "ruzgar": "Güney ve güneybatıdan 3 ila 5 kuvvetinde",
+   "dalga": "0,5 ila 1,5 m",
+   "gorus": "İyi, yağış anında orta."
+  },
+  {
+   "tarih": "2026-12-11",
+   "baslik": "11 Aralık 2026, Cuma",
+   "firtina": "Güney Ege ve Akdeniz'de fırtınamsı rüzgar bekleniyor.",
+   "firtinaMarmara": false,
+   "hava": "Parçalı ve çok bulutlu, yer yer yağmurlu",
    "ruzgar": "Güney ve güneybatıdan 3 ila 5 kuvvetinde",
    "dalga": "0,5 ila 1,5 m",
    "gorus": "İyi, yağış anında orta."
@@ -52,43 +52,53 @@
     },
     {
      "tarih": "2026-12-09",
-     "enDusuk": -2,
-     "enYuksek": 8,
+     "enDusuk": -1,
+     "enYuksek": 7,
      "hadise": "CB",
-     "ruzgarHiz": 12,
-     "ruzgarYon": 198,
-     "nemMin": 67,
-     "nemMax": 94
+     "ruzgarHiz": 14,
+     "ruzgarYon": 199,
+     "nemMin": 57,
+     "nemMax": 86
     },
     {
      "tarih": "2026-12-10",
-     "enDusuk": 2,
-     "enYuksek": 10,
-     "hadise": "Y",
-     "ruzgarHiz": 13,
-     "ruzgarYon": 185,
-     "nemMin": 64,
-     "nemMax": 94
+     "enDusuk": 0,
+     "enYuksek": 8,
+     "hadise": "KY",
+     "ruzgarHiz": 10,
+     "ruzgarYon": 175,
+     "nemMin": 68,
+     "nemMax": 95
     },
     {
      "tarih": "2026-12-11",
-     "enDusuk": 5,
-     "enYuksek": 10,
+     "enDusuk": 3,
+     "enYuksek": 12,
      "hadise": "Y",
-     "ruzgarHiz": 9,
-     "ruzgarYon": 149,
-     "nemMin": 76,
+     "ruzgarHiz": 10,
+     "ruzgarYon": 201,
+     "nemMin": 63,
      "nemMax": 96
     },
     {
      "tarih": "2026-12-12",
-     "enDusuk": 5,
-     "enYuksek": 11,
+     "enDusuk": 4,
+     "enYuksek": 9,
      "hadise": "Y",
-     "ruzgarHiz": 30,
-     "ruzgarYon": 14,
-     "nemMin": 65,
-     "nemMax": 95
+     "ruzgarHiz": 28,
+     "ruzgarYon": 21,
+     "nemMin": 86,
+     "nemMax": 93
+    },
+    {
+     "tarih": "2026-12-13",
+     "enDusuk": 3,
+     "enYuksek": 5,
+     "hadise": "Y",
+     "ruzgarHiz": 27,
+     "ruzgarYon": 21,
+     "nemMin": 81,
+     "nemMax": 91
     }
    ]
   },
@@ -108,43 +118,53 @@
     },
     {
      "tarih": "2026-12-09",
-     "enDusuk": 0,
+     "enDusuk": 1,
      "enYuksek": 9,
      "hadise": "CB",
-     "ruzgarHiz": 12,
+     "ruzgarHiz": 13,
      "ruzgarYon": 163,
-     "nemMin": 59,
-     "nemMax": 94
+     "nemMin": 51,
+     "nemMax": 92
     },
     {
      "tarih": "2026-12-10",
-     "enDusuk": 3,
-     "enYuksek": 10,
-     "hadise": "Y",
-     "ruzgarHiz": 17,
-     "ruzgarYon": 179,
-     "nemMin": 69,
-     "nemMax": 95
+     "enDusuk": 2,
+     "enYuksek": 9,
+     "hadise": "KY",
+     "ruzgarHiz": 13,
+     "ruzgarYon": 182,
+     "nemMin": 74,
+     "nemMax": 96
     },
     {
      "tarih": "2026-12-11",
-     "enDusuk": 6,
-     "enYuksek": 10,
+     "enDusuk": 5,
+     "enYuksek": 13,
      "hadise": "Y",
-     "ruzgarHiz": 9,
-     "ruzgarYon": 139,
-     "nemMin": 78,
+     "ruzgarHiz": 12,
+     "ruzgarYon": 166,
+     "nemMin": 66,
      "nemMax": 96
     },
     {
      "tarih": "2026-12-12",
-     "enDusuk": 5,
-     "enYuksek": 11,
+     "enDusuk": 7,
+     "enYuksek": 12,
      "hadise": "Y",
      "ruzgarHiz": 29,
-     "ruzgarYon": 16,
-     "nemMin": 69,
-     "nemMax": 94
+     "ruzgarYon": 34,
+     "nemMin": 85,
+     "nemMax": 93
+    },
+    {
+     "tarih": "2026-12-13",
+     "enDusuk": 4,
+     "enYuksek": 7,
+     "hadise": "Y",
+     "ruzgarHiz": 25,
+     "ruzgarYon": 27,
+     "nemMin": 70,
+     "nemMax": 93
     }
    ]
   },
@@ -164,43 +184,53 @@
     },
     {
      "tarih": "2026-12-09",
-     "enDusuk": 2,
+     "enDusuk": 4,
      "enYuksek": 9,
      "hadise": "CB",
-     "ruzgarHiz": 27,
-     "ruzgarYon": 216,
-     "nemMin": 56,
-     "nemMax": 81
+     "ruzgarHiz": 25,
+     "ruzgarYon": 214,
+     "nemMin": 51,
+     "nemMax": 79
     },
     {
      "tarih": "2026-12-10",
-     "enDusuk": 4,
+     "enDusuk": 6,
      "enYuksek": 10,
-     "hadise": "Y",
-     "ruzgarHiz": 18,
-     "ruzgarYon": 160,
-     "nemMin": 68,
-     "nemMax": 88
+     "hadise": "KY",
+     "ruzgarHiz": 21,
+     "ruzgarYon": 174,
+     "nemMin": 66,
+     "nemMax": 84
     },
     {
      "tarih": "2026-12-11",
-     "enDusuk": 6,
-     "enYuksek": 10,
+     "enDusuk": 7,
+     "enYuksek": 11,
      "hadise": "Y",
-     "ruzgarHiz": 16,
-     "ruzgarYon": 10,
-     "nemMin": 78,
-     "nemMax": 91
+     "ruzgarHiz": 13,
+     "ruzgarYon": 192,
+     "nemMin": 80,
+     "nemMax": 92
     },
     {
      "tarih": "2026-12-12",
-     "enDusuk": 6,
-     "enYuksek": 12,
+     "enDusuk": 9,
+     "enYuksek": 11,
      "hadise": "Y",
      "ruzgarHiz": 38,
-     "ruzgarYon": 7,
-     "nemMin": 71,
-     "nemMax": 92
+     "ruzgarYon": 23,
+     "nemMin": 80,
+     "nemMax": 93
+    },
+    {
+     "tarih": "2026-12-13",
+     "enDusuk": 4,
+     "enYuksek": 8,
+     "hadise": "Y",
+     "ruzgarHiz": 35,
+     "ruzgarYon": 19,
+     "nemMin": 60,
+     "nemMax": 88
     }
    ]
   },
@@ -223,40 +253,50 @@
      "enDusuk": 1,
      "enYuksek": 9,
      "hadise": "CB",
-     "ruzgarHiz": 18,
-     "ruzgarYon": 237,
-     "nemMin": 51,
-     "nemMax": 87
+     "ruzgarHiz": 19,
+     "ruzgarYon": 249,
+     "nemMin": 50,
+     "nemMax": 83
     },
     {
      "tarih": "2026-12-10",
-     "enDusuk": 2,
-     "enYuksek": 9,
+     "enDusuk": 1,
+     "enYuksek": 11,
      "hadise": "Y",
-     "ruzgarHiz": 14,
-     "ruzgarYon": 178,
-     "nemMin": 62,
-     "nemMax": 94
+     "ruzgarHiz": 12,
+     "ruzgarYon": 176,
+     "nemMin": 55,
+     "nemMax": 91
     },
     {
      "tarih": "2026-12-11",
      "enDusuk": 3,
-     "enYuksek": 11,
-     "hadise": "Y",
-     "ruzgarHiz": 13,
-     "ruzgarYon": 164,
-     "nemMin": 74,
+     "enYuksek": 12,
+     "hadise": "CB",
+     "ruzgarHiz": 11,
+     "ruzgarYon": 193,
+     "nemMin": 68,
      "nemMax": 96
     },
     {
      "tarih": "2026-12-12",
-     "enDusuk": 6,
+     "enDusuk": 7,
      "enYuksek": 12,
      "hadise": "Y",
-     "ruzgarHiz": 23,
+     "ruzgarHiz": 21,
+     "ruzgarYon": 39,
+     "nemMin": 87,
+     "nemMax": 93
+    },
+    {
+     "tarih": "2026-12-13",
+     "enDusuk": 2,
+     "enYuksek": 8,
+     "hadise": "Y",
+     "ruzgarHiz": 21,
      "ruzgarYon": 335,
-     "nemMin": 80,
-     "nemMax": 94
+     "nemMin": 56,
+     "nemMax": 91
     }
    ]
   }
