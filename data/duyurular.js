@@ -1,12 +1,21 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-09T18:40",
+  "guncelleme": "2026-12-09T20:30",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
       "renk": "#0b6fa4",
       "durum": "ok",
-      "duyurular": []
+      "duyurular": [
+        {
+          "tur": "İptal",
+          "baslik": "İptal/Ek Sefer Bilgisi",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 09.12.2026 Çarşamba (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir hattında;\nKilitbahir'den her saat başlarında (16:00, 17:00 gibi)\nÇanakkale'den her saatin buçuklarında (16:30, 17:30 gibi) devam etmektedir.\nÇanakkale-Eceabat hattı tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (Yarın) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "tarih": "2026-12-09",
+          "yayin": "2026-12-09",
+          "aktif": true
+        }
+      ]
     },
     {
       "isletmeci": "Marmara RoRo",
