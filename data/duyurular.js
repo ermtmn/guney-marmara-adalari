@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-10T16:46",
+  "guncelleme": "2026-12-10T18:46",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -10,7 +10,7 @@ window.DUYURU_VERISI = {
         {
           "tur": "Ek Sefer",
           "baslik": "İptal/Ek Sefer Bilgisi",
-          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nErdek’ten 19:30 kalkışlı seferimiz Ekinlik Adası’na uğrayarak sadece yaya yolcu alımı gerçekleştirilecektir. Araç alımı olmayacaktır.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda;\nErdek’ten 19:30 kalkışlı seferimiz Ekinlik Adası’na uğrayarak sadece yaya yolcu alımı gerçekleştirilecektir. Araç alımı olmayacaktır.\n- 11.12.2026 Cuma (yarın) Güney Marmara Adalar Hattı'nda;\nErdek’ten saat 19:15 seferi Ekinlik Adası'na ve Ekinlik Adası'ndan saat 21:45 kalkışlı Avşa'ya gidecek seferimizde sadece yaya yolcu alımı gerçekleştirilecek olup, araç alımı olmayacaktır.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
           "tarih": "2026-12-10",
           "yayin": "2026-12-10",
           "aktif": true
@@ -19,6 +19,14 @@ window.DUYURU_VERISI = {
           "tur": "İptal",
           "baslik": "İptal/Ek Sefer Bilgisi",
           "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "tarih": "2026-12-10",
+          "yayin": "2026-12-10",
+          "aktif": false
+        },
+        {
+          "tur": "Ek Sefer",
+          "baslik": "İptal/Ek Sefer Bilgisi",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nErdek’ten 19:30 kalkışlı seferimiz Ekinlik Adası’na uğrayarak sadece yaya yolcu alımı gerçekleştirilecektir. Araç alımı olmayacaktır.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
           "tarih": "2026-12-10",
           "yayin": "2026-12-10",
           "aktif": false
