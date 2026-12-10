@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-10T14:44",
+  "guncelleme": "2026-12-10T16:46",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -8,9 +8,9 @@ window.DUYURU_VERISI = {
       "durum": "ok",
       "duyurular": [
         {
-          "tur": "İptal",
+          "tur": "Ek Sefer",
           "baslik": "İptal/Ek Sefer Bilgisi",
-          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nErdek’ten 19:30 kalkışlı seferimiz Ekinlik Adası’na uğrayarak sadece yaya yolcu alımı gerçekleştirilecektir. Araç alımı olmayacaktır.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
           "tarih": "2026-12-10",
           "yayin": "2026-12-10",
           "aktif": true
@@ -18,7 +18,15 @@ window.DUYURU_VERISI = {
         {
           "tur": "İptal",
           "baslik": "İptal/Ek Sefer Bilgisi",
-          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 09.12.2026 Çarşamba (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (Yarın) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 10.12.2026 Perşembe (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (bugün) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "tarih": "2026-12-10",
+          "yayin": "2026-12-10",
+          "aktif": false
+        },
+        {
+          "tur": "İptal",
+          "baslik": "İptal/Ek Sefer Bilgisi",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 09.12.2026 Çarşamba (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir hattında;\nKilitbahir'den her saat başlarında (16:00, 17:00 gibi)\nÇanakkale'den her saatin buçuklarında (16:30, 17:30 gibi) devam etmektedir.\nÇanakkale-Eceabat hattı tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (Yarın) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
           "tarih": "2026-12-09",
           "yayin": "2026-12-09",
           "aktif": false
@@ -26,7 +34,7 @@ window.DUYURU_VERISI = {
         {
           "tur": "İptal",
           "baslik": "İptal/Ek Sefer Bilgisi",
-          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 09.12.2026 Çarşamba (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir hattında;\nKilitbahir'den her saat başlarında (16:00, 17:00 gibi)\nÇanakkale'den her saatin buçuklarında (16:30, 17:30 gibi) devam etmektedir.\nÇanakkale-Eceabat hattı tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (Yarın) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
+          "metin": "Değerli Yolcularımız.\nBOĞAZ HATTINDA SEFER BİLGİSİ;\n- 09.12.2026 Çarşamba (bugün) Boğaz hatlarında seferlerimiz an itibariyle;\nÇanakkale-Kilitbahir ve Çanakkale-Eceabat hatları tarifeye uygun,\nLapseki-Gelibolu hattı saatsiz olarak devam etmektedir.\nGÜNEY MARMARA ADALAR HATTINDA İPTAL SEFER BİLGİSİ;\n10.12.2026 Perşembe (Yarın) Güney Marmara Adalar Hattı'nda\nEkinlik Adası'na yapılması planlanan tüm seferlerimiz ile Ekinlik Adası'ndan gerçekleştirilecek seferlerimiz iptal edilmiştir.\nEkinlik Adası'ndan saat 06:20, 13:20, 16:30 ve 22:00 seferlerimiz de iptal edilmiştir.\n- İptal/ek sefer bilgileri ve daha fazlası için 444 0 752 GESTAŞ İletişim Merkezi'ni arayınız. Sefer tarifelerine https://gdu.com.tr/gduonline/sefer-tarifeleri linkinden ulaşabilirsiniz.\nİyi yolculuklar dileriz.",
           "tarih": "2026-12-09",
           "yayin": "2026-12-09",
           "aktif": false
