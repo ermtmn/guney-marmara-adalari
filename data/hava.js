@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-11T22:20",
+  "guncelleme": "2026-12-12T00:08",
   "yayin": "12.12.2026",
   "durum": "ok",
   "kaynak": "mgm",
@@ -41,16 +41,6 @@ window.HAVA_VERISI = {
       "ad": "Erdek",
       "kaynak": "mgm",
       "gunler": [
-        {
-          "tarih": "2026-12-11",
-          "enDusuk": 6,
-          "enYuksek": 13,
-          "hadise": "Y",
-          "ruzgarHiz": 12,
-          "ruzgarYon": 144,
-          "nemMin": 70,
-          "nemMax": 96
-        },
         {
           "tarih": "2026-12-12",
           "enDusuk": 9,
@@ -108,16 +98,6 @@ window.HAVA_VERISI = {
       "kaynak": "mgm",
       "gunler": [
         {
-          "tarih": "2026-12-11",
-          "enDusuk": 8,
-          "enYuksek": 11,
-          "hadise": "Y",
-          "ruzgarHiz": 16,
-          "ruzgarYon": 185,
-          "nemMin": 79,
-          "nemMax": 91
-        },
-        {
           "tarih": "2026-12-12",
           "enDusuk": 10,
           "enYuksek": 13,
@@ -174,16 +154,6 @@ window.HAVA_VERISI = {
       "kaynak": "mgm",
       "gunler": [
         {
-          "tarih": "2026-12-11",
-          "enDusuk": 5,
-          "enYuksek": 13,
-          "hadise": "Y",
-          "ruzgarHiz": 16,
-          "ruzgarYon": 212,
-          "nemMin": 58,
-          "nemMax": 96
-        },
-        {
           "tarih": "2026-12-12",
           "enDusuk": 7,
           "enYuksek": 12,
@@ -239,16 +209,6 @@ window.HAVA_VERISI = {
       "ad": "Süleymanpaşa",
       "kaynak": "mgm",
       "gunler": [
-        {
-          "tarih": "2026-12-11",
-          "enDusuk": 4,
-          "enYuksek": 13,
-          "hadise": "CB",
-          "ruzgarHiz": 17,
-          "ruzgarYon": 209,
-          "nemMin": 65,
-          "nemMax": 96
-        },
         {
           "tarih": "2026-12-12",
           "enDusuk": 9,
