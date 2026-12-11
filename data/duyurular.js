@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-11T18:36",
+  "guncelleme": "2026-12-11T20:30",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -81,9 +81,9 @@ window.DUYURU_VERISI = {
         {
           "tur": "İptal",
           "baslik": "",
-          "metin": "12.11.2026\n17:00...\nERDEK MARMARA\n17:00\nMARMARA ERDEK\n19:20\nMARMARA ERDEK\n18:40\nMARMARA TEKİRDAG\nSEFERLERİ HAVA MUHALEFETİ\nNEDENİYLE İPTAL EDİLMİŞTİR.\nDİĞER TÜM SEFERLERİMİZ\nTARİFELERİNE UYGUN OLARAK\nDEVAM ETMEKTEDİR.",
-          "tarih": "2026-11-12",
-          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1c12b70cd68.jpeg",
+          "metin": "12.12.2026\n17:00\nERDEK MARMARA\n0 1/:00\nMARMARA ERDEK\n19:20\nMARMARA ERDEK\n18:40\nMARMARA\nSEFERLERİ HAVA MUHALEFETİ\nNEDENİYLE İPTAL EDİLMİŞTİR.\nDİĞER TÜM SEFERLERİMİZ\nTARİFELERİNE UYGUN OLARAK\nDEVAM ETMEKTEDİR.",
+          "tarih": "2026-12-12",
+          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1c1b27118f4.jpeg",
           "yayin": "2026-12-11",
           "aktif": true
         },
@@ -122,13 +122,22 @@ window.DUYURU_VERISI = {
           "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b0eb5604cc30.jpeg",
           "yayin": "2026-12-04",
           "aktif": false
+        },
+        {
+          "tur": "İptal",
+          "baslik": "",
+          "metin": "12.11.2026\n17:00...\nERDEK MARMARA\n17:00\nMARMARA ERDEK\n19:20\nMARMARA ERDEK\n18:40\nMARMARA TEKİRDAG\nSEFERLERİ HAVA MUHALEFETİ\nNEDENİYLE İPTAL EDİLMİŞTİR.\nDİĞER TÜM SEFERLERİMİZ\nTARİFELERİNE UYGUN OLARAK\nDEVAM ETMEKTEDİR.",
+          "tarih": "2026-11-12",
+          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1c12b70cd68.jpeg",
+          "yayin": "2026-12-11",
+          "aktif": false
         }
       ]
     },
     {
       "isletmeci": "CNR RoRo",
       "renk": "#c26a00",
-      "durum": "ok",
+      "durum": "hata",
       "duyurular": [
         {
           "tur": "Duyuru",

@@ -1,7 +1,8 @@
 {
- "guncelleme": "2026-12-11T18:36",
- "durum": "ok",
+ "guncelleme": "2026-12-11T20:31",
+ "durum": "hata",
  "kaynak": "https://www.balikesireczaciodasi.org.tr/nobetci-eczaneler",
- "toplam": 29,
- "eczaneler": []
+ "toplam": 0,
+ "eczaneler": [],
+ "hata": "The request was canceled due to the configured HttpClient.Timeout of 30 seconds elapsing."
 }

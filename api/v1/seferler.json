@@ -639,7 +639,7 @@
    "arac": true,
    "ad": "Ciner Ro-Ro",
    "aciklama": "Erdek - Marmara - Avşa · Saraylar - Bandırma · Tekirdağ - Avşa",
-   "tarife": "Firmanın sitesinden saatte bir otomatik alınır",
+   "tarife": "Sitede tarih ve gün bilgisi yok, her gün geçerli kabul edildi",
    "kaynak": "https://cnrroro.com/#saatler",
    "duyurular": "https://cnrroro.com/",
    "bilet": "https://ciner.biletin.org",
@@ -801,7 +801,7 @@
      ]
     }
    ],
-   "tarifeDurum": "ok"
+   "tarifeDurum": "eski"
   }
  ]
 }
