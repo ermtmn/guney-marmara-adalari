@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-11T10:48",
+  "guncelleme": "2026-12-11T12:50",
   "yayin": "11.12.2026",
   "durum": "ok",
   "kaynak": "mgm",
@@ -56,40 +56,50 @@ window.HAVA_VERISI = {
           "enDusuk": 9,
           "enYuksek": 13,
           "hadise": "SY",
-          "ruzgarHiz": 27,
-          "ruzgarYon": 16,
-          "nemMin": 80,
-          "nemMax": 93
+          "ruzgarHiz": 35,
+          "ruzgarYon": 5,
+          "nemMin": 76,
+          "nemMax": 96
         },
         {
           "tarih": "2026-12-13",
           "enDusuk": 4,
           "enYuksek": 7,
-          "hadise": "PB",
-          "ruzgarHiz": 15,
-          "ruzgarYon": 357,
+          "hadise": "CB",
+          "ruzgarHiz": 21,
+          "ruzgarYon": 7,
           "nemMin": 53,
-          "nemMax": 84
+          "nemMax": 91
         },
         {
           "tarih": "2026-12-14",
           "enDusuk": 0,
           "enYuksek": 8,
           "hadise": "PB",
-          "ruzgarHiz": 10,
-          "ruzgarYon": 134,
-          "nemMin": 50,
+          "ruzgarHiz": 9,
+          "ruzgarYon": 123,
+          "nemMin": 53,
           "nemMax": 95
         },
         {
           "tarih": "2026-12-15",
-          "enDusuk": 1,
-          "enYuksek": 8,
-          "hadise": "CB",
+          "enDusuk": 2,
+          "enYuksek": 9,
+          "hadise": "Y",
           "ruzgarHiz": 24,
-          "ruzgarYon": 25,
-          "nemMin": 78,
+          "ruzgarYon": 24,
+          "nemMin": 69,
           "nemMax": 92
+        },
+        {
+          "tarih": "2026-12-16",
+          "enDusuk": 4,
+          "enYuksek": 5,
+          "hadise": "Y",
+          "ruzgarHiz": 27,
+          "ruzgarYon": 31,
+          "nemMin": 62,
+          "nemMax": 91
         }
       ]
     },
@@ -112,40 +122,50 @@ window.HAVA_VERISI = {
           "enDusuk": 10,
           "enYuksek": 13,
           "hadise": "SY",
-          "ruzgarHiz": 34,
-          "ruzgarYon": 359,
-          "nemMin": 78,
-          "nemMax": 91
+          "ruzgarHiz": 41,
+          "ruzgarYon": 2,
+          "nemMin": 77,
+          "nemMax": 90
         },
         {
           "tarih": "2026-12-13",
           "enDusuk": 4,
           "enYuksek": 6,
-          "hadise": "PB",
-          "ruzgarHiz": 22,
-          "ruzgarYon": 9,
-          "nemMin": 49,
-          "nemMax": 66
+          "hadise": "CB",
+          "ruzgarHiz": 27,
+          "ruzgarYon": 360,
+          "nemMin": 52,
+          "nemMax": 80
         },
         {
           "tarih": "2026-12-14",
           "enDusuk": 3,
-          "enYuksek": 7,
+          "enYuksek": 8,
           "hadise": "PB",
-          "ruzgarHiz": 13,
-          "ruzgarYon": 163,
-          "nemMin": 53,
+          "ruzgarHiz": 10,
+          "ruzgarYon": 160,
+          "nemMin": 60,
           "nemMax": 82
         },
         {
           "tarih": "2026-12-15",
           "enDusuk": 5,
-          "enYuksek": 8,
-          "hadise": "CB",
-          "ruzgarHiz": 34,
-          "ruzgarYon": 21,
-          "nemMin": 68,
-          "nemMax": 79
+          "enYuksek": 9,
+          "hadise": "Y",
+          "ruzgarHiz": 33,
+          "ruzgarYon": 27,
+          "nemMin": 66,
+          "nemMax": 82
+        },
+        {
+          "tarih": "2026-12-16",
+          "enDusuk": 3,
+          "enYuksek": 5,
+          "hadise": "Y",
+          "ruzgarHiz": 35,
+          "ruzgarYon": 20,
+          "nemMin": 59,
+          "nemMax": 84
         }
       ]
     },
@@ -168,40 +188,50 @@ window.HAVA_VERISI = {
           "enDusuk": 7,
           "enYuksek": 12,
           "hadise": "SY",
-          "ruzgarHiz": 30,
-          "ruzgarYon": 9,
-          "nemMin": 79,
-          "nemMax": 92
+          "ruzgarHiz": 21,
+          "ruzgarYon": 354,
+          "nemMin": 73,
+          "nemMax": 94
         },
         {
           "tarih": "2026-12-13",
           "enDusuk": 3,
           "enYuksek": 6,
-          "hadise": "PB",
-          "ruzgarHiz": 13,
-          "ruzgarYon": 353,
-          "nemMin": 54,
-          "nemMax": 89
+          "hadise": "CB",
+          "ruzgarHiz": 20,
+          "ruzgarYon": 360,
+          "nemMin": 55,
+          "nemMax": 91
         },
         {
           "tarih": "2026-12-14",
-          "enDusuk": -2,
-          "enYuksek": 5,
+          "enDusuk": -3,
+          "enYuksek": 6,
           "hadise": "PB",
           "ruzgarHiz": 6,
-          "ruzgarYon": 155,
-          "nemMin": 50,
-          "nemMax": 95
+          "ruzgarYon": 158,
+          "nemMin": 53,
+          "nemMax": 96
         },
         {
           "tarih": "2026-12-15",
-          "enDusuk": -3,
-          "enYuksek": 6,
-          "hadise": "CB",
+          "enDusuk": -2,
+          "enYuksek": 7,
+          "hadise": "Y",
           "ruzgarHiz": 21,
-          "ruzgarYon": 24,
-          "nemMin": 79,
-          "nemMax": 96
+          "ruzgarYon": 21,
+          "nemMin": 68,
+          "nemMax": 95
+        },
+        {
+          "tarih": "2026-12-16",
+          "enDusuk": 3,
+          "enYuksek": 5,
+          "hadise": "Y",
+          "ruzgarHiz": 26,
+          "ruzgarYon": 25,
+          "nemMin": 58,
+          "nemMax": 88
         }
       ]
     },
@@ -224,9 +254,9 @@ window.HAVA_VERISI = {
           "enDusuk": 10,
           "enYuksek": 13,
           "hadise": "Y",
-          "ruzgarHiz": 29,
-          "ruzgarYon": 312,
-          "nemMin": 85,
+          "ruzgarHiz": 26,
+          "ruzgarYon": 328,
+          "nemMin": 79,
           "nemMax": 96
         },
         {
@@ -234,30 +264,40 @@ window.HAVA_VERISI = {
           "enDusuk": 0,
           "enYuksek": 7,
           "hadise": "CB",
-          "ruzgarHiz": 19,
-          "ruzgarYon": 319,
-          "nemMin": 50,
-          "nemMax": 82
+          "ruzgarHiz": 18,
+          "ruzgarYon": 322,
+          "nemMin": 52,
+          "nemMax": 84
         },
         {
           "tarih": "2026-12-14",
           "enDusuk": 1,
           "enYuksek": 9,
           "hadise": "PB",
-          "ruzgarHiz": 11,
-          "ruzgarYon": 199,
-          "nemMin": 60,
-          "nemMax": 71
+          "ruzgarHiz": 10,
+          "ruzgarYon": 172,
+          "nemMin": 64,
+          "nemMax": 79
         },
         {
           "tarih": "2026-12-15",
           "enDusuk": 2,
-          "enYuksek": 7,
+          "enYuksek": 9,
           "hadise": "CB",
-          "ruzgarHiz": 17,
-          "ruzgarYon": 348,
-          "nemMin": 68,
+          "ruzgarHiz": 19,
+          "ruzgarYon": 4,
+          "nemMin": 61,
           "nemMax": 88
+        },
+        {
+          "tarih": "2026-12-16",
+          "enDusuk": -1,
+          "enYuksek": 6,
+          "hadise": "CB",
+          "ruzgarHiz": 19,
+          "ruzgarYon": 359,
+          "nemMin": 51,
+          "nemMax": 85
         }
       ]
     }
