@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-11T20:30",
+  "guncelleme": "2026-12-11T22:20",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -137,7 +137,7 @@ window.DUYURU_VERISI = {
     {
       "isletmeci": "CNR RoRo",
       "renk": "#c26a00",
-      "durum": "hata",
+      "durum": "ok",
       "duyurular": [
         {
           "tur": "Duyuru",
