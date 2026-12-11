@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-11T16:35",
+  "guncelleme": "2026-12-11T18:36",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -78,6 +78,15 @@ window.DUYURU_VERISI = {
       "renk": "#c8372d",
       "durum": "ok",
       "duyurular": [
+        {
+          "tur": "İptal",
+          "baslik": "",
+          "metin": "12.11.2026\n17:00...\nERDEK MARMARA\n17:00\nMARMARA ERDEK\n19:20\nMARMARA ERDEK\n18:40\nMARMARA TEKİRDAG\nSEFERLERİ HAVA MUHALEFETİ\nNEDENİYLE İPTAL EDİLMİŞTİR.\nDİĞER TÜM SEFERLERİMİZ\nTARİFELERİNE UYGUN OLARAK\nDEVAM ETMEKTEDİR.",
+          "tarih": "2026-11-12",
+          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1c12b70cd68.jpeg",
+          "yayin": "2026-12-11",
+          "aktif": true
+        },
         {
           "tur": "Ek Sefer",
           "baslik": "",
