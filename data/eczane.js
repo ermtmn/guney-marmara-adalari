@@ -1,9 +1,8 @@
 // Bu dosya scripts/eczane-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin. Kaynak: Balıkesir Eczacı Odası.
 window.ECZANE_VERISI = {
-  "guncelleme": "2026-12-13T00:02",
-  "durum": "hata",
+  "guncelleme": "2026-12-13T01:15",
+  "durum": "ok",
   "kaynak": "https://www.balikesireczaciodasi.org.tr/nobetci-eczaneler",
-  "toplam": 0,
-  "eczaneler": [],
-  "hata": "The request was canceled due to the configured HttpClient.Timeout of 30 seconds elapsing."
+  "toplam": 26,
+  "eczaneler": []
 };

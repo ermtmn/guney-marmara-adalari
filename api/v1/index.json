@@ -17,15 +17,15 @@
   },
   "duyurular": {
    "adres": "api/v1/duyurular.json",
-   "guncelleme": "2026-12-13T00:01"
+   "guncelleme": "2026-12-13T01:15"
   },
   "hava": {
    "adres": "api/v1/hava.json",
-   "guncelleme": "2026-12-13T00:01"
+   "guncelleme": "2026-12-13T01:15"
   },
   "tarifeler": {
    "adres": "api/v1/tarifeler.json",
-   "guncelleme": "2026-12-13T00:02"
+   "guncelleme": "2026-12-13T01:15"
   },
   "rehber": {
    "adres": "api/v1/rehber.json",
@@ -33,7 +33,7 @@
   },
   "eczane": {
    "adres": "api/v1/eczane.json",
-   "guncelleme": "2026-12-13T00:02"
+   "guncelleme": "2026-12-13T01:15"
   }
  }
 }
