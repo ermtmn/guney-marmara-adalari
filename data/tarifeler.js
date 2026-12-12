@@ -1,6 +1,6 @@
 // Bu dosya scripts/tarife-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.TARIFE_VERISI = {
-  "guncelleme": "2026-12-12T02:09",
+  "guncelleme": "2026-12-12T04:32",
   "hatlar": {
     "gestas": {
       "duraklar": [
@@ -158,10 +158,14 @@ window.TARIFE_VERISI = {
         ]
       ],
       "durum": "ok",
-      "sonBasarili": "2026-12-12T02:09",
+      "sonBasarili": "2026-12-12T04:32",
       "sonDegisiklik": "2026-11-25T21:56"
     },
     "cnr-roro": {
+      "durum": "eski",
+      "hata": "The SSL connection could not be established, see inner exception.",
+      "sonBasarili": "2026-12-12T02:09",
+      "sonDegisiklik": "2026-12-06T15:10",
       "seferler": [
         {
           "gunler": [
@@ -309,10 +313,7 @@ window.TARIFE_VERISI = {
             ]
           ]
         }
-      ],
-      "durum": "ok",
-      "sonBasarili": "2026-12-12T02:09",
-      "sonDegisiklik": "2026-12-06T15:10"
+      ]
     },
     "marmara-roro": {
       "durum": "yeni-gorsel",
@@ -323,7 +324,7 @@ window.TARIFE_VERISI = {
       "yeniGorseller": [
         "https://www.marmararoro.com/uploads/images/2026-11/6b091d1de0e07.jpeg"
       ],
-      "sonBasarili": "2026-12-12T02:09"
+      "sonBasarili": "2026-12-12T04:32"
     },
     "ido": {
       "durum": "hata",
