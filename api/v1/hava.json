@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-13T23:57",
+ "guncelleme": "2026-12-14T01:06",
  "yayin": "14.12.2026",
  "durum": "ok",
  "kaynak": "mgm",
@@ -40,16 +40,6 @@
    "ad": "Bandırma",
    "kaynak": "mgm",
    "gunler": [
-    {
-     "tarih": "2026-12-13",
-     "enDusuk": 4,
-     "enYuksek": 6,
-     "hadise": "Y",
-     "ruzgarHiz": 22,
-     "ruzgarYon": 4,
-     "nemMin": 59,
-     "nemMax": 91
-    },
     {
      "tarih": "2026-12-14",
      "enDusuk": -2,
@@ -107,16 +97,6 @@
    "kaynak": "mgm",
    "gunler": [
     {
-     "tarih": "2026-12-13",
-     "enDusuk": 5,
-     "enYuksek": 7,
-     "hadise": "Y",
-     "ruzgarHiz": 22,
-     "ruzgarYon": 10,
-     "nemMin": 58,
-     "nemMax": 94
-    },
-    {
      "tarih": "2026-12-14",
      "enDusuk": 1,
      "enYuksek": 8,
@@ -173,16 +153,6 @@
    "kaynak": "mgm",
    "gunler": [
     {
-     "tarih": "2026-12-13",
-     "enDusuk": 4,
-     "enYuksek": 7,
-     "hadise": "Y",
-     "ruzgarHiz": 28,
-     "ruzgarYon": 2,
-     "nemMin": 54,
-     "nemMax": 88
-    },
-    {
      "tarih": "2026-12-14",
      "enDusuk": 4,
      "enYuksek": 8,
@@ -238,16 +208,6 @@
    "ad": "Süleymanpaşa",
    "kaynak": "mgm",
    "gunler": [
-    {
-     "tarih": "2026-12-13",
-     "enDusuk": 0,
-     "enYuksek": 7,
-     "hadise": "CB",
-     "ruzgarHiz": 20,
-     "ruzgarYon": 324,
-     "nemMin": 54,
-     "nemMax": 88
-    },
     {
      "tarih": "2026-12-14",
      "enDusuk": 1,
