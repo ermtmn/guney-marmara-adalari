@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin.
 window.DUYURU_VERISI = {
-  "guncelleme": "2026-12-13T18:06",
+  "guncelleme": "2026-12-13T20:08",
   "firmalar": [
     {
       "isletmeci": "Gestaş",
@@ -78,6 +78,15 @@ window.DUYURU_VERISI = {
       "renk": "#c8372d",
       "durum": "ok",
       "duyurular": [
+        {
+          "tur": "Ek Sefer",
+          "baslik": "",
+          "metin": "14.12.2026 (PAZARTESİ)\nSAAT 12.00'DE\nERDEK TEKİRDAĞ\nEK SEFERİ\nYAPILACAKTIR.",
+          "tarih": "2026-12-14",
+          "gorsel": "https://www.marmararoro.com/uploads/announcements/2026-12/6b1ed080f1c29.jpeg",
+          "yayin": "2026-12-13",
+          "aktif": true
+        },
         {
           "tur": "İptal",
           "baslik": "",
