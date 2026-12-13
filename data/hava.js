@@ -1,6 +1,6 @@
 // Bu dosya scripts/duyurular-guncelle.ps1 tarafından otomatik oluşturulur. Kaynak: MGM (deniz bülteni ve konum bazlı günlük tahmin).
 window.HAVA_VERISI = {
-  "guncelleme": "2026-12-13T06:45",
+  "guncelleme": "2026-12-13T09:01",
   "yayin": "13.12.2026",
   "durum": "ok",
   "kaynak": "mgm",
