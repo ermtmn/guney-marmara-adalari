@@ -1,9 +1,17 @@
 // Bu dosya scripts/eczane-guncelle.ps1 tarafından otomatik oluşturulur. Elle düzenlemeyin. Kaynak: Balıkesir Eczacı Odası.
 window.ECZANE_VERISI = {
-  "guncelleme": "2026-12-14T04:38",
-  "durum": "hata",
+  "guncelleme": "2026-12-14T06:39",
+  "durum": "ok",
   "kaynak": "https://www.balikesireczaciodasi.org.tr/nobetci-eczaneler",
-  "toplam": 0,
-  "eczaneler": [],
-  "hata": "The request was canceled due to the configured HttpClient.Timeout of 30 seconds elapsing."
+  "toplam": 26,
+  "eczaneler": [
+    {
+      "ada": "marmara",
+      "ad": "ŞENYUVA ECZANESİ",
+      "ilce": "GÖNEN",
+      "adres": "Gündoğdu Mah.Dr.Hüseyin Duman Cad.No:38/B",
+      "tel": "02667629202",
+      "konum": "40.100829,27.675146"
+    }
+  ]
 };
